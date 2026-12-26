@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Token of {{ key.name }}{% endblock %}
+{% block main %}
+<h1>Token of <bdi>{{ key.name }}</bdi></h1>
+<p><strong>Copy the token now. It is not shown again.</strong> Reloading this page would issue another one.</p>
+<label>Token <input value="{{ token }}" readonly size="62" data-select></label>
+<p>Clients send it as <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+<p><a href="/keys/{{ key.id }}">Go to the key</a></p>
+{% endblock %}

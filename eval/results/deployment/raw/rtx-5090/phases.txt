@@ -1,0 +1,37 @@
+2026-12-24T21:05:37Z full stack up (0.85, 32, 32) start
+2026-12-24T21:05:53Z up end
+2026-12-24T21:05:53Z smoke 1 start
+2026-12-24T21:06:53Z smoke 1 end
+2026-12-24T21:06:53Z smoke 2 start
+2026-12-24T21:07:24Z smoke 2 end
+2026-12-24T21:07:31Z 1 worker, 1 document of 10 pages (0.85, 32, 32) start
+2026-12-24T21:10:07Z end
+2026-12-24T21:10:07Z vLLM alone (0.85, 32) start
+2026-12-24T21:13:05Z vLLM alone end
+2026-12-24T21:13:19Z vLLM second start with 0.85
+2026-12-24T21:15:34Z share=0.85 try=1 result=ok after=129s before(used,free)=255, 31933 now=28104, 4084
+Available KV cache memory: 24.49 GiB
+GPU KV cache size: 1,426,416 tokens
+Model loading took 1.82 GiB memory and 12.664711 seconds
+2026-12-24T21:15:50Z vLLM and GPU worker removed, GPU handed to another ticket
+2026-12-24T21:27:29Z vLLM alone (0.85, 32), second series, start
+2026-12-24T21:29:51Z vLLM alone, second series, end
+2026-12-24T21:29:59Z 1 workers with 4 cores, 1 documents of 10 pages, start
+2026-12-24T21:32:15Z 1 workers end
+2026-12-24T21:32:25Z 2 workers with 4 cores, 4 documents of 10 pages, start
+2026-12-24T21:37:06Z 2 workers end
+2026-12-24T21:37:23Z 4 workers with 4 cores, 8 documents of 10 pages, start
+2026-12-24T21:43:14Z 4 workers end
+2026-12-24T21:43:50Z vLLM alone, 32 at once on a warm server, start
+2026-12-24T21:44:25Z vLLM alone, third series, end
+2026-12-24T21:44:40Z 8 workers with 2 cores, 16 documents of 10 pages, start
+2026-12-24T21:48:03Z 8 workers end
+2026-12-24T21:48:42Z 2 workers with 4 cores, 2 documents of 10 pages, start
+2026-12-24T22:09:00Z 2 workers end
+2026-12-24T22:09:34Z 4 workers with 4 cores, 4 documents of 10 pages, start
+2026-12-24T22:14:09Z 4 workers end
+2026-12-24T22:15:54Z 8 workers with 2 cores, 16 documents of 10 pages, start
+2026-12-24T22:24:47Z 8 workers end
+2026-12-25T18:14:24Z new stack, MALLOC_ARENA_MAX=2 (0.3, 8, 8), GPU workers started
+2026-12-25T18:17:33Z 2 workers with 4 cores, 18 documents of 10 pages, start
+2026-12-25T18:39:59Z 2 workers end

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}API keys{% endblock %}
+{% block main %}
+<h1>API keys</h1>
+<p><a href="/keys/new">Create a key</a></p>
+<table>
+  <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Status</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for key in keys %}
+  <tr>
+    <td><a href="/keys/{{ key.id }}"><bdi>{{ key.name }}</bdi></a></td>
+    <td><code>{{ key.prefix }}</code></td>
+    <td>{{ key.scopes | join(", ") }}</td>
+    <td>{% if key.revoked_at %}Revoked{% elif key.prefix == own_prefix %}Used by this web UI{% else %}Active{% endif %}</td>
+    <td>{{ key.created_at | when }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

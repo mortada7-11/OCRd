@@ -1,0 +1,37 @@
+22:31:11 start layout-cuda-image-gpu | card used,free MiB: 4959, 27228 | util/clock 0 %, 225 MHz
+RuntimeError: Exception from the 'vlm' worker: Error code: 404 - The model `PaddleOCR-VL-1.8-0.9B` does not exist.
+
+22:31:36 end layout-cuda-image-gpu (exit 1) | card used,free MiB: 4959, 27228 | util/clock 1 %, 225 MHz
+22:31:36 start overlay-cuda-image-gpu | card used,free MiB: 4959, 27228 | util/clock 0 %, 225 MHz
+Wrote /out/overlay-cuda-image-gpu.run.json: 10 pages
+22:32:01 end overlay-cuda-image-gpu (exit 0) | card used,free MiB: 4959, 27228 | util/clock 0 %, 1687 MHz
+22:32:10 start layout-cuda-image-gpu | card used,free MiB: 4959, 27228 | util/clock 0 %, 225 MHz
+Wrote /out/layout-cuda-image-gpu.run.json: 10 pages
+22:32:41 end layout-cuda-image-gpu (exit 0) | card used,free MiB: 5207, 26980 | util/clock 0 %, 1515 MHz
+22:32:41 start layout-cpu-image-cpu | card used,free MiB: 5207, 26980 | util/clock 0 %, 1215 MHz
+Wrote /out/layout-cpu-image-cpu.run.json: 10 pages
+22:33:13 end layout-cpu-image-cpu (exit 0) | card used,free MiB: 5221, 26966 | util/clock 0 %, 817 MHz
+22:33:18 start adapter-gpu-gpu | card used,free MiB: 5221, 26966 | util/clock 0 %, 225 MHz
+adapter-gpu-gpu pass 0 35.5 s
+adapter-gpu-gpu pass 1 10.7 s
+adapter-gpu-gpu pass 2 10.7 s
+adapter-gpu-gpu pass 3 10.8 s
+22:34:28 end adapter-gpu-gpu (exit 0) | card used,free MiB: 5227, 26960 | util/clock 0 %, 1582 MHz
+adapter-cpu-gpu pass 0 45.7 s
+adapter-cpu-gpu pass 1 21.9 s
+adapter-cpu-gpu pass 2 21.9 s
+adapter-cpu-gpu pass 3 22.2 s
+22:36:23 end adapter-cpu-gpu (exit 0) | card used,free MiB: 5229, 26958 | util/clock 0 %, 2257 MHz
+22:36:34 start adapter-cpu-gpu | card used,free MiB: 5229, 26958 | util/clock 0 %, 225 MHz
+adapter-cpu-gpu pass 0 46.1 s
+adapter-cpu-gpu pass 1 21.8 s
+adapter-cpu-gpu pass 2 22.5 s
+adapter-cpu-gpu pass 3 22.1 s
+22:38:29 end adapter-cpu-gpu (exit 0) | card used,free MiB: 5229, 26958 | util/clock 0 %, 1170 MHz
+22:38:29 start overlay-cpu-image-cpu | card used,free MiB: 5229, 26958 | util/clock 0 %, 1170 MHz
+Wrote /out/overlay-cpu-image-cpu.run.json: 10 pages
+22:42:36 end overlay-cpu-image-cpu (exit 0) | card used,free MiB: 5229, 26958 | util/clock 0 %, 225 MHz
+22:42:36 start layout-cuda-image-cpu | card used,free MiB: 5229, 26958 | util/clock 0 %, 225 MHz
+Wrote /out/layout-cuda-image-cpu.run.json: 10 pages
+22:43:07 end layout-cuda-image-cpu (exit 0) | card used,free MiB: 5229, 26958 | util/clock 0 %, 660 MHz
+22:43:08 start adapter-cpu-cpu | card used,free MiB: 5229, 26958 | util/clock 0 %, 660 MHz

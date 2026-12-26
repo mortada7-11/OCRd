@@ -1,0 +1,509 @@
+# Reference deployment of OCRd on one Linux host. docs/deployment.md explains how to install,
+# check, scale and update it. Settings come from .env (copy .env.example), secrets from the files in
+# secrets/ (./init-secrets.sh makes them).
+#
+# Every third-party image is pinned by digest. A host without internet access uses the same images
+# under local names: compose.offline.yaml.
+
+name: ocrd-v2
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: 20m, max-file: "5"}
+
+# Every memory limit is repeated as `memswap_limit`, which turns swap off for the container. Documents
+# in memory could otherwise be written to the host's disk.
+
+# What every container of ours has in common. `init` reaps the processes that LibreOffice leaves.
+x-hardened: &hardened
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: *logging
+
+# Variables without a value here are passed on only if .env sets them.
+x-telemetry-env: &telemetry-env
+  OCRD_ENVIRONMENT: ${OCRD_ENVIRONMENT:-production}
+  OTEL_EXPORTER_OTLP_ENDPOINT:
+  OTEL_EXPORTER_OTLP_PROTOCOL:
+  OTEL_EXPORTER_OTLP_HEADERS:
+  OTEL_LOGS_EXPORTER:
+  OTEL_TRACES_EXPORTER:
+  OTEL_TRACES_SAMPLER:
+  OTEL_TRACES_SAMPLER_ARG:
+
+# The API and the workers share the database, the queue, storage and the limits on documents.
+x-service-env: &service-env
+  <<: *telemetry-env
+  OCRD_DATABASE_URL: ${OCRD_DATABASE_URL:-postgresql+psycopg://ocrd@postgres/ocrd}
+  OCRD_DATABASE_PASSWORD_FILE: /run/secrets/postgres_password
+  OCRD_REDIS_URL: ${OCRD_REDIS_URL:-redis://valkey:6379/0}
+  OCRD_STORAGE_BACKEND: ${OCRD_STORAGE_BACKEND:-s3}
+  OCRD_STORAGE_DIR: /var/lib/ocrd/storage
+  OCRD_S3_BUCKET: ${OCRD_S3_BUCKET:-ocrd}
+  OCRD_S3_ENDPOINT_URL: ${OCRD_S3_ENDPOINT_URL-http://rustfs:9000}
+  OCRD_S3_PUBLIC_ENDPOINT_URL:
+  OCRD_S3_REGION:
+  OCRD_S3_PATH_STYLE:
+  OCRD_S3_SSE: ${OCRD_S3_SSE-AES256}
+  OCRD_S3_SSE_KMS_KEY_ID:
+  AWS_SHARED_CREDENTIALS_FILE: /run/secrets/s3_credentials
+  OCRD_MAX_FILE_BYTES:
+  OCRD_MAX_PAGES:
+  OCRD_MAX_PAGE_PIXELS:
+  OCRD_MAX_INGEST_SECONDS:
+  OCRD_MAX_ZIP_ENTRIES:
+  OCRD_MAX_ZIP_UNCOMPRESSED_BYTES:
+  OCRD_MAX_ZIP_RATIO:
+  OCRD_MAX_XML_PART_BYTES:
+
+x-service: &service
+  <<: *hardened
+  image: ocrd-v2/service:${OCRD_IMAGE_TAG:-dev}
+  secrets: [postgres_password, s3_credentials]
+  networks: [backend]
+  volumes: ["storage:/var/lib/ocrd/storage"]
+
+x-one-off: &one-off
+  <<: *service
+  mem_limit: 512m
+  memswap_limit: 512m
+  pids_limit: 64
+
+x-build: &build
+  context: ..
+  dockerfile: deploy/Dockerfile
+
+# `required: false` is for parts that a profile leaves out, such as RustFS with an external S3.
+x-after-setup: &after-setup
+  migrate: {condition: service_completed_successfully}
+  valkey: {condition: service_healthy}
+  bucket: {condition: service_completed_successfully, required: false}
+
+services:
+  # --- data ------------------------------------------------------------------------------------
+
+  postgres:
+    image: postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: postgres
+    environment:
+      POSTGRES_USER: ocrd
+      POSTGRES_DB: ocrd
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    tmpfs: [/tmp, "/var/run/postgresql:mode=1777"]
+    networks: [backend]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    shm_size: 256m
+    mem_limit: ${OCRD_POSTGRES_MEMORY:-1g}
+    memswap_limit: ${OCRD_POSTGRES_MEMORY:-1g}
+    pids_limit: 256
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      # Over TCP, on which the temporary server of the first start does not listen.
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, ocrd, -d, ocrd]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 1s
+
+  valkey:
+    # Jobs are recorded in PostgreSQL, so nothing is lost with the queue and nothing is kept on disk.
+    image: valkey/valkey:8.1.13-alpine@sha256:082126f460d612af52b7266ca1b20e870a2f03487c680fabd1d6c053f6d2d6b1
+    user: valkey
+    command: [valkey-server, --save, "", --appendonly, "no", --maxmemory, 256mb, --maxmemory-policy, noeviction]
+    tmpfs: [/data]
+    networks: [backend]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 64
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: [CMD, valkey-cli, ping]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+
+  rustfs:
+    profiles: [rustfs]
+    image: rustfs/rustfs:1.1.0@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
+    # RustFS reads its credentials from files, but not the key it encrypts documents with.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        RUSTFS_SSE_S3_MASTER_KEY="$$(cat /run/secrets/rustfs_sse_master_key)" || exit 1
+        export RUSTFS_SSE_S3_MASTER_KEY
+        exec /etc/rustfs/entrypoint.sh rustfs
+    environment:
+      RUSTFS_ACCESS_KEY_FILE: /run/secrets/rustfs_access_key
+      RUSTFS_SECRET_KEY_FILE: /run/secrets/rustfs_secret_key
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_OBS_LOG_DIRECTORY: ""
+    secrets: [rustfs_access_key, rustfs_secret_key, rustfs_sse_master_key]
+    volumes: ["rustfs:/data"]
+    tmpfs: [/tmp]
+    networks: [backend, public]
+    ports: ["${OCRD_BIND_ADDRESS:-127.0.0.1}:${OCRD_S3_PORT:-9000}:9000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${OCRD_RUSTFS_MEMORY:-2g}
+    memswap_limit: ${OCRD_RUSTFS_MEMORY:-2g}
+    pids_limit: 512
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://127.0.0.1:9000/health/ready"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 1s
+
+  # --- one-off steps, repeated at every start --------------------------------------------------
+
+  migrate:
+    <<: *one-off
+    build: {<<: *build, target: service}
+    command: [db, upgrade]
+    environment: *service-env
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  bucket:
+    <<: *one-off
+    profiles: [rustfs]
+    entrypoint: [/bin/sh, -c, "ocrd-v2 storage create-bucket && exec ocrd-v2 storage lifecycle --apply"]
+    environment: *service-env
+    depends_on:
+      rustfs: {condition: service_healthy}
+
+  # Gives the web UI an admin API key of its own, once. To replace it, see docs/deployment.md.
+  web-key:
+    <<: *one-off
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        umask 077
+        cd /var/lib/ocrd/web-key || exit 1
+        [ -s api-key ] || { ocrd-v2 keys create-admin --name web-ui > new && mv new api-key; }
+    environment: *service-env
+    volumes: ["web-key:/var/lib/ocrd/web-key"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  # --- services --------------------------------------------------------------------------------
+
+  api:
+    <<: *service
+    command: [serve, --host, 0.0.0.0, --port, "8000"]
+    environment:
+      <<: *service-env
+      OCRD_BOOTSTRAP_ADMIN_KEY_FILE: /run/secrets/bootstrap_admin_key
+      CACHE_TTL_DAYS:
+      OCRD_KEY_DEFAULT_REQUESTS_PER_MINUTE:
+      OCRD_KEY_MAX_REQUESTS_PER_MINUTE:
+      OCRD_KEY_DEFAULT_UPLOAD_BYTES:
+      OCRD_KEY_DEFAULT_PAGES_PER_DOCUMENT:
+      OCRD_KEY_DEFAULT_CONCURRENT_JOBS:
+      OCRD_KEY_MAX_CONCURRENT_JOBS:
+      OCRD_KEY_DEFAULT_STORAGE_BYTES:
+      OCRD_KEY_MAX_STORAGE_BYTES:
+      OCRD_ANONYMOUS_REQUESTS_PER_MINUTE:
+      FORWARDED_ALLOW_IPS:
+      # Otherwise glibc keeps what each thread frees in an arena of its own, and the API grows with every
+      # burst of requests.
+      MALLOC_ARENA_MAX: "2"
+    secrets: [postgres_password, s3_credentials, bootstrap_admin_key]
+    networks: [backend, public]
+    ports: ["${OCRD_BIND_ADDRESS:-127.0.0.1}:${OCRD_API_PORT:-8000}:8000"]
+    # Uploads spill to /tmp, which counts against the memory limit. Finalizing one also reads the
+    # whole file into memory.
+    tmpfs: ["/tmp:size=${OCRD_API_TMP:-2g},mode=1777,nosuid,nodev,noexec"]
+    mem_limit: ${OCRD_API_MEMORY:-4g}
+    memswap_limit: ${OCRD_API_MEMORY:-4g}
+    cpus: ${OCRD_API_CPUS:-2}
+    pids_limit: 256
+    restart: unless-stopped
+    stop_grace_period: 45s
+    depends_on: *after-setup
+    healthcheck: &readiness
+      test: [CMD, ocrd-healthcheck, "http://127.0.0.1:8000/readyz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+
+  cpu-worker:
+    <<: *service
+    image: ocrd-v2/cpu-worker:${OCRD_IMAGE_TAG:-dev}
+    build: {<<: *build, target: cpu-worker}
+    command: [worker, --role, cpu, --http-host, 0.0.0.0]
+    environment:
+      <<: *service-env
+      OCRD_SOFFICE_TIMEOUT:
+      OCRD_SOFFICE_MAX_MEMORY_BYTES:
+      OCRD_SOFFICE_MAX_PDF_BYTES:
+      OCRD_SOFFICE_WORKSPACE_BYTES:
+      OCRD_WEBHOOK_ALLOWED_NETWORKS:
+    # Bubblewrap isolates LibreOffice from this container's network, files and processes. The
+    # seccomp profile is Docker's own plus the five system calls that bubblewrap needs.
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp-cpu-worker.json
+      - apparmor=${OCRD_CPU_WORKER_APPARMOR:-docker-default}
+    # Holds each job's directory, and is empty after a restart. It counts against the memory limit.
+    tmpfs: ["/tmp:size=${OCRD_CPU_WORKER_TMP:-4g},mode=1777,nosuid,nodev,noexec"]
+    mem_limit: ${OCRD_CPU_WORKER_MEMORY:-8g}
+    memswap_limit: ${OCRD_CPU_WORKER_MEMORY:-8g}
+    cpus: ${OCRD_CPU_WORKER_CPUS:-2}
+    pids_limit: 512
+    deploy: {replicas: "${OCRD_CPU_WORKERS:-1}"}
+    restart: unless-stopped
+    # Stopping waits for the current stage, for webhook attempts (20 s) and for telemetry (5 s).
+    stop_grace_period: 10m
+    depends_on: *after-setup
+    healthcheck:
+      <<: *readiness
+      test: [CMD, ocrd-healthcheck, "http://127.0.0.1:8001/readyz"]
+
+  gpu-worker: &gpu-worker
+    <<: *service
+    image: ocrd-v2/gpu-worker:${OCRD_IMAGE_TAG:-dev}
+    build: {<<: *build, target: gpu-worker}
+    command: [worker, --role, gpu, --engine, paddleocr-vl, --http-host, 0.0.0.0]
+    environment: &gpu-worker-env
+      <<: *service-env
+      OCRD_VLLM_URL: ${OCRD_VLLM_URL:-http://vllm:8000/v1}
+      # Empty unless OCRD_VLLM_URL is a server that asks for a key. The one below is reached only here.
+      OCRD_VLLM_API_KEY_FILE: /run/secrets/vllm_api_key
+      OCRD_VL_REC_MAX_CONCURRENCY:
+      # This image has the CPU build of Paddle. compose.cuda.yaml has the one for gpu:0.
+      OCRD_LAYOUT_DEVICE:
+      OCRD_OVERLAY_DEVICE:
+      OCRD_PADDLE_CPU_THREADS:
+      OCRD_PADDLE_MODELS_DIR: /models
+      PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: "True"
+      PADDLE_PDX_CACHE_HOME: /tmp/paddlex
+      HF_HUB_OFFLINE: "1"
+      HOME: /tmp
+      # Otherwise glibc keeps what Paddle frees in an arena for each thread, and the worker grows with
+      # every page until it is killed.
+      MALLOC_ARENA_MAX: "2"
+    secrets: [postgres_password, s3_credentials, vllm_api_key]
+    networks: [backend, inference]
+    volumes:
+      - storage:/var/lib/ocrd/storage
+      - ${OCRD_MODELS_DIR:-./models}:/models:ro
+    tmpfs: ["/tmp:size=${OCRD_GPU_WORKER_TMP:-4g},mode=1777,nosuid,nodev"]
+    mem_limit: ${OCRD_GPU_WORKER_MEMORY:-10g}
+    memswap_limit: ${OCRD_GPU_WORKER_MEMORY:-10g}
+    cpus: ${OCRD_GPU_WORKER_CPUS:-4}
+    pids_limit: 512
+    deploy: {replicas: "${OCRD_GPU_WORKERS:-1}"}
+    restart: unless-stopped
+    # Stopping waits for the current page.
+    stop_grace_period: 3m
+    depends_on:
+      <<: *after-setup
+      vllm: {condition: service_started, required: false}
+    healthcheck:
+      <<: *readiness
+      test: [CMD, ocrd-healthcheck, "http://127.0.0.1:8001/readyz"]
+      start_period: 10m  # the weights are hashed, and vLLM loads its model
+
+  # The one warm model. The launcher checks vLLM's version and the weights before it starts.
+  vllm: &vllm
+    profiles: [vllm]
+    image: vllm/vllm-openai:v0.19.0@sha256:d9a5c1c1614c959fde8d2a4d68449db184572528a6055afdd0caf1e66fb51504
+    entrypoint: [bash, /ocrd/eval/scripts/serve_paddleocr_vl.sh]
+    environment:
+      VLLM19_BIN: vllm
+      PADDLEOCR_VL_MODEL_DIR: /models/PaddleOCR-VL-1.8
+      HOST: 0.0.0.0
+      PORT: "8000"
+      GPU_MEM_UTIL: ${OCRD_VLLM_GPU_MEMORY_UTILIZATION:-0.55}
+      MAX_NUM_SEQS: ${OCRD_VLLM_MAX_NUM_SEQS:-8}
+      MAX_NUM_BATCHED_TOKENS: ${OCRD_VLLM_MAX_NUM_BATCHED_TOKENS:-16384}
+      MAX_MODEL_LEN: ${OCRD_VLLM_MAX_MODEL_LEN:-16384}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+    volumes:
+      - ${OCRD_MODELS_DIR:-./models}:/models:ro
+      - ../eval/scripts/serve_paddleocr_vl.sh:/ocrd/eval/scripts/serve_paddleocr_vl.sh:ro
+      - ../eval/pins.json:/ocrd/eval/pins.json:ro
+    networks: [inference]
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    shm_size: 4g
+    mem_limit: ${OCRD_VLLM_MEMORY:-24g}
+    memswap_limit: ${OCRD_VLLM_MEMORY:-24g}
+    pids_limit: 4096
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${OCRD_VLLM_GPU:-0}"]
+              capabilities: [gpu]
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15m
+      start_interval: 5s
+
+  # A second GPU on this host, with a server and workers of its own. For each further GPU, add copies of
+  # both to a Compose file of your own.
+  vllm-2:
+    <<: *vllm
+    profiles: [second-gpu]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${OCRD_VLLM_2_GPU:-1}"]
+              capabilities: [gpu]
+
+  gpu-worker-2:
+    <<: *gpu-worker
+    profiles: [second-gpu]
+    environment:
+      <<: *gpu-worker-env
+      OCRD_VLLM_URL: http://vllm-2:8000/v1
+    depends_on:
+      <<: *after-setup
+      vllm-2: {condition: service_started}
+
+  # Run one: sessions are kept in memory. It needs only the API. On `public` it can also reach the MCP
+  # server, RustFS, this host and other networks, but not the workers, the database or the queue.
+  web:
+    <<: *hardened
+    image: ocrd-v2/web:${OCRD_IMAGE_TAG:-dev}
+    build: {<<: *build, target: web}
+    command: [web, --host, 0.0.0.0, --port, "8080"]
+    environment:
+      <<: *telemetry-env
+      OCRD_WEB_API_URL: http://api:8000
+      OCRD_WEB_API_KEY_FILE: /var/lib/ocrd/web-key/api-key
+      OCRD_WEB_ADMIN_USERNAME:
+      OCRD_WEB_ADMIN_PASSWORD_FILE: /run/secrets/web_admin_password
+      OCRD_WEB_COOKIE_SECURE:
+      FORWARDED_ALLOW_IPS:
+    secrets: [web_admin_password]
+    volumes: ["web-key:/var/lib/ocrd/web-key:ro"]
+    networks: [public]
+    ports: ["${OCRD_BIND_ADDRESS:-127.0.0.1}:${OCRD_WEB_PORT:-8080}:8080"]
+    # Needs room for each upload that is under way; it counts against the memory limit.
+    tmpfs: ["/tmp:size=${OCRD_WEB_TMP:-1g},mode=1777,nosuid,nodev,noexec"]
+    mem_limit: ${OCRD_WEB_MEMORY:-1536m}
+    memswap_limit: ${OCRD_WEB_MEMORY:-1536m}
+    cpus: ${OCRD_WEB_CPUS:-1}
+    pids_limit: 128
+    restart: unless-stopped
+    stop_grace_period: 45s
+    depends_on:
+      web-key: {condition: service_completed_successfully}
+      api: {condition: service_healthy}
+    healthcheck:
+      <<: *readiness
+      test: [CMD, ocrd-healthcheck, "http://127.0.0.1:8080/readyz"]
+
+  # For agents, which send their own API keys. It holds no key and needs only the API. What else it can
+  # reach is the same as for `web`.
+  mcp:
+    <<: *hardened
+    image: ocrd-v2/mcp:${OCRD_IMAGE_TAG:-dev}
+    build: {<<: *build, target: mcp}
+    command: [mcp, --host, 0.0.0.0, --port, "8090"]
+    environment:
+      <<: *telemetry-env
+      OCRD_MCP_API_URL: http://api:8000
+      OCRD_MCP_MAX_INLINE_BYTES:
+    networks: [public]
+    ports: ["${OCRD_BIND_ADDRESS:-127.0.0.1}:${OCRD_MCP_PORT:-8090}:8090"]
+    # Each submitted file is held in memory several times over.
+    mem_limit: ${OCRD_MCP_MEMORY:-1g}
+    memswap_limit: ${OCRD_MCP_MEMORY:-1g}
+    cpus: ${OCRD_MCP_CPUS:-1}
+    pids_limit: 128
+    restart: unless-stopped
+    stop_grace_period: 45s
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      <<: *readiness
+      test: [CMD, ocrd-healthcheck, "http://127.0.0.1:8090/readyz"]
+      timeout: 12s
+
+  # --- checks ----------------------------------------------------------------------------------
+
+  # Parses a Word document and a scan through the API: ./smoke.sh runs it.
+  smoke:
+    <<: *hardened
+    profiles: [smoke]
+    image: ocrd-v2/service:${OCRD_IMAGE_TAG:-dev}
+    entrypoint: [python, /smoke/smoke.py]
+    environment:
+      SMOKE_API_URL: http://api:8000
+      SMOKE_API_KEY_FILE: /run/secrets/bootstrap_admin_key
+      SMOKE_OCR_TEXT: La transition énergétique en France
+    secrets: [bootstrap_admin_key]
+    networks: [public]
+    volumes:
+      - ./smoke.py:/smoke/smoke.py:ro
+      - ../tests/fixtures/ingestion/office-fr-ar.docx:/smoke/office-fr-ar.docx:ro
+      - ../eval/corpus/pages/01-french-article.png:/smoke/01-french-article.png:ro
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 64
+
+networks:
+  # For the published ports of the API, the web UI, the MCP server and RustFS. Docker cannot publish
+  # ports on an internal network, so these four can reach each other, this host and other networks.
+  public:
+  # No way out, and no way to this host: the workers read hostile documents. Whatever they need
+  # elsewhere, such as the receivers of webhooks, takes compose.egress.yaml.
+  backend: &internal
+    internal: true
+    # Without these, the host has an address on the network, where containers reach its services.
+    # Docker 28 is the first version that knows this mode; ./smoke.sh checks that it works.
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+      com.docker.network.bridge.gateway_mode_ipv6: isolated
+  inference: *internal
+
+volumes:
+  postgres:
+  rustfs:
+  storage:
+  web-key:
+
+secrets:
+  postgres_password: {file: ./secrets/postgres_password}
+  bootstrap_admin_key: {file: ./secrets/bootstrap_admin_key}
+  web_admin_password: {file: ./secrets/web_admin_password}
+  s3_credentials: {file: ./secrets/s3_credentials}
+  vllm_api_key: {file: ./secrets/vllm_api_key}
+  rustfs_access_key: {file: ./secrets/rustfs_access_key}
+  rustfs_secret_key: {file: ./secrets/rustfs_secret_key}
+  rustfs_sse_master_key: {file: ./secrets/rustfs_sse_master_key}

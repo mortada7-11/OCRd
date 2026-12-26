@@ -1,0 +1,175 @@
+# Example alerts for OCRd. `promtool test rules ocrd-alerts.test.yml` tests them.
+groups:
+  - name: ocrd
+    rules:
+      - alert: OcrdTargetDown
+        expr: |
+          up{job=~"ocrd-.+", job!~"ocrd-(vllm|gpu)"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} at {{ $labels.instance }} cannot be scraped."
+
+      - alert: OcrdDependencyDown
+        expr: |
+          ocrd_dependency_up == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} at {{ $labels.instance }} cannot use the {{ $labels.dependency }}."
+          description: "Jobs that need it stay in the queue. A job that had started waits for the engine or LibreOffice, and fails once it has waited for an hour in total or has lost the engine three times. Without anything else it is tried three times within a few minutes. The log of the process says what is wrong."
+
+      # A worker that is found through DNS can disappear when it stops, and OcrdTargetDown misses it.
+      # Only GPU workers check an engine. OcrdDeletionNotRunning does the same for the CPU workers.
+      - alert: OcrdNoEngineWorker
+        expr: |
+          absent(ocrd_dependency_up{job="ocrd-worker", dependency="engine"})
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No GPU worker is running."
+          description: "Documents are accepted, but none is parsed. Their jobs wait until a GPU worker runs, or until they expire."
+
+      # `or` finds the first failure of its kind, which increase() misses: its series is new. The 10
+      # minutes ignore scrapes that failed.
+      - alert: OcrdJobsFailing
+        expr: |
+          sum by (stage, reason) (
+            increase(ocrd_job_failures_total{fault="service"}[15m]) > 0
+            or
+            (
+              ocrd_job_failures_total{fault="service"}
+              unless last_over_time(ocrd_job_failures_total{fault="service"}[10m] offset 15m)
+            )
+          )
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jobs fail in the {{ $labels.stage }} stage because of the service ({{ $labels.reason }})."
+
+      # Such a job ends as partially_completed, which OcrdJobsFailing does not see. `or` is for the
+      # first failure of its kind here too.
+      - alert: OcrdOutputsFailing
+        expr: |
+          sum by (output, reason) (
+            increase(ocrd_output_failures_total{fault="service"}[15m]) > 0
+            or
+            (
+              ocrd_output_failures_total{fault="service"}
+              unless last_over_time(ocrd_output_failures_total{fault="service"}[10m] offset 15m)
+            )
+          )
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jobs end without their {{ $labels.output }} output because of the service ({{ $labels.reason }})."
+
+      # Such a job also ends as partially_completed. A page is only given up when the engine fails on
+      # it, never because of the document. `or` is for the first one here too.
+      - alert: OcrdPagesFailing
+        expr: |
+          sum(
+            increase(ocrd_pages_processed_total{outcome="failed"}[15m]) > 0
+            or
+            (
+              ocrd_pages_processed_total{outcome="failed"}
+              unless last_over_time(ocrd_pages_processed_total{outcome="failed"}[10m] offset 15m)
+            )
+          )
+        labels:
+          severity: warning
+        annotations:
+          summary: "The OCR engine cannot read some pages."
+          description: "Their jobs end without these pages, as partially_completed, or as failed if nothing else was read. The log of the GPU worker has the error of each page."
+
+      # A worker that starts counts the jobs that expired while none ran before its first scrape, so
+      # increase() sees no change. `or` finds them. The 10 minutes ignore scrapes that failed.
+      - alert: OcrdJobsExpiring
+        expr: |
+          sum(
+            increase(ocrd_jobs_finished_total{status="expired"}[1h]) > 0
+            or
+            (
+              ocrd_jobs_finished_total{status="expired"} > 0
+              unless last_over_time(ocrd_jobs_finished_total{status="expired"}[10m] offset 1h)
+            )
+          )
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jobs expired before they were finished."
+          description: "They waited or ran for longer than documents are kept. Check that CPU and GPU workers run, and add more if they cannot keep up."
+
+      # Only completed attempts count. In an outage of the engine, attempts also end as waiting, and
+      # after an hour as failed, while the queue does not move. Parsing one document can take hours,
+      # so there every page that was read counts too.
+      - alert: OcrdQueueStuck
+        expr: |
+          max by (stage) (ocrd_queue_depth) > 0
+          unless on (stage)
+          sum by (stage) (rate(ocrd_stage_duration_seconds_count{outcome="completed"}[30m])) > 0
+          unless on (stage)
+          label_replace(
+            sum(rate(ocrd_page_ocr_duration_seconds_count{outcome="ok"}[30m])) > 0,
+            "stage", "parse", "", ""
+          )
+        for: 30m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Jobs wait for the {{ $labels.stage }} stage, but no worker completes any."
+
+      - alert: OcrdRequestsFailing
+        expr: |
+          sum by (job) (rate(ocrd_http_requests_total{status=~"5..|aborted"}[10m]))
+          / sum by (job) (rate(ocrd_http_requests_total[10m]))
+          > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.job }} fails to answer {{ $value | humanizePercentage }} of its requests."
+
+      # The MCP server answers these with 200, so OcrdRequestsFailing does not see them.
+      - alert: OcrdToolCallsFailing
+        expr: |
+          sum(rate(ocrd_mcp_tool_call_duration_seconds_count{outcome=~"api_failed|internal_error"}[10m]))
+          / sum(rate(ocrd_mcp_tool_call_duration_seconds_count[10m]))
+          > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of the agents' tool calls fail because of the service."
+          description: "The API failed or could not be reached (api_failed), or the MCP server did (internal_error). The logs of both say what is wrong."
+
+      # The next three mean that documents may stay longer than allowed.
+      - alert: OcrdDeletionFailing
+        expr: |
+          sum by (kind) (increase(ocrd_gc_failures_total[2h])) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Expired data (kind: {{ $labels.kind }}) could not be deleted."
+          description: "It is tried again every hour. The logs of the CPU workers say what is wrong."
+
+      - alert: OcrdDeletionLate
+        expr: |
+          time() - max(ocrd_gc_last_success_timestamp_seconds) > 2 * 3600
+        labels:
+          severity: critical
+        annotations:
+          summary: "Expired data was last deleted completely {{ $value | humanizeDuration }} ago."
+
+      - alert: OcrdDeletionNotRunning
+        expr: |
+          absent(ocrd_gc_last_success_timestamp_seconds)
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No running CPU worker has deleted expired data yet."
+          description: "Only CPU workers delete it, so at least one must always run."

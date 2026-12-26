@@ -1,0 +1,52 @@
+21:16:00 --- submitted ten pages, job_94d88edbaf1540c6843f2d6fe42ff884, trace b1734a7c2b404a81a962e23a6db283f5
+21:16:00 vLLM not created
+21:16:00 job_14f67cb5 {status: running, stage: parse, pages 0 of 2}
+21:16:00 job_4f42b969 {status: running, stage: parse, pages 0 of 1}
+21:16:00 GPU worker /readyz 503 engine unavailable
+21:16:00 job_a7b019a2 {status: running, stage: parse, pages 0 of 1}
+21:16:00 job_d4aa8ecc {status: running, stage: parse, pages 0 of 1}
+21:16:00 job_47b71b78 {status: running, stage: parse, pages 0 of 1}
+21:16:00 job_94d88edb {status: running, stage: ingest, pages 0 of None}
+21:16:03 job_94d88edb {status: running, stage: parse, pages 0 of 10}
+21:16:05 --- starting vLLM
+ Container ocrd-t33-vllm-1 Creating 
+ Container ocrd-t33-dcgm-exporter-1 Creating 
+ Container ocrd-t33-vllm-1 Created 
+ Container ocrd-t33-dcgm-exporter-1 Created 
+ Container ocrd-t33-vllm-1 Starting 
+ Container ocrd-t33-dcgm-exporter-1 Starting 
+ Container ocrd-t33-vllm-1 Started 
+21:16:06 vLLM running starting
+ Container ocrd-t33-dcgm-exporter-1 Started 
+21:18:08 GPU worker /readyz 200 engine available
+21:18:10 vLLM running healthy
+21:18:12 job_14f67cb5 {status: completed, stage: export, pages 2 of 2}
+21:18:54 job_4f42b969 {status: completed, stage: export, pages 1 of 1}
+21:19:06 job_a7b019a2 {status: completed, stage: export, pages 1 of 1}
+21:19:21 job_d4aa8ecc {status: completed, stage: export, pages 1 of 1}
+21:19:36 job_47b71b78 {status: completed, stage: export, pages 1 of 1}
+21:19:50 job_94d88edb {status: running, stage: parse, pages 1 of 10}
+21:20:04 --- stopping vLLM
+ Container ocrd-t33-vllm-1 Stopping 
+ Container ocrd-t33-vllm-1 Stopped 
+21:20:05 vLLM exited unhealthy
+21:20:06 job_94d88edb {status: running, stage: parse, pages 2 of 10}
+21:20:06 GPU worker /readyz 503 engine unavailable
+21:20:06 --- submitted while vLLM is down: job_6f1251fcb1c777f74e42c59a38335539
+21:20:08 job_94d88edb {status: running, stage: parse, waiting_for: engine, pages 2 of 10}
+the late job: {status: running, stage: parse, pages 0 of 1}
+21:21:06 --- starting vLLM again
+ Container ocrd-t33-vllm-1 Starting 
+ Container ocrd-t33-vllm-1 Started 
+21:21:07 vLLM running starting
+21:22:01 GPU worker /readyz 200 engine available
+21:22:03 vLLM running healthy
+21:22:03 job_94d88edb {status: running, stage: parse, pages 2 of 10}
+21:22:47 job_94d88edb {status: running, stage: parse, pages 3 of 10}
+21:23:02 job_94d88edb {status: running, stage: parse, pages 4 of 10}
+21:23:16 job_94d88edb {status: running, stage: parse, pages 5 of 10}
+21:23:30 job_94d88edb {status: running, stage: parse, pages 6 of 10}
+21:23:44 job_94d88edb {status: running, stage: parse, pages 7 of 10}
+21:23:57 job_94d88edb {status: running, stage: parse, pages 8 of 10}
+21:24:07 job_94d88edb {status: running, stage: export, pages 10 of 10}
+21:24:09 job_94d88edb {status: completed, stage: export, pages 10 of 10}

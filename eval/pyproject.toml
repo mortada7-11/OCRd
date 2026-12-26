@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocrd-eval"
+version = "0.1.0"
+description = "OCR engine and searchable-PDF evaluation harness for OCRd"
+requires-python = ">=3.12"
+dependencies = [
+  "pikepdf>=9,<11",
+  "pillow>=10.4,<12",
+  "pypdf>=5,<7",
+  "pypdfium2>=4.30,<6",
+  "reportlab>=4.2,<5",
+]
+
+[project.optional-dependencies]
+corpus = [
+  "weasyprint>=62,<68",
+  "matplotlib>=3.9,<4",
+]
+dev = [
+  "pytest>=8,<10",
+]
+
+[project.scripts]
+ocrd-eval = "ocrd_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ocrd_eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

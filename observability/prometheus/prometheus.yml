@@ -1,0 +1,59 @@
+# Example Prometheus configuration for OCRd. The targets are the service names and ports of the
+# Docker Compose deployment in deploy/, for a Prometheus on its networks: `public` for the API,
+# the web UI and the MCP server, `backend` for the workers and `inference` for vLLM. Elsewhere, replace
+# the targets with your own addresses.
+#
+# Start Prometheus with --enable-feature=exemplar-storage. Without it, the exemplars that link
+# the metrics to traces are dropped.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - ocrd-alerts.yml
+
+# The dashboards and alerts use the job names below: keep them.
+scrape_configs:
+  # Every API process, on the port of the API. No key is needed.
+  - job_name: ocrd-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]
+
+  # Every worker, one by one and not through a load balancer: each counts its own work. The port is
+  # the worker's --http-port. Workers listen on 127.0.0.1 unless --http-host says otherwise.
+  # Docker's DNS has the addresses of all replicas. Add gpu-worker-2 if you run a second GPU.
+  - job_name: ocrd-worker
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: [cpu-worker, gpu-worker]
+        type: A
+        port: 8001
+
+  # The web UI, on the port of its pages. No login is needed. It counts requests in the same metrics
+  # as the API, so only the job name tells them apart.
+  - job_name: ocrd-web
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["web:8080"]
+
+  # The MCP server, on the port that agents use. No key is needed. It counts requests in the same
+  # metrics too.
+  - job_name: ocrd-mcp
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["mcp:8090"]
+
+  # The vLLM server of the primary OCR engine. Its metrics are at /metrics, not under /v1, and
+  # need no key even if the server has one. Add vllm-2:8000 if you run a second GPU.
+  - job_name: ocrd-vllm
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["vllm:8000"]
+
+  # Optional: NVIDIA's dcgm-exporter (4.9 or later) on each GPU host, for the GPU panels.
+  - job_name: ocrd-gpu
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["ocrd-gpu-host:9400"]

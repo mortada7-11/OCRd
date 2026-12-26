@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ artifact.filename }}{% endblock %}
+{% block main %}
+<h1>{{ artifact.filename }}</h1>
+<p>
+  <a href="/jobs/{{ job_id }}">Back to the job</a>
+  <a href="/jobs/{{ job_id }}/artifacts/{{ artifact.id }}/content">Download</a>
+</p>
+{% if truncated %}<p class="hint">Only the beginning is shown. Download the file to read all of it.</p>{% endif %}
+{% if as_text_because %}<p class="hint">{{ as_text_because }}</p>{% endif %}
+{% if markdown is not none %}
+<article class="preview">{{ markdown }}</article>
+{% else %}
+<pre class="preview" dir="auto">{{ content }}</pre>
+{% endif %}
+{% endblock %}

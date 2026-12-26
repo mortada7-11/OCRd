@@ -1,0 +1,955 @@
+{
+  "engine": "ocrmypdf_tesseract",
+  "engine_version": "OCRmyPDF 15.2.0+dfsg1 / Tesseract tesseract 5.3.4",
+  "pinned": {
+    "ocrmypdf": "15.2.0+dfsg1",
+    "tesseract": "tesseract 5.3.4",
+    "languages": "fra+ara+eng",
+    "installed_tesseract_langs": [
+      "ara",
+      "eng",
+      "fra",
+      "osd"
+    ]
+  },
+  "config": {
+    "candidate": "overlay",
+    "source_pdf": "/work/OCRd-V2/eval/corpus/corpus.pdf",
+    "languages": "fra+ara+eng",
+    "optimize": 0,
+    "output_type": "pdf",
+    "jobs_levels": [
+      1,
+      4
+    ],
+    "primary_pdf": "/work/OCRd-V2/eval/results/phase0/work/ocrmypdf_tesseract/ocrmypdf_j1.pdf",
+    "primary_jobs": 1,
+    "command": "ocrmypdf --force-ocr --output-type {output_type} --optimize {optimize} -j {jobs} -l {languages} corpus.pdf out.pdf",
+    "text_layer": "Tesseract invisible word-level text layer via OCRmyPDF"
+  },
+  "aggregate": {
+    "pages": 10,
+    "nonblank_pages": 9,
+    "cer": 0.12462006079027356,
+    "wer": 0.1824175824175824,
+    "macro_cer_nonblank": 0.1929061272314162,
+    "macro_wer_nonblank": 0.2636484249557921,
+    "reading_order": 1.0,
+    "reading_order_coverage": 0.8133333333333332,
+    "table_cell_accuracy": 0.0,
+    "table_exact_match_rate": 0.0,
+    "formula_exact_match_rate": 0.0,
+    "formula_similarity": 0.0,
+    "arabic_pages": 3,
+    "arabic_presentation_form_chars": 0,
+    "arabic_logical_cer": 0.27860971103469573,
+    "arabic_reversed_word_fraction": 0.0,
+    "arabic_token_order_accuracy": 0.8663299663299663,
+    "blank_false_positive_pages": 0,
+    "blank_output_chars_total": 0,
+    "bbox_granularity_counts": {
+      "word": 8,
+      "char": 1,
+      "none": 1
+    },
+    "bbox_total": 469,
+    "by_language": {
+      "ara": {
+        "pages": 3,
+        "cer": 0.18527607361963191,
+        "wer": 0.2602739726027397,
+        "reading_order": 1.0,
+        "table_cell_accuracy": null,
+        "formula_similarity": null,
+        "arabic_logical_cer": 0.27860971103469573
+      },
+      "eng": {
+        "pages": 4,
+        "cer": 0.03306392358559882,
+        "wer": 0.08035714285714286,
+        "reading_order": 1.0,
+        "table_cell_accuracy": null,
+        "formula_similarity": 0.0,
+        "arabic_logical_cer": 0.016666666666666666
+      },
+      "fra": {
+        "pages": 5,
+        "cer": 0.08333333333333333,
+        "wer": 0.10175438596491228,
+        "reading_order": 1.0,
+        "table_cell_accuracy": 0.0,
+        "formula_similarity": null,
+        "arabic_logical_cer": 0.016666666666666666
+      },
+      "und": {
+        "pages": 1,
+        "cer": null,
+        "wer": null,
+        "reading_order": null,
+        "table_cell_accuracy": null,
+        "formula_similarity": null,
+        "arabic_logical_cer": null
+      }
+    },
+    "missing_pages": []
+  },
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 368,
+      "hyp_chars": 368,
+      "char_edits": 0,
+      "ref_words": 61,
+      "hyp_words": 61,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 61,
+      "latency_s": null,
+      "predicted_chars": 428,
+      "overlay": {
+        "show_ops": 61,
+        "show_ops_detail": {
+          "show_ops": 61,
+          "tj": 0,
+          "tj_array": 61,
+          "bt": 3,
+          "text_render_modes": 3,
+          "total_ops": 206
+        },
+        "gt_words": 61,
+        "show_ops_per_word": 1.0,
+        "chars": 436,
+        "nonspace_chars": 368,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.1800079345703125,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "02-english-article",
+      "languages": [
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "english"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 396,
+      "hyp_chars": 396,
+      "char_edits": 0,
+      "ref_words": 60,
+      "hyp_words": 60,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 60,
+      "latency_s": null,
+      "predicted_chars": 455,
+      "overlay": {
+        "show_ops": 60,
+        "show_ops_detail": {
+          "show_ops": 60,
+          "tj": 0,
+          "tj_array": 60,
+          "bt": 3,
+          "text_render_modes": 3,
+          "total_ops": 203
+        },
+        "gt_words": 60,
+        "show_ops_per_word": 1.0,
+        "chars": 465,
+        "nonspace_chars": 396,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.379974365234375,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "03-arabic-article",
+      "languages": [
+        "ara"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "arabic",
+        "rtl"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.15894039735099338,
+      "wer": 0.2727272727272727,
+      "ref_chars": 302,
+      "hyp_chars": 287,
+      "char_edits": 48,
+      "ref_words": 55,
+      "hyp_words": 52,
+      "word_edits": 15,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 0.3333333333333333,
+        "pairs": 0,
+        "correct_pairs": 0,
+        "found": [
+          "p1"
+        ],
+        "missing": [
+          "h1",
+          "p2"
+        ]
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 55,
+        "pred_arabic_tokens": 50,
+        "presentation_form_chars": 0,
+        "logical_cer": 0.15719063545150502,
+        "glyph_reversed_word_fraction": 0.0,
+        "reversed_word_fraction": 0.0,
+        "reversed_words": 0,
+        "checked_words": 45,
+        "token_order_accuracy": 0.998989898989899
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 56,
+      "latency_s": null,
+      "predicted_chars": 338,
+      "overlay": {
+        "show_ops": 56,
+        "show_ops_detail": {
+          "show_ops": 56,
+          "tj": 0,
+          "tj_array": 56,
+          "bt": 3,
+          "text_render_modes": 3,
+          "total_ops": 193
+        },
+        "gt_words": 55,
+        "show_ops_per_word": 1.018181818181818,
+        "chars": 347,
+        "nonspace_chars": 287,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.480003356933594,
+        "median_char_height_pt": 20.29998779296875,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "languages": [
+        "fra",
+        "ara",
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "mixed_language",
+        "french",
+        "arabic",
+        "english",
+        "rtl"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0027100271002710027,
+      "wer": 0.015625,
+      "ref_chars": 369,
+      "hyp_chars": 369,
+      "char_edits": 1,
+      "ref_words": 64,
+      "hyp_words": 64,
+      "word_edits": 1,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 0.8,
+        "pairs": 6,
+        "correct_pairs": 6,
+        "found": [
+          "h1",
+          "fr1",
+          "en1",
+          "fr2"
+        ],
+        "missing": [
+          "ar1"
+        ]
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 11,
+        "pred_arabic_tokens": 11,
+        "presentation_form_chars": 0,
+        "logical_cer": 0.016666666666666666,
+        "glyph_reversed_word_fraction": 0.0,
+        "reversed_word_fraction": 0.0,
+        "reversed_words": 0,
+        "checked_words": 10,
+        "token_order_accuracy": 1.0
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 64,
+      "latency_s": null,
+      "predicted_chars": 432,
+      "overlay": {
+        "show_ops": 64,
+        "show_ops_detail": {
+          "show_ops": 64,
+          "tj": 0,
+          "tj_array": 64,
+          "bt": 5,
+          "text_render_modes": 5,
+          "total_ops": 223
+        },
+        "gt_words": 64,
+        "show_ops_per_word": 1.0,
+        "chars": 442,
+        "nonspace_chars": 369,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.176025390625,
+        "median_char_height_pt": 11.165008544921875,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "05-two-column",
+      "languages": [
+        "eng",
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "multi_column",
+        "english",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 414,
+      "hyp_chars": 414,
+      "char_edits": 0,
+      "ref_words": 72,
+      "hyp_words": 72,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 21,
+        "correct_pairs": 21,
+        "found": [
+          "title",
+          "l1",
+          "l2",
+          "l3",
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 72,
+      "latency_s": null,
+      "predicted_chars": 485,
+      "overlay": {
+        "show_ops": 72,
+        "show_ops_detail": {
+          "show_ops": 72,
+          "tj": 0,
+          "tj_array": 72,
+          "bt": 7,
+          "text_render_modes": 7,
+          "total_ops": 255
+        },
+        "gt_words": 72,
+        "show_ops_per_word": 1.0,
+        "chars": 509,
+        "nonspace_chars": 414,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.320037841796875,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "06-table",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "table",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.043478260869565216,
+      "ref_chars": 244,
+      "hyp_chars": 244,
+      "char_edits": 0,
+      "ref_words": 46,
+      "hyp_words": 45,
+      "word_edits": 2,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 6,
+        "correct_pairs": 6,
+        "found": [
+          "h1",
+          "intro",
+          "table1",
+          "after"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 1,
+        "tables_found": 0,
+        "cell_accuracy": 0.0,
+        "exact_match_rate": 0.0
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 45,
+      "latency_s": null,
+      "predicted_chars": 288,
+      "overlay": {
+        "show_ops": 45,
+        "show_ops_detail": {
+          "show_ops": 45,
+          "tj": 0,
+          "tj_array": 45,
+          "bt": 4,
+          "text_render_modes": 4,
+          "total_ops": 165
+        },
+        "gt_words": 46,
+        "show_ops_per_word": 0.9782608695652174,
+        "chars": 302,
+        "nonspace_chars": 244,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.3200225830078125,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "07-formulas",
+      "languages": [
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "formula",
+        "english"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.24175824175824176,
+      "wer": 0.6071428571428571,
+      "ref_chars": 182,
+      "hyp_chars": 226,
+      "char_edits": 44,
+      "ref_words": 28,
+      "hyp_words": 45,
+      "word_edits": 17,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 6,
+        "correct_pairs": 6,
+        "found": [
+          "h1",
+          "intro",
+          "context1",
+          "closing"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 4,
+        "predicted_count": 0,
+        "exact_match_rate": 0.0,
+        "mean_similarity": 0.0,
+        "matched_count": 0
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "char",
+      "bbox_count": 45,
+      "latency_s": null,
+      "predicted_chars": 270,
+      "overlay": {
+        "show_ops": 45,
+        "show_ops_detail": {
+          "show_ops": 45,
+          "tj": 0,
+          "tj_array": 45,
+          "bt": 8,
+          "text_render_modes": 8,
+          "total_ops": 181
+        },
+        "gt_words": 28,
+        "show_ops_per_word": 1.6071428571428572,
+        "chars": 287,
+        "nonspace_chars": 227,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.511993408203125,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "08-skewed-french",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "skewed",
+        "scan",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.6244131455399061,
+      "wer": 0.6190476190476191,
+      "ref_chars": 213,
+      "hyp_chars": 214,
+      "char_edits": 133,
+      "ref_words": 42,
+      "hyp_words": 43,
+      "word_edits": 26,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 43,
+      "latency_s": null,
+      "predicted_chars": 256,
+      "overlay": {
+        "show_ops": 43,
+        "show_ops_detail": {
+          "show_ops": 43,
+          "tj": 0,
+          "tj_array": 43,
+          "bt": 6,
+          "text_render_modes": 6,
+          "total_ops": 164
+        },
+        "gt_words": 42,
+        "show_ops_per_word": 1.0238095238095237,
+        "chars": 266,
+        "nonspace_chars": 214,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.731544494628906,
+        "median_char_height_pt": 11.386871337890625,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "languages": [
+        "ara"
+      ],
+      "tags": [
+        "skewed",
+        "scan",
+        "arabic",
+        "rtl"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.7083333333333334,
+      "wer": 0.8148148148148148,
+      "ref_chars": 144,
+      "hyp_chars": 120,
+      "char_edits": 102,
+      "ref_words": 27,
+      "hyp_words": 19,
+      "word_edits": 22,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 0.0,
+        "pairs": 0,
+        "correct_pairs": 0,
+        "found": [],
+        "missing": [
+          "h1",
+          "p1",
+          "p2"
+        ]
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 27,
+        "pred_arabic_tokens": 20,
+        "presentation_form_chars": 0,
+        "logical_cer": 0.6619718309859155,
+        "glyph_reversed_word_fraction": 0.0,
+        "reversed_word_fraction": 0.0,
+        "reversed_words": 0,
+        "checked_words": 20,
+        "token_order_accuracy": 0.6
+      },
+      "bbox_granularity": "word",
+      "bbox_count": 23,
+      "latency_s": null,
+      "predicted_chars": 138,
+      "overlay": {
+        "show_ops": 23,
+        "show_ops_detail": {
+          "show_ops": 23,
+          "tj": 0,
+          "tj_array": 23,
+          "bt": 2,
+          "text_render_modes": 2,
+          "total_ops": 88
+        },
+        "gt_words": 27,
+        "show_ops_per_word": 0.8518518518518519,
+        "chars": 142,
+        "nonspace_chars": 120,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 5.696929931640625,
+        "median_char_height_pt": 18.55999755859375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "10-blank",
+      "languages": [
+        "und"
+      ],
+      "tags": [
+        "blank",
+        "scan"
+      ],
+      "blank": true,
+      "is_blank": true,
+      "blank_output_chars": 0,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 0,
+      "hyp_chars": 0,
+      "char_edits": 0,
+      "ref_words": 0,
+      "hyp_words": 0,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 0,
+        "correct_pairs": 0,
+        "found": [],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "none",
+      "bbox_count": 0,
+      "latency_s": null,
+      "predicted_chars": 0,
+      "overlay": {
+        "show_ops": 0,
+        "show_ops_detail": {
+          "show_ops": 0,
+          "tj": 0,
+          "tj_array": 0,
+          "bt": 0,
+          "text_render_modes": 0,
+          "total_ops": 11
+        },
+        "gt_words": 0,
+        "show_ops_per_word": null,
+        "chars": 0,
+        "nonspace_chars": 0,
+        "char_box_coverage": 0.0,
+        "median_char_width_pt": 0.0,
+        "median_char_height_pt": 0.0,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    }
+  ],
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "ocrmypdf -j workers",
+      "wall_s": 13.73994050400006,
+      "pages_per_sec": 0.7278051893375183,
+      "mean_latency_s": 1.373994050400006,
+      "p95_latency_s": null
+    },
+    {
+      "concurrency": 4,
+      "label": "ocrmypdf -j workers",
+      "wall_s": 5.192977477000113,
+      "pages_per_sec": 1.925677522055577,
+      "mean_latency_s": 0.5192977477000114,
+      "p95_latency_s": null
+    }
+  ],
+  "vram": {
+    "peak_mib": null,
+    "device": "CPU (Tesseract, no GPU used)"
+  },
+  "overlay": null
+}

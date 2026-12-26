@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]  # the first that knows SPDX licences and license-files
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocrd-v2"
+version = "0.1.0"
+description = "OCRd document parsing library, CLI and API service"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "pillow>=10.4,<12",
+  "pikepdf>=9,<11",
+  "pypdfium2>=5,<6",
+  "weasyprint==69.0",
+  "markdown-it-py>=4,<5",
+  "nh3>=0.3,<0.4",
+  "lxml>=4.8,<7",
+  "fonttools>=4.59.2,<5",
+  "pydyf>=0.11,<0.14",
+  "olefile>=0.47,<1",
+]
+
+[project.optional-dependencies]
+paddle = [
+  "paddleocr[doc-parser]==3.8.0",
+  "paddlex==3.8.0",
+  "py3langid==0.4.0",
+]
+api = [
+  "fastapi>=0.168,<1",
+  "sqlalchemy>=2.0.40,<2.1",
+  "alembic>=1.16,<2",
+  "uvicorn>=0.32,<1",
+  "python-dotenv>=1.1,<2",
+  "redis>=6,<9",
+  "h11>=0.14,<1",
+  "opentelemetry-sdk>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-grpc>=1.46,<2",
+  "prometheus-client>=0.27,<1",
+]
+web = [
+  "starlette>=1.11,<2",
+  "jinja2>=3.1,<4",
+  "markupsafe>=3,<4",
+  "python-multipart>=0.0.18,<1",
+  "httpx2>=2.18,<3",
+  "uvicorn>=0.32,<1",
+  "python-dotenv>=1.1,<2",
+  "opentelemetry-sdk>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-grpc>=1.46,<2",
+  "prometheus-client>=0.27,<1",
+]
+mcp = [
+  "mcp>=2.4.1,<2.5",  # mcp_server/tool_telemetry.py imports a private class
+  "starlette>=1.11,<2",
+  "httpx2>=2.18,<3",
+  "uvicorn>=0.32,<1",
+  "python-dotenv>=1.1,<2",
+  "opentelemetry-sdk>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-grpc>=1.46,<2",
+  "prometheus-client>=0.27,<1",
+]
+postgres = [
+  "psycopg[binary]>=3.2,<4",
+]
+s3 = [
+  "boto3>=1.40,<2",
+]
+dev = [
+  "ocrd-v2[api,s3,web,mcp]",
+  "pytest>=8,<10",
+  "fakeredis[lua]>=2.30,<3",
+  "trustme>=1.2,<2",
+]
+
+[project.scripts]
+ocrd-v2 = "ocrd_v2.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ocrd_v2*"]
+
+[tool.setuptools.package-data]
+ocrd_v2 = ["assets/*.ttf", "assets/*.icc", "assets/*.txt"]
+"ocrd_v2.api" = ["static/*/*"]
+"ocrd_v2.web" = ["templates/*.html", "static/*"]
+
+[tool.alembic]
+script_location = "ocrd_v2:migrations"
+file_template = "%%(rev)s_%%(slug)s"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

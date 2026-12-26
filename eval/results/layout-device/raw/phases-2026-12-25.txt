@@ -1,0 +1,86 @@
+18:40:40 before the stack: 11433, 20755
+18:42:58 with vLLM: 15918, 16270
+vLLM 12-25 18:42:43 [gpu_worker.py:436] Available KV cache memory: 1.74 GiB
+vLLM 12-25 18:42:43 [kv_cache_utils.py:1319] GPU KV cache size: 101,328 tokens
+18:42:58 start gpu-gpu | card used,free MiB: 15918, 16270
+gpu-gpu pass 2 10.6 s
+18:44:24 end gpu-gpu | card used,free MiB: 16006, 16182
+18:44:24 start big-a4 | card used,free MiB: 16006, 16182
+big-a4 pass 1 9.2 s
+18:45:09 end big-a4 | card used,free MiB: 16242, 15946
+18:45:09 start big-a3 | card used,free MiB: 16242, 15946
+big-a3 pass 1 12.1 s
+18:46:02 end big-a3 | card used,free MiB: 16334, 15854
+18:46:02 start overlay-only-a3 | card used,free MiB: 16334, 15854
+overlay-only-a3 pass 1 16.6 s
+18:47:02 end overlay-only-a3 | card used,free MiB: 16334, 15854
+18:47:03 start gpu-gpu-clean | card used,free MiB: 16334, 15854
+gpu-gpu-clean pass 0 33.3 s
+gpu-gpu-clean pass 1 10.5 s
+gpu-gpu-clean pass 2 10.5 s
+gpu-gpu-clean pass 3 10.5 s
+18:48:12 end gpu-gpu-clean | card used,free MiB: 16336, 15852
+18:48:13 start cap-1800 | card used,free MiB: 16336, 15852
+cap-1800 pass 0 33.5 s
+cap-1800 pass 1 10.5 s
+18:49:00 end cap-1800 | card used,free MiB: 16338, 15850
+18:49:00 start cap-1200 | card used,free MiB: 16338, 15850
+ocrd_v2.errors.EngineUnavailableError: PP-OCR overlay failed for page 0
+18:49:39 end cap-1200 | card used,free MiB: 16338, 15850
+18:49:39 start cap-800 | card used,free MiB: 16338, 15850
+ocrd_v2.errors.EngineUnavailableError: PP-OCR overlay failed for page 0
+18:50:17 end cap-800 | card used,free MiB: 16338, 15850
+18:50:19 start a4-cap-5000 | card used,free MiB: 16338, 15850
+a4-cap-5000 pass 0 32.3 s
+a4-cap-5000 pass 1 9.0 s
+18:51:04 end a4-cap-5000 | card used,free MiB: 16338, 15850
+18:51:04 start a4-cap-3000 | card used,free MiB: 16338, 15850
+ocrd_v2.errors.EngineUnavailableError: PP-OCR overlay failed for page 0
+18:51:43 end a4-cap-3000 | card used,free MiB: 16338, 15850
+18:51:43 start a4-layout-gpu | card used,free MiB: 16338, 15850
+a4-layout-gpu pass 0 178.2 s
+18:54:50 end a4-layout-gpu | card used,free MiB: 16338, 15850
+18:54:51 start square | card used,free MiB: 16338, 15850
+square pass 0 26.3 s
+square pass 1 2.8 s
+18:55:23 end square | card used,free MiB: 16338, 15850
+18:55:23 start a4-cap-4000 | card used,free MiB: 16338, 15850
+a4-cap-4000 pass 0 32.3 s
+a4-cap-4000 pass 1 9.0 s
+18:56:09 end a4-cap-4000 | card used,free MiB: 16338, 15850
+18:56:09 start adapter-gpu-cpu | card used,free MiB: 16338, 15850
+adapter-gpu-cpu pass 0 128.5 s
+18:58:24 end adapter-gpu-cpu | card used,free MiB: 16338, 15850
+18:58:24 start adapter-cpu-cpu | card used,free MiB: 16338, 15850
+adapter-cpu-cpu pass 0 129.3 s
+19:00:41 end adapter-cpu-cpu | card used,free MiB: 16338, 15850
+19:00:53 vLLM, no worker: 16338, 15850
+19:00:59 1 workers, nothing read yet: 16338, 15850
+api can reach the internet
+cpu-worker cannot reach the internet
+gpu-worker cannot reach the internet
+mcp can reach the internet
+postgres cannot reach the internet
+rustfs can reach the internet
+valkey cannot reach the internet
+vllm cannot reach the internet
+web can reach the internet
+office-fr-ar.docx: read by pdfium in 2 s (txt 252 B, markdown 278 B, json 3285 B, pdf_searchable 50436 B, pdf_reflowed 9729 B)
+01-french-article.png: read by paddleocr-vl in 24 s (txt 464 B, markdown 464 B, json 5630 B, pdf_searchable 1711397 B, pdf_reflowed 9017 B)
+The smoke test passed.
+19:01:34 after smoke.sh: 18555, 13633
+card peak MiB 18859 GPU mean % 11.7143
+19:02:58 1 workers, after work: 18859, 13329
+RAM peak 3106 MiB, oom_kill 0
+19:03:04 2 workers, nothing read yet: 18859, 13329
+card peak MiB 21378 GPU mean % 10.8644
+19:05:02 2 workers, after work: 21378, 10810
+RAM peak 3106 MiB, oom_kill 0
+RAM peak 3044 MiB, oom_kill 0
+19:05:09 4 workers, nothing read yet: 21378, 10810
+card peak MiB 26417 GPU mean % 18.1
+19:06:08 4 workers, after work: 26417, 5771
+RAM peak 3106 MiB, oom_kill 0
+RAM peak 3044 MiB, oom_kill 0
+RAM peak 2983 MiB, oom_kill 0
+RAM peak 2900 MiB, oom_kill 0

@@ -1,0 +1,281 @@
+{
+  "started": "2026-12-25T21:04:22+00:00",
+  "scenarios": [
+    "soak"
+  ],
+  "failed": [
+    "ocrd-t23-api-1: [274, 284, 299, 315] MiB at rest by quarter, 319 at most, limit 4096"
+  ],
+  "time_wait_peak": 405,
+  "dedupe": [
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    }
+  ],
+  "fifo": [
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    }
+  ],
+  "soak": {
+    "minutes": 15.0,
+    "rounds": 8,
+    "memory": {
+      "ocrd-t23-api-1": {
+        "mib_at_rest_by_quarter": [
+          274,
+          284,
+          299,
+          315
+        ],
+        "mib_peak": 319,
+        "mib_limit": 4096,
+        "samples": 95
+      },
+      "ocrd-t23-cpu-worker-1": {
+        "mib_at_rest_by_quarter": [
+          235,
+          246,
+          254,
+          255
+        ],
+        "mib_peak": 290,
+        "mib_limit": 8192,
+        "samples": 93
+      },
+      "ocrd-t23-gpu-worker-1": {
+        "mib_at_rest_by_quarter": [
+          2579,
+          2586,
+          2581,
+          2578
+        ],
+        "mib_peak": 2776,
+        "mib_limit": 10240,
+        "samples": 93
+      },
+      "ocrd-t23-mcp-1": {
+        "mib_at_rest_by_quarter": [
+          66,
+          66,
+          66,
+          66
+        ],
+        "mib_peak": 66,
+        "mib_limit": 1024,
+        "samples": 95
+      },
+      "ocrd-t23-postgres-1": {
+        "mib_at_rest_by_quarter": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "mib_peak": 59,
+        "mib_limit": 1024,
+        "samples": 95
+      },
+      "ocrd-t23-rustfs-1": {
+        "mib_at_rest_by_quarter": [
+          143,
+          163,
+          160,
+          158
+        ],
+        "mib_peak": 190,
+        "mib_limit": 2048,
+        "samples": 95
+      },
+      "ocrd-t23-valkey-1": {
+        "mib_at_rest_by_quarter": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "mib_peak": 7,
+        "mib_limit": 512,
+        "samples": 95
+      },
+      "ocrd-t23-vllm-1": {
+        "mib_at_rest_by_quarter": [
+          3621,
+          3621,
+          3621,
+          3621
+        ],
+        "mib_peak": 3621,
+        "mib_limit": 24576,
+        "samples": 95
+      },
+      "ocrd-t23-web-1": {
+        "mib_at_rest_by_quarter": [
+          45,
+          45,
+          45,
+          45
+        ],
+        "mib_peak": 45,
+        "mib_limit": 1536,
+        "samples": 95
+      }
+    }
+  }
+}

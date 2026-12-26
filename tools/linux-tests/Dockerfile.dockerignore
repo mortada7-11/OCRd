@@ -1,0 +1,4 @@
+*
+!pyproject.toml
+!tools/linux-tests/entrypoint.sh
+!tools/linux-tests/verapdf-auto-install.xml

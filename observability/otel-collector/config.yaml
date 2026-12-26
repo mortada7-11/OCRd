@@ -1,0 +1,54 @@
+# Example OpenTelemetry Collector configuration for OCRd: takes traces and logs from the API, the
+# workers, the web UI and the MCP server over OTLP, and passes them to Tempo and Loki. Replace the
+# endpoints with your own.
+#
+# Point the services at it with OTEL_EXPORTER_OTLP_ENDPOINT=http://<collector>:4318, or at port 4317
+# with OTEL_EXPORTER_OTLP_PROTOCOL=grpc. Prometheus scrapes the metrics itself: they do not come
+# through here.
+#
+# The ports below listen on all addresses, without authentication or encryption: anyone who reaches
+# 4317 or 4318 can write false traces and logs. Keep them on an internal network that only OCRd
+# is on, and do not publish them on the host.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+
+exporters:
+  otlp_grpc/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true # plain text; remove it if Tempo has a certificate
+    sending_queue:
+      batch:
+        enabled: true
+  otlp_http/loki:
+    endpoint: http://loki:3100/otlp
+    sending_queue:
+      batch:
+        enabled: true
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [otlp_grpc/tempo]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [otlp_http/loki]

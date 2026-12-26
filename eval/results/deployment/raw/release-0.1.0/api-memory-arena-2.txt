@@ -1,0 +1,8 @@
+ocrd-t23-apiB mix start 100.6
+  burst 1: 305 calls, 126.6 MiB
+  burst 2: 291 calls, 128.3 MiB
+  burst 3: 303 calls, 130.3 MiB
+  burst 4: 294 calls, 129.5 MiB
+  burst 5: 300 calls, 130.2 MiB
+  burst 6: 298 calls, 130.0 MiB
+  burst 7: 291 calls, 129.5 MiB

@@ -1,0 +1,69 @@
+{
+  "started": "2026-12-25T20:55:10+00:00",
+  "scenarios": [
+    "scaling",
+    "fifo",
+    "limits",
+    "dedupe",
+    "gc"
+  ],
+  "failed": [],
+  "time_wait_peak": 331,
+  "scaling": {
+    "documents": 16,
+    "by_workers": {
+      "1": {
+        "seconds": 138.3,
+        "pages_an_hour": 4164
+      },
+      "2": {
+        "seconds": 89.1,
+        "pages_an_hour": 6464
+      },
+      "4": {
+        "seconds": 58.6,
+        "pages_an_hour": 9825
+      }
+    }
+  },
+  "fifo": [
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 4,
+      "overtaken_by_s": 0.0012187957763671875,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "allowed_of_100_requests": 30
+    }
+  ],
+  "dedupe": [
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    }
+  ],
+  "gc": {
+    "jobs": 100,
+    "files_deleted": 600,
+    "seconds": 19.0
+  }
+}

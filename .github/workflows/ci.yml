@@ -1,0 +1,121 @@
+# Every push and pull request: the deterministic suite, with the fixture engine, SQLite and local
+# storage, and the types. Started by hand ("Run workflow"): the same suite with nothing skipped, against
+# PostgreSQL, Valkey and RustFS, and the tests of the evaluation harness. What needs a GPU runs on a
+# machine that has one. eval/agents/dev-environment.md has the table of all suites.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash  # with pipefail
+
+jobs:
+  tests:
+    name: tests (part ${{ matrix.part }} of 3)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - &python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            deploy/requirements/*.txt
+      # Without veraPDF, RustFS and promtool, whose tests are skipped; `full` has them.
+      - name: Install LibreOffice, its sandbox, Pango and a font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libreoffice-writer-nogui bubblewrap util-linux \
+            libpango-1.0-0 libpangoft2-1.0-0 fonts-hosny-amiri fonts-dejavu-core
+      - &sandbox
+        name: Let bubblewrap make user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # Everything is locked, in the versions that the images have, so a commit gives the same result again.
+      - &packages
+        name: Install the package and what the tests need
+        run: |
+          pip install --require-hashes -r deploy/requirements/tests.txt
+          pip install --no-deps --no-build-isolation -e . -e eval
+      - &pytest
+        name: Run this part of the suite
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          mapfile -t files < <(printf '%s\n' tests/test_*.py | awk -v part="$PART" 'NR % 3 == part - 1')
+          python -m pytest -rs --durations=10 --basetemp "$RUNNER_TEMP/pytest" "${files[@]}"
+
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *python
+      - *packages
+      - run: python -m mypy src
+
+  full:
+    name: full (part ${{ matrix.part }} of 3)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    services:
+      postgres:
+        image: postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["127.0.0.1:55432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+      valkey:
+        image: valkey/valkey:8.1.13-alpine@sha256:082126f460d612af52b7266ca1b20e870a2f03487c680fabd1d6c053f6d2d6b1
+        ports: ["127.0.0.1:56379:6379"]
+        options: --health-cmd "valkey-cli ping" --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      OCRD_TEST_DATABASE_URL: postgresql+psycopg://postgres:test@127.0.0.1:55432/postgres
+      OCRD_TEST_REDIS_URL: redis://127.0.0.1:56379/0
+    steps:
+      - *checkout
+      - *python
+      # The tests start the RustFS that this installs.
+      - name: Install every tool that the suite uses
+        run: sudo bash tools/setup-wsl.sh
+      - *sandbox
+      - *packages
+      - *pytest
+
+  evaluation-harness:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *python
+      - *packages
+      - run: python -m pytest
+        working-directory: eval

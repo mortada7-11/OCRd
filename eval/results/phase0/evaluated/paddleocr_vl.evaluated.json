@@ -1,0 +1,765 @@
+{
+  "engine": "paddleocr_vl",
+  "engine_version": "PaddleOCR 3.8.0 / PaddleX 3.8.0 / PaddlePaddle 3.3.1 / PaddleOCR-VL-1.8 + PP-DocLayoutV4 / vLLM 0.19.0",
+  "pinned": {
+    "paddleocr": "3.8.0",
+    "paddlex": "3.8.0",
+    "paddlepaddle": "3.3.1 (CPU layout client; GPU wheel optional)",
+    "vllm": "0.19.0 (PaddleOCR 3.8.0 official deployment pin)",
+    "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "model_revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+    "model_weights_sha256": "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61",
+    "pipeline_version": "v1.8",
+    "layout_model": "PP-DocLayoutV4",
+    "layout_model_source": "PaddlePaddle/PP-DocLayoutV4 via paddlex==3.8.0",
+    "layout_weights_sha256": "7d05848c1c8639b11c550b3579c46050079489d1dceb236e84c373ba29cbcc8b",
+    "serve_args": "--trust-remote-code --max-num-batched-tokens 16384 --no-enable-prefix-caching --mm-processor-cache-gb 0"
+  },
+  "config": {
+    "candidate": "primary",
+    "pipeline_version": "v1.8",
+    "layout_model": "PP-DocLayoutV4",
+    "vl_backend": "vllm-server",
+    "vl_rec_server_url": "http://127.0.0.1:8118/v1",
+    "use_layout_deform": true,
+    "device_layout": "cpu",
+    "init_s": 1.3182499360000293,
+    "worker_command": [
+      "/home/moro/ocrd-paddle-venv/bin/python",
+      "/work/OCRd-V2/eval/workers/paddleocr_vl_worker.py",
+      "--corpus-dir",
+      "/work/OCRd-V2/eval/corpus",
+      "--out-json",
+      "/tmp/ocrd-phase0/paddleocr_vl/paddleocr_vl_worker.json",
+      "--artifacts-dir",
+      "/tmp/ocrd-phase0/paddleocr_vl/artifacts",
+      "--server-url",
+      "http://127.0.0.1:8118/v1",
+      "--device",
+      "cpu",
+      "--pipeline-version",
+      "v1.8",
+      "--use-layout-deform"
+    ],
+    "bbox_granularity_note": "PP-DocLayoutV4 layout blocks; VLM Markdown output"
+  },
+  "aggregate": {
+    "pages": 10,
+    "nonblank_pages": 9,
+    "cer": 0.060487038491751764,
+    "wer": 0.07390300230946882,
+    "macro_cer_nonblank": 0.04133118625872249,
+    "macro_wer_nonblank": 0.04938271604938271,
+    "reading_order": 0.9894179894179894,
+    "reading_order_coverage": 1.0,
+    "table_cell_accuracy": 1.0,
+    "table_exact_match_rate": 1.0,
+    "formula_exact_match_rate": 1.0,
+    "formula_similarity": 1.0,
+    "arabic_pages": 3,
+    "arabic_presentation_form_chars": 0,
+    "arabic_logical_cer": 0.0,
+    "arabic_reversed_word_fraction": 0.0,
+    "arabic_token_order_accuracy": 1.0,
+    "blank_false_positive_pages": 0,
+    "blank_output_chars_total": 0,
+    "bbox_granularity_counts": {
+      "block": 10
+    },
+    "bbox_total": 40,
+    "by_language": {
+      "ara": {
+        "pages": 3,
+        "cer": 0.0,
+        "wer": 0.0,
+        "reading_order": 1.0,
+        "table_cell_accuracy": null,
+        "formula_similarity": null,
+        "arabic_logical_cer": 0.0
+      },
+      "eng": {
+        "pages": 4,
+        "cer": 0.11315209404849376,
+        "wer": 0.14285714285714285,
+        "reading_order": 0.9761904761904762,
+        "table_cell_accuracy": null,
+        "formula_similarity": 1.0,
+        "arabic_logical_cer": 0.0
+      },
+      "fra": {
+        "pages": 5,
+        "cer": 0.1011826544021025,
+        "wer": 0.12167300380228137,
+        "reading_order": 0.980952380952381,
+        "table_cell_accuracy": 1.0,
+        "formula_similarity": null,
+        "arabic_logical_cer": 0.0
+      },
+      "und": {
+        "pages": 1,
+        "cer": null,
+        "wer": null,
+        "reading_order": null,
+        "table_cell_accuracy": null,
+        "formula_similarity": null,
+        "arabic_logical_cer": null
+      }
+    },
+    "missing_pages": []
+  },
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 368,
+      "hyp_chars": 368,
+      "char_edits": 0,
+      "ref_words": 61,
+      "hyp_words": 61,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "latency_s": 7.345717078999996,
+      "predicted_chars": 428
+    },
+    {
+      "page_id": "02-english-article",
+      "languages": [
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "english"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 396,
+      "hyp_chars": 396,
+      "char_edits": 0,
+      "ref_words": 60,
+      "hyp_words": 60,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "latency_s": 3.8146168290000446,
+      "predicted_chars": 455
+    },
+    {
+      "page_id": "03-arabic-article",
+      "languages": [
+        "ara"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "arabic",
+        "rtl"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 302,
+      "hyp_chars": 302,
+      "char_edits": 0,
+      "ref_words": 55,
+      "hyp_words": 55,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 55,
+        "pred_arabic_tokens": 55,
+        "presentation_form_chars": 0,
+        "logical_cer": 0.0,
+        "glyph_reversed_word_fraction": 0.0,
+        "reversed_word_fraction": 0.0,
+        "reversed_words": 0,
+        "checked_words": 55,
+        "token_order_accuracy": 1.0
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "latency_s": 4.040656225000021,
+      "predicted_chars": 356
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "languages": [
+        "fra",
+        "ara",
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "mixed_language",
+        "french",
+        "arabic",
+        "english",
+        "rtl"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 369,
+      "hyp_chars": 369,
+      "char_edits": 0,
+      "ref_words": 64,
+      "hyp_words": 64,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 10,
+        "correct_pairs": 10,
+        "found": [
+          "h1",
+          "fr1",
+          "ar1",
+          "en1",
+          "fr2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 11,
+        "pred_arabic_tokens": 11,
+        "presentation_form_chars": 0,
+        "logical_cer": 0.0,
+        "glyph_reversed_word_fraction": 0.0,
+        "reversed_word_fraction": 0.0,
+        "reversed_words": 0,
+        "checked_words": 11,
+        "token_order_accuracy": 1.0
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 5,
+      "latency_s": 3.1247525930000393,
+      "predicted_chars": 432
+    },
+    {
+      "page_id": "05-two-column",
+      "languages": [
+        "eng",
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "multi_column",
+        "english",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.3719806763285024,
+      "wer": 0.4444444444444444,
+      "ref_chars": 414,
+      "hyp_chars": 414,
+      "char_edits": 154,
+      "ref_words": 72,
+      "hyp_words": 72,
+      "word_edits": 32,
+      "reading_order": {
+        "score": 0.9047619047619048,
+        "coverage": 1.0,
+        "pairs": 21,
+        "correct_pairs": 19,
+        "found": [
+          "title",
+          "l1",
+          "l2",
+          "l3",
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 7,
+      "latency_s": 4.57477424800004,
+      "predicted_chars": 485
+    },
+    {
+      "page_id": "06-table",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "table",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 158,
+      "hyp_chars": 158,
+      "char_edits": 0,
+      "ref_words": 24,
+      "hyp_words": 24,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 6,
+        "correct_pairs": 6,
+        "found": [
+          "h1",
+          "intro",
+          "table1",
+          "after"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 1,
+        "tables_found": 1,
+        "cell_accuracy": 1.0,
+        "exact_match_rate": 1.0
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 4,
+      "latency_s": 6.548224127000026,
+      "predicted_chars": 181
+    },
+    {
+      "page_id": "07-formulas",
+      "languages": [
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "formula",
+        "english"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 182,
+      "hyp_chars": 182,
+      "char_edits": 0,
+      "ref_words": 28,
+      "hyp_words": 28,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 6,
+        "correct_pairs": 6,
+        "found": [
+          "h1",
+          "intro",
+          "context1",
+          "closing"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 4,
+        "predicted_count": 4,
+        "exact_match_rate": 1.0,
+        "mean_similarity": 1.0,
+        "matched_count": 4
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 8,
+      "latency_s": 3.633815883000011,
+      "predicted_chars": 209
+    },
+    {
+      "page_id": "08-skewed-french",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "skewed",
+        "scan",
+        "french"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 213,
+      "hyp_chars": 213,
+      "char_edits": 0,
+      "ref_words": 42,
+      "hyp_words": 42,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "latency_s": 3.0899237849999963,
+      "predicted_chars": 254
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "languages": [
+        "ara"
+      ],
+      "tags": [
+        "skewed",
+        "scan",
+        "arabic",
+        "rtl"
+      ],
+      "blank": false,
+      "is_blank": false,
+      "blank_output_chars": null,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 144,
+      "hyp_chars": 144,
+      "char_edits": 0,
+      "ref_words": 27,
+      "hyp_words": 27,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 3,
+        "correct_pairs": 3,
+        "found": [
+          "h1",
+          "p1",
+          "p2"
+        ],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 27,
+        "pred_arabic_tokens": 27,
+        "presentation_form_chars": 0,
+        "logical_cer": 0.0,
+        "glyph_reversed_word_fraction": 0.0,
+        "reversed_word_fraction": 0.0,
+        "reversed_words": 0,
+        "checked_words": 27,
+        "token_order_accuracy": 1.0
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "latency_s": 3.170877227999995,
+      "predicted_chars": 170
+    },
+    {
+      "page_id": "10-blank",
+      "languages": [
+        "und"
+      ],
+      "tags": [
+        "blank",
+        "scan"
+      ],
+      "blank": true,
+      "is_blank": true,
+      "blank_output_chars": 0,
+      "cer": 0.0,
+      "wer": 0.0,
+      "ref_chars": 0,
+      "hyp_chars": 0,
+      "char_edits": 0,
+      "ref_words": 0,
+      "hyp_words": 0,
+      "word_edits": 0,
+      "reading_order": {
+        "score": 1.0,
+        "coverage": 1.0,
+        "pairs": 0,
+        "correct_pairs": 0,
+        "found": [],
+        "missing": []
+      },
+      "table": {
+        "gt_count": 0,
+        "tables_found": 0,
+        "cell_accuracy": null,
+        "exact_match_rate": null
+      },
+      "formula": {
+        "gt_count": 0,
+        "predicted_count": 0,
+        "exact_match_rate": null,
+        "mean_similarity": null,
+        "matched_count": null
+      },
+      "arabic": {
+        "gt_arabic_tokens": 0,
+        "pred_arabic_tokens": 0,
+        "presentation_form_chars": 0,
+        "logical_cer": null,
+        "glyph_reversed_word_fraction": null,
+        "reversed_word_fraction": null,
+        "reversed_words": 0,
+        "checked_words": 0,
+        "token_order_accuracy": null
+      },
+      "bbox_granularity": "block",
+      "bbox_count": 1,
+      "latency_s": 3.365080401,
+      "predicted_chars": 0
+    }
+  ],
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "sequential page pipeline",
+      "wall_s": 48.948578215000055,
+      "pages_per_sec": 0.20429602584320924,
+      "mean_latency_s": 4.270843839800017,
+      "p95_latency_s": 7.345717078999996
+    }
+  ],
+  "vram": {
+    "gpu_name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_mib": 8192,
+    "idle_or_baseline_mib": 6740,
+    "peak_mib": 7012,
+    "min_mib": 6738,
+    "samples": 196,
+    "server_idle_or_baseline_mib": 6740,
+    "note": "GPU memory sampled across the vLLM server and PaddleX layout client"
+  },
+  "overlay": null
+}

@@ -1,0 +1,118 @@
+2026-12-23T22:21:07Z build of our images start
+2026-12-23T22:33:40Z build of our images end
+2026-12-23T22:34:21Z pull of vLLM start
+2026-12-23T23:03:03Z pull of vLLM end, about 23:01
+2026-12-23T23:03:04Z bundle of all four parts, images cached, start
+2026-12-23T23:05:10Z bundle of all four parts end
+2026-12-23T23:05:23Z bundle of all four parts, images cached, start
+2026-12-23T23:12:18Z bundle of all four parts end
+2026-12-23T23:13:33Z install start
+2026-12-23T23:18:28Z other agent: tests start
+2026-12-23T23:19:07Z other agent: tests end
+2026-12-23T23:19:30Z other agent: tests start
+2026-12-23T23:19:37Z other agent: tests end
+2026-12-23T23:20:16Z other agent: tests start
+2026-12-23T23:20:32Z other agent: tests end
+2026-12-23T23:20:51Z other agent: tests start
+2026-12-23T23:22:25Z other agent: tests end
+2026-12-23T23:22:29Z install end
+2026-12-23T23:22:32Z other agent: tests start
+2026-12-23T23:22:34Z other agent: tests end
+2026-12-23T23:22:34Z other agent: tests start
+2026-12-23T23:22:36Z other agent: tests end
+2026-12-23T23:22:36Z other agent: tests start
+2026-12-23T23:22:37Z other agent: tests end
+2026-12-23T23:22:37Z other agent: tests start
+2026-12-23T23:22:39Z other agent: tests end
+2026-12-23T23:22:39Z other agent: tests start
+2026-12-23T23:22:53Z first start: compose up, vLLM starting
+2026-12-23T23:23:44Z other agent: tests end
+2026-12-23T23:23:50Z other agent: tests start
+2026-12-23T23:23:51Z other agent: tests end
+2026-12-23T23:23:52Z other agent: tests start
+2026-12-23T23:23:53Z other agent: tests end
+2026-12-23T23:23:53Z other agent: tests start
+2026-12-23T23:23:55Z other agent: tests end
+2026-12-23T23:23:55Z other agent: tests start
+2026-12-23T23:23:57Z other agent: tests end
+2026-12-23T23:23:57Z other agent: tests start
+2026-12-23T23:23:59Z other agent: tests end
+2026-12-23T23:24:27Z first start: compose up returned
+2026-12-23T23:24:32Z other agent: tests start
+2026-12-23T23:24:35Z idle after start: start
+2026-12-23T23:24:36Z other agent: tests end
+2026-12-23T23:24:57Z other agent: tests start
+2026-12-23T23:26:25Z other agent: tests end
+2026-12-23T23:26:39Z other agent: tests start
+2026-12-23T23:26:41Z other agent: tests end
+2026-12-23T23:26:41Z other agent: tests start
+2026-12-23T23:27:10Z other agent: tests end
+2026-12-23T23:27:11Z idle after start: end
+2026-12-23T23:27:11Z smoke run 1: start
+2026-12-23T23:28:06Z smoke run 1: end
+2026-12-23T23:28:06Z smoke run 2: start
+2026-12-23T23:28:41Z smoke run 2: end
+2026-12-23T23:28:49Z isolated: compose up
+2026-12-23T23:28:54Z other agent: tests start
+2026-12-23T23:30:27Z other agent: tests end
+2026-12-23T23:30:35Z other agent: tests start
+2026-12-23T23:31:09Z smoke run 3 isolated: start
+2026-12-23T23:32:50Z other agent: tests end
+2026-12-23T23:33:51Z smoke run 3 isolated: end
+2026-12-23T23:34:46Z other agent: tests start
+2026-12-23T23:34:53Z other agent: tests end
+2026-12-23T23:34:53Z compose down
+2026-12-23T23:35:05Z other agent: tests start
+2026-12-23T23:35:15Z second start, isolated: compose up, vLLM starting
+2026-12-23T23:36:45Z second start: compose up returned
+2026-12-23T23:36:45Z smoke run 4 isolated: start
+2026-12-23T23:37:08Z other agent: tests end
+2026-12-23T23:37:16Z other agent: tests start
+2026-12-23T23:38:10Z smoke run 4 isolated: end
+2026-12-23T23:39:00Z third start: compose up, vLLM starting
+2026-12-23T23:39:01Z other agent: tests end
+2026-12-23T23:40:09Z third start: compose up returned
+2026-12-23T23:40:17Z warm-up, 1 page scan: start
+2026-12-23T23:40:56Z warm-up: end
+2026-12-23T23:41:11Z one document, 6 pages, scanned PDF: start
+2026-12-23T23:43:42Z one document, 6 pages: end
+2026-12-23T23:43:55Z 2 GPU workers: compose up
+2026-12-23T23:44:00Z warm-up of 2 workers: start
+2026-12-23T23:45:41Z warm-up of 2 workers: end
+2026-12-23T23:45:51Z 2 documents at once, 6 pages each, scanned PDF: start
+2026-12-23T23:51:03Z 2 documents at once: end
+2026-12-23T23:51:51Z back to 1 GPU worker, because the VM ran out of memory
+2026-12-23T23:52:45Z kill during one document of 6 pages: start
+2026-12-23T23:54:06Z kill of the GPU worker
+2026-12-23T23:54:13Z GPU worker started again
+2026-12-23T23:57:03Z kill: end
+2026-12-23T23:57:08Z stop-vllm during one document of 6 pages: start
+2026-12-23T23:59:33Z vLLM stop
+2026-12-24T00:00:38Z vLLM started again
+2026-12-24T00:03:54Z stop-vllm: end
+2026-12-24T00:04:29Z idle, warm vLLM and a fresh GPU worker: start
+2026-12-24T00:05:29Z idle: end
+2026-12-24T00:05:29Z long document 1, 10 pages, scanned PDF: start
+2026-12-24T00:09:04Z long document 1: end
+2026-12-24T00:09:04Z long document 2, 10 pages, scanned PDF: start
+2026-12-24T00:12:33Z long document 2: end
+2026-12-24T00:12:52Z 8 cores and threads for the GPU worker, 6 pages, scanned PDF: start
+2026-12-24T00:15:32Z 8 cores: end
+2026-12-24T00:15:39Z 2 cores and threads for the GPU worker, 6 pages, scanned PDF: start
+2026-12-24T00:18:41Z 2 cores: end
+2026-12-24T00:19:08Z previews: start
+2026-12-24T00:19:27Z previews: end
+2026-12-24T00:19:58Z vLLM alone, 1 to 32 text regions at once: start
+2026-12-24T00:19:59Z vLLM alone: end
+2026-12-24T00:20:07Z vLLM alone, second try, 1 to 32 text regions at once: start
+2026-12-24T00:22:36Z vLLM alone: end
+2026-12-24T00:22:46Z idle after all documents: start
+2026-12-24T00:23:33Z idle after all documents: end
+2026-12-24T00:23:34Z compose stop
+2026-12-24T00:23:39Z last phase of t22-gpu ended
+2026-12-24T00:24:55Z SIGTERM check with the fixed engine: start
+2026-12-24T00:25:06Z SIGTERM check: start
+2026-12-24T00:30:04Z SIGTERM check: end
+2026-12-24T00:30:16Z build of our images with the fix: start
+2026-12-24T00:33:06Z smoke test of the rebuilt images: start
+2026-12-24T00:33:59Z smoke test of the rebuilt images: end

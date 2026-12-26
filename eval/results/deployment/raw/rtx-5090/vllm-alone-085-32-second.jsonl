@@ -1,0 +1,5 @@
+PaddleOCR-VL-1.8-0.9B@7ce6ff8e4aac449e61f6086641912161b09216ae+gpu=0.85+seqs=32+batch=16384
+{"at_once": 32, "done": 384, "errors": 0, "per_s": 12.6, "pages_per_s": 3.24, "tokens_per_s": 312, "p50": 0.63, "p95": 22.8, "first_error": []}
+{"at_once": 1, "done": 380, "errors": 0, "per_s": 12.6, "pages_per_s": 3.24, "tokens_per_s": 313, "p50": 0.07, "p95": 0.14, "first_error": []}
+{"at_once": 8, "done": 990, "errors": 0, "per_s": 32.9, "pages_per_s": 8.42, "tokens_per_s": 815, "p50": 0.22, "p95": 0.53, "first_error": []}
+{"at_once": 64, "done": 1221, "errors": 0, "per_s": 39.5, "pages_per_s": 10.12, "tokens_per_s": 979, "p50": 1.45, "p95": 2.84, "first_error": []}

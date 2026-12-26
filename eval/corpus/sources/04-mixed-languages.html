@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #ffffff; color: #111111; }
+  .block { position: absolute; box-sizing: border-box; margin: 0; overflow: hidden; }
+  .serif { font-family: 'Liberation Serif', 'DejaVu Serif', serif; }
+  .sans { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; }
+  .arabic { font-family: 'Amiri', 'DejaVu Sans', serif; }
+  table.data { border-collapse: collapse; width: 100%; font-family: 'Liberation Sans', sans-serif;
+               font-size: 11pt; color: #111; }
+  table.data th, table.data td { border: 0.35mm solid #111; padding: 1.8mm 2.5mm; text-align: left; }
+  table.data th { font-weight: 700; }
+  img.formula { display: block; }
+</style>
+</head>
+<body>
+<h1 class="block sans" lang="fra" style="left:20mm;top:22mm;width:170mm;height:15mm;font-size:20pt;font-weight:700;line-height:1.15;">Dossier multilingue</h1>
+<p class="block serif" lang="fra" style="left:20mm;top:50mm;width:170mm;height:28mm;font-size:11.5pt;line-height:1.42;text-align:left;">Le présent document rassemble trois langues sur une même page afin d&#x27;évaluer la détection automatique de la langue et l&#x27;ordre de lecture.</p>
+<p class="block serif arabic" lang="ara" dir="rtl" style="left:20mm;top:88mm;width:170mm;height:28mm;font-size:15pt;line-height:1.65;text-align:right;direction:rtl;">يجب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات.</p>
+<p class="block serif" lang="eng" style="left:20mm;top:126mm;width:170mm;height:28mm;font-size:11.5pt;line-height:1.42;text-align:left;">Accurate language identification helps the parser select the right post-processing rules for each region.</p>
+<p class="block serif" lang="fra" style="left:20mm;top:164mm;width:170mm;height:28mm;font-size:11.5pt;line-height:1.42;text-align:left;">Une dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.</p>
+</body>
+</html>

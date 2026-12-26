@@ -1,0 +1,18 @@
+.venv*/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+eval/.runs/
+eval/results/**/tmp/
+models/
+*.log
+.env
+ocrd-dev.db
+ocrd-dev-storage/
+
+/deploy/secrets/
+
+# Local issues and specs: eval/agents/issue-tracker.md
+/.scratch/

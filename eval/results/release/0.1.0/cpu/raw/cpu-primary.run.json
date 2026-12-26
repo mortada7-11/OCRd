@@ -1,0 +1,123 @@
+{
+  "engine": "cpu-primary",
+  "engine_version": "paddleocr-vl v1.8-b419badba62ce4aa",
+  "config": {
+    "device": "cpu",
+    "device_layout": "cpu",
+    "vl_backend": "vllm-server",
+    "cpu_threads": "4",
+    "pages_that_changed_between_passes": [],
+    "seconds_by_pass": [
+      {
+        "01-french-article": 20.29359458899853,
+        "02-english-article": 16.7219674460066,
+        "03-arabic-article": 12.762498418996984,
+        "04-mixed-languages": 16.266871514999366,
+        "05-two-column": 14.432628583999758,
+        "06-table": 16.008385783003177,
+        "07-formulas": 15.272676427994156,
+        "08-skewed-french": 13.32865247999871,
+        "09-skewed-arabic": 11.142836097998952,
+        "10-blank": 0.2767811489975429
+      },
+      {
+        "01-french-article": 14.8014710369971,
+        "02-english-article": 15.714081254998746,
+        "03-arabic-article": 13.158692116994644,
+        "04-mixed-languages": 16.134956344001694,
+        "05-two-column": 14.639560942996468,
+        "06-table": 16.469388668003376,
+        "07-formulas": 15.807120352998027,
+        "08-skewed-french": 13.33815406299982,
+        "09-skewed-arabic": 11.280404691002332,
+        "10-blank": 0.2615357939939713
+      }
+    ]
+  },
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "adapter, 1 warm passes",
+      "wall_s": 131.60536526498618,
+      "pages_per_sec": 0.07598474408596559,
+      "mean_latency_s": 13.160536526498618
+    }
+  ],
+  "vram": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "total_mib": 32607,
+    "idle_or_baseline_mib": 21430,
+    "peak_mib": 21450,
+    "min_mib": 21430,
+    "samples": 978
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "created_at": "2026-12-25T20:43:25+00:00"
+  },
+  "created_at": "2026-12-25T20:43:25+00:00",
+  "use_overlay_text": false,
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "markdown": "<!-- page 1 -->\n\n## La transition énergétique en France\n\nDepuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables.\nLes éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale.\n\nLes chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports urbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.\n",
+      "latency_s": 14.8014710369971,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "02-english-article",
+      "markdown": "<!-- page 1 -->\n\n# Urban Water Systems in the Twenty-First Century\n\nMany cities are redesigning their water networks to reduce leakage and improve resilience during prolonged droughts. Sensors installed along underground pipes now report pressure and flow data every few minutes.\n\nEngineers combine these measurements with weather forecasts to schedule maintenance before failures occur. Public acceptance remains essential, because tariff changes require clear communication.\n",
+      "latency_s": 15.714081254998746,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "03-arabic-article",
+      "markdown": "<!-- page 1 -->\n\nاللغة العربية في العصر الرقمي\n\nتشهد اللغة العربية تطورا ملحوظا في استخداماتها الرقمية حيث أصبحت المحتوى الأساسي للعديد من المنصات التعليمية والإخبارية. ويحرص الباحثون على حفظ النص العربي بترميز يونيكود المنطقي دون تشكيل مسبق.\n\nتسهم الأدوات البرمجية الحديثة في تحسين التعرف الضوئي على الحروف إلا أن جودة الاستخراج تعتمد على وضوح الصورة ودقة النماذج المستخدمة.\n",
+      "latency_s": 13.158692116994644,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "markdown": "<!-- page 1 -->\n\n## Dossier multilingue\n\nLe présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique de la langue et l'ordre de lecture.\n\nيجب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات.\n\nAccurate language identification helps the parser select the right post-processing rules for each region.\n\nUne dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.\n",
+      "latency_s": 16.134956344001694,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "05-two-column",
+      "markdown": "<!-- page 1 -->\n\n## Rapport de synthèse / Summary Report\n\n## Left Column: Background\n\nThe first column introduces the main research question and reviews earlier studies on document layout analysis.\n\n## Colonne de droite : Résultats\n\nLa deuxième colonne présente les résultats principaux et compare les performances des moteurs évalués.\n\nAdaptive reading order must follow the column from top to bottom before moving to the right.\nUne lecture correcte respecte chaque colonne séparément au lieu d'alterner les lignes.\n",
+      "latency_s": 14.639560942996468,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "06-table",
+      "markdown": "<!-- page 1 -->\n\n## Indicateurs de performance\n\nLe tableau ci-dessous présente les résultats trimestriels de trois régions.\n\n<table><tr><td>Région</td><td>Pages traitées</td><td>Taux de réussite</td></tr><tr><td>Nord</td><td>1250</td><td>98,4 %</td></tr><tr><td>Centre</td><td>980</td><td>97,1 %</td></tr><tr><td>Sud</td><td>1420</td><td>96,8 %</td></tr><tr><td>Total</td><td>3650</td><td>97,4 %</td></tr></table>\n\nCes mesures incluent le prétraitement des images et l'extraction des tableaux.\n",
+      "latency_s": 16.469388668003376,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "07-formulas",
+      "markdown": "<!-- page 1 -->\n\n## Selected Physical Formulas\n\nThe following expressions summarize basic relationships used in the worked examples.\n\n$$\nE=mc^{2}\n$$\n\nMass-energy equivalence relates rest mass to energy.\n\n$$\na^{2}+b^{2}=c^{2}\n$$\n\n$$\nx=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}\n$$\n\n$$\nf(x)=\\int_{0}^{\\infty}e^{-t^{2}}dt=\\frac{\\sqrt{\\pi}}{2}\n$$\n\nEach formula should be transcribed as LaTeX.\n",
+      "latency_s": 15.807120352998027,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "08-skewed-french",
+      "markdown": "<!-- page 1 -->\n\n## Compte rendu de la réunion annuelle\n\nLa réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des travaux.\n\nLes participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.\n",
+      "latency_s": 13.33815406299982,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "markdown": "<!-- page 1 -->\n\nتقرير عن جودة الخدمات\n\nناقش الفريق نتائج الاختبارات الأخيرة وسبل تحسين سرعة المعالجة على الخوادم.\n\nتم الاتفاق على إعداد خطة جديدة لضمان دقة الاستخراج وسلامة النصوص العربية.\n",
+      "latency_s": 11.280404691002332,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "10-blank",
+      "markdown": "<!-- page 1 -->\n",
+      "latency_s": 0.2615357939939713,
+      "bbox_granularity": "block"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "started": "2026-12-25T19:46:42+00:00",
+  "scenarios": [
+    "soak"
+  ],
+  "failed": [],
+  "time_wait_peak": 467,
+  "dedupe": [
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    },
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    }
+  ],
+  "fifo": [
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "allowed_of_100_requests": 30
+    },
+    {
+      "allowed_of_100_requests": 30
+    }
+  ],
+  "soak": {
+    "minutes": 3.0,
+    "rounds": 2,
+    "memory": {
+      "ocrd-t23-api-1": {
+        "mib_by_quarter": [
+          367,
+          365,
+          367,
+          366
+        ],
+        "mib_peak": 368,
+        "samples": 16
+      },
+      "ocrd-t23-cpu-worker-1": {
+        "mib_by_quarter": [
+          280,
+          276,
+          291,
+          285
+        ],
+        "mib_peak": 291,
+        "samples": 16
+      },
+      "ocrd-t23-gpu-worker-1": {
+        "mib_by_quarter": [
+          108,
+          109,
+          108,
+          108
+        ],
+        "mib_peak": 109,
+        "samples": 16
+      },
+      "ocrd-t23-mcp-1": {
+        "mib_by_quarter": [
+          69,
+          69,
+          69,
+          69
+        ],
+        "mib_peak": 69,
+        "samples": 16
+      },
+      "ocrd-t23-postgres-1": {
+        "mib_by_quarter": [
+          74,
+          71,
+          76,
+          71
+        ],
+        "mib_peak": 81,
+        "samples": 16
+      },
+      "ocrd-t23-rustfs-1": {
+        "mib_by_quarter": [
+          291,
+          345,
+          291,
+          324
+        ],
+        "mib_peak": 353,
+        "samples": 16
+      },
+      "ocrd-t23-valkey-1": {
+        "mib_by_quarter": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "mib_peak": 4,
+        "samples": 16
+      },
+      "ocrd-t23-web-1": {
+        "mib_by_quarter": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "mib_peak": 48,
+        "samples": 16
+      }
+    }
+  }
+}

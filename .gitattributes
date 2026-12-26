@@ -1,0 +1,8 @@
+# Bash in WSL and in containers reads these from a Windows checkout, where Git may otherwise write CRLF.
+tools/setup-wsl.sh text eol=lf
+eval/scripts/*.sh text eol=lf
+deploy/** text eol=lf
+# Served and distributed exactly as published.
+src/ocrd_v2/api/static/** -text
+# Their SHA-256 is in eval/corpus/manifest.json.
+eval/corpus/** -text

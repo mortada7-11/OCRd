@@ -1,0 +1,148 @@
+{
+  "engine": "adapter-cpu-gpu-primary",
+  "engine_version": "paddleocr-vl v1.8-b419badba62ce4aa",
+  "config": {
+    "device": "gpu:0",
+    "device_layout": "cpu",
+    "vl_backend": "vllm-server",
+    "cpu_threads": "4",
+    "pages_that_changed_between_passes": [],
+    "seconds_by_pass": [
+      {
+        "01-french-article": 25.80825023500074,
+        "02-english-article": 2.6296082490007393,
+        "03-arabic-article": 2.504019280997454,
+        "04-mixed-languages": 2.511996993998764,
+        "05-two-column": 2.62473482999485,
+        "06-table": 2.566177290995256,
+        "07-formulas": 2.503122000998701,
+        "08-skewed-french": 2.3541602379991673,
+        "09-skewed-arabic": 2.3196883269993123,
+        "10-blank": 0.2752749929932179
+      },
+      {
+        "01-french-article": 2.428594657991198,
+        "02-english-article": 2.4036000829946715,
+        "03-arabic-article": 2.3408078890061006,
+        "04-mixed-languages": 2.4105346279975493,
+        "05-two-column": 2.3983352439972805,
+        "06-table": 2.451993805996608,
+        "07-formulas": 2.4569906989927404,
+        "08-skewed-french": 2.3724679320002906,
+        "09-skewed-arabic": 2.302471799994237,
+        "10-blank": 0.2814597499964293
+      },
+      {
+        "01-french-article": 2.517702850003843,
+        "02-english-article": 2.4341871330107097,
+        "03-arabic-article": 2.510948966999422,
+        "04-mixed-languages": 2.4868397770042066,
+        "05-two-column": 2.546548481011996,
+        "06-table": 2.5171529479994206,
+        "07-formulas": 2.5263048589986283,
+        "08-skewed-french": 2.3692609520076076,
+        "09-skewed-arabic": 2.31710686700535,
+        "10-blank": 0.2845715139992535
+      },
+      {
+        "01-french-article": 2.416060486008064,
+        "02-english-article": 2.4214126850129105,
+        "03-arabic-article": 2.374885491997702,
+        "04-mixed-languages": 2.441743631992722,
+        "05-two-column": 2.5048542590084253,
+        "06-table": 2.527313624988892,
+        "07-formulas": 2.4883898270054488,
+        "08-skewed-french": 2.4037816989875864,
+        "09-skewed-arabic": 2.268823179008905,
+        "10-blank": 0.28431438500410877
+      }
+    ]
+  },
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "adapter, 3 warm passes",
+      "wall_s": 66.4894601060223,
+      "pages_per_sec": 0.45119933222743586,
+      "mean_latency_s": 2.2163153368674102
+    }
+  ],
+  "vram": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "total_mib": 32607,
+    "idle_or_baseline_mib": 5229,
+    "peak_mib": 7419,
+    "min_mib": 5229,
+    "samples": 233,
+    "before_mib": 5229,
+    "after_mib": 7419
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "created_at": "2026-12-24T22:38:28+00:00"
+  },
+  "created_at": "2026-12-24T22:38:28+00:00",
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "markdown": "<!-- page 1 -->\n\n## La transition énergétique en France\n\nDepuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables.\nLes éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale.\n\nLes chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports urbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.\n",
+      "latency_s": 2.4541193313343683,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "02-english-article",
+      "markdown": "<!-- page 1 -->\n\n# Urban Water Systems in the Twenty-First Century\n\nMany cities are redesigning their water networks to reduce leakage and improve resilience during prolonged droughts. Sensors installed along underground pipes now report pressure and flow data every few minutes.\n\nEngineers combine these measurements with weather forecasts to schedule maintenance before failures occur. Public acceptance remains essential, because tariff changes require clear communication.\n",
+      "latency_s": 2.4197333003394306,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "03-arabic-article",
+      "markdown": "<!-- page 1 -->\n\nاللغة العربية في العصر الرقمي\n\nتشهد اللغة العربية تطورا ملحوظا في استخداماتها الرقمية حيث أصبحت المحتوى الأساسي للعديد من المنصات التعليمية والإخبارية. ويحرص الباحثون على حفظ النص العربي بترميز يونيكود المنطقي دون تشكيل مسبق.\n\nتسهم الأدوات البرمجية الحديثة في تحسين التعرف الضوئي على الحروف إلا أن جودة الاستخراج تعتمد على وضوح الصورة ودقة النماذج المستخدمة.\n",
+      "latency_s": 2.4088807826677416,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "markdown": "<!-- page 1 -->\n\n## Dossier multilingue\n\nLe présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique de la langue et l'ordre de lecture.\n\nيجب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات.\n\nAccurate language identification helps the parser select the right post-processing rules for each region.\n\nUne dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.\n",
+      "latency_s": 2.4463726789981592,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "05-two-column",
+      "markdown": "<!-- page 1 -->\n\n## Rapport de synthèse / Summary Report\n\n## Left Column: Background\n\nThe first column introduces the main research question and reviews earlier studies on document layout analysis.\n\n## Colonne de droite : Résultats\n\nLa deuxième colonne présente les résultats principaux et compare les performances des moteurs évalués.\n\nAdaptive reading order must follow the column from top to bottom before moving to the right.\nUne lecture correcte respecte chaque colonne séparément au lieu d'alterner les lignes.\n",
+      "latency_s": 2.483245994672567,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "06-table",
+      "markdown": "<!-- page 1 -->\n\n## Indicateurs de performance\n\nLe tableau ci-dessous présente les résultats trimestriels de trois régions.\n\n<table><tr><td>Région</td><td>Pages traitées</td><td>Taux de réussite</td></tr><tr><td>Nord</td><td>1250</td><td>98,4 %</td></tr><tr><td>Centre</td><td>980</td><td>97,1 %</td></tr><tr><td>Sud</td><td>1420</td><td>96,8 %</td></tr><tr><td>Total</td><td>3650</td><td>97,4 %</td></tr></table>\n\nCes mesures incluent le prétraitement des images et l'extraction des tableaux.\n",
+      "latency_s": 2.4988201263283067,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "07-formulas",
+      "markdown": "<!-- page 1 -->\n\n## Selected Physical Formulas\n\nThe following expressions summarize basic relationships used in the worked examples.\n\n$$\nE=mc^{2}\n$$\n\nMass-energy equivalence relates rest mass to energy.\n\n$$\na^{2}+b^{2}=c^{2}\n$$\n\n$$\nx=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}\n$$\n\n$$\nf(x)=\\int_{0}^{\\infty}e^{-t^{2}}dt=\\frac{\\sqrt{\\pi}}{2}\n$$\n\nEach formula should be transcribed as LaTeX.\n",
+      "latency_s": 2.490561794998939,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "08-skewed-french",
+      "markdown": "<!-- page 1 -->\n\n## Compte rendu de la réunion annuelle\n\nLa réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des travaux.\n\nLes participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.\n",
+      "latency_s": 2.381836860998495,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "markdown": "<!-- page 1 -->\n\nتقرير عن جودة الخدمات\n\nناقش الفريق نتائج الاختبارات الأخيرة وسبل تحسين سرعة المعالجة على الخوادم.\n\nتم الاتفاق على إعداد خطة جديدة لضمان دقة الاستخراج وسلامة النصوص العربية.\n",
+      "latency_s": 2.2961339486694974,
+      "bbox_granularity": "block"
+    },
+    {
+      "page_id": "10-blank",
+      "markdown": "<!-- page 1 -->\n",
+      "latency_s": 0.2834485496665972,
+      "bbox_granularity": "block"
+    }
+  ]
+}

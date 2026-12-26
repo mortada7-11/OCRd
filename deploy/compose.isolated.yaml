@@ -1,0 +1,9 @@
+# Cuts the whole stack off from every other network, to check on a connected machine that nothing
+# needs one. The published ports do not work then; smoke.sh does not use them.
+
+networks:
+  public:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+      com.docker.network.bridge.gateway_mode_ipv6: isolated

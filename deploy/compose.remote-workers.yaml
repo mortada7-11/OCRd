@@ -1,0 +1,22 @@
+# Opens the database, the queue and storage to GPU workers on another host: "Workers on another
+# host" in docs/deployment.md has the steps.
+#
+# The queue has no password, and nothing here is encrypted. OCRD_WORKERS_BIND_ADDRESS must therefore
+# be this host's address on a private link that only the two hosts share, such as WireGuard.
+# PostgreSQL and Valkey also get a way out, because Docker cannot publish ports of containers that
+# are only on internal networks.
+
+x-address: &address ${OCRD_WORKERS_BIND_ADDRESS:?set it to the address of this host on the private link}
+
+services:
+  postgres:
+    networks: [backend, workers]
+    ports: [{host_ip: *address, published: "5432", target: 5432}]
+  valkey:
+    networks: [backend, workers]
+    ports: [{host_ip: *address, published: "6379", target: 6379}]
+  rustfs:
+    ports: [{host_ip: *address, published: "9000", target: 9000}]
+
+networks:
+  workers:

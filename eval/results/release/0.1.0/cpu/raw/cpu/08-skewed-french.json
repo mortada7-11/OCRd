@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.1.0",
+  "document_id": "doc_a0cd3b41fcb11a04",
+  "source": {
+    "sha256": "a0cd3b41fcb11a0407a89376dc5aeb05ffbdcdb7de078f10b95af78980be3f1a",
+    "mime": "image/png",
+    "name": "08-skewed-french.png",
+    "size_bytes": 1135251
+  },
+  "page_count": 1,
+  "languages": [
+    "fra"
+  ],
+  "warnings": [],
+  "engine": {
+    "name": "paddleocr-vl",
+    "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "pipeline_version": "v1.8",
+    "config": {
+      "paddleocr": "3.8.0",
+      "paddlex": "3.8.0",
+      "paddlepaddle": "3.3.1",
+      "model_revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+      "vllm": "0.19.0",
+      "vllm_config": {
+        "gpu_memory_utilization": 0.3,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 16384,
+        "max_model_len": 16384
+      },
+      "layout_model": "PP-DocLayoutV4",
+      "layout_weights_sha256": "7d05848c1c8639b11c550b3579c46050079489d1dceb236e84c373ba29cbcc8b",
+      "layout_device": "cpu",
+      "use_layout_deform": true,
+      "enable_mkldnn": false,
+      "cpu_threads": 4,
+      "vl_rec_max_concurrency": 8,
+      "py3langid": "0.4.0",
+      "language_hints": []
+    }
+  },
+  "overlay_engine": {
+    "name": "pp-ocrv6-overlay",
+    "model": "PP-OCRv6_medium_det + PP-OCRv6_medium_rec + arabic_PP-OCRv5_mobile_rec",
+    "pipeline_version": "paddleocr-3.8.0",
+    "config": {
+      "paddleocr": "3.8.0",
+      "paddlex": "3.8.0",
+      "paddlepaddle": "3.3.1",
+      "weights_sha256": {
+        "PP-OCRv6_medium_det": "85218d2e3d98f5a21c58b4220627be923a97aee5db3cc71f39536ab31ac53960",
+        "PP-OCRv6_medium_rec": "1b01c79a914587933f615569e75de54f2e638ebb5d3f3b3c1b38c24ede8c7319",
+        "arabic_PP-OCRv5_mobile_rec": "4b4271fd1dd89a40b2056e1a42e58de7c0df2fdcf1a97ca9a8916d7ec45f9143"
+      },
+      "device": "cpu",
+      "enable_mkldnn": false,
+      "cpu_threads": 4,
+      "granularity": "line"
+    }
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 1240,
+      "height": 1754,
+      "blocks": [
+        {
+          "id": "p0-b0",
+          "type": "heading",
+          "bbox": [
+            70.0,
+            131.0,
+            777.0,
+            219.0
+          ],
+          "reading_order": 0,
+          "text": "Compte rendu de la réunion annuelle",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "fra",
+          "warnings": []
+        },
+        {
+          "id": "p0-b1",
+          "type": "paragraph",
+          "bbox": [
+            81.0,
+            317.0,
+            1061.0,
+            441.0
+          ],
+          "reading_order": 1,
+          "text": "La réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des travaux.",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "fra",
+          "warnings": []
+        },
+        {
+          "id": "p0-b2",
+          "type": "paragraph",
+          "bbox": [
+            97.0,
+            563.0,
+            1080.0,
+            658.0
+          ],
+          "reading_order": 2,
+          "text": "Les participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "fra",
+          "warnings": []
+        }
+      ],
+      "text_lines": [
+        {
+          "bbox": [
+            73.0,
+            132.0,
+            773.0,
+            216.0
+          ],
+          "reading_order": 0,
+          "text": "Compte rendu de la réunion annuelle",
+          "language": "fra",
+          "confidence": 0.9999252557754517,
+          "block_id": "p0-b0"
+        },
+        {
+          "bbox": [
+            82.0,
+            318.0,
+            1055.0,
+            404.0
+          ],
+          "reading_order": 1,
+          "text": "La réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des",
+          "language": "fra",
+          "confidence": 0.9989085793495178,
+          "block_id": "p0-b1"
+        },
+        {
+          "bbox": [
+            83.0,
+            409.0,
+            169.0,
+            438.0
+          ],
+          "reading_order": 2,
+          "text": "travaux.",
+          "language": "fra",
+          "confidence": 0.9999342560768127,
+          "block_id": "p0-b1"
+        },
+        {
+          "bbox": [
+            96.0,
+            564.0,
+            1078.0,
+            654.0
+          ],
+          "reading_order": 3,
+          "text": "Les participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+          "language": "fra",
+          "confidence": 0.9936350584030151,
+          "block_id": null
+        }
+      ],
+      "languages": [
+        "fra"
+      ],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+# Unit tests of the alerts: promtool test rules ocrd-alerts.test.yml
+rule_files:
+  - ocrd-alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: a healthy service raises no alert
+    interval: 1m
+    input_series:
+      - series: up{job="ocrd-api", instance="api:8000"}
+        values: 1x240
+      - series: ocrd_dependency_up{job="ocrd-api", instance="api:8000", dependency="queue"}
+        values: 1x240
+      - series: ocrd_dependency_up{job="ocrd-worker", instance="gpu:8001", dependency="engine"}
+        values: 1x240
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api:8000", stage="parse"}
+        values: 3x240
+      - series: ocrd_stage_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", stage="parse", outcome="completed"}
+        values: 0+1x240
+      - series: ocrd_job_failures_total{job="ocrd-worker", instance="cpu:8001", stage="ingest", fault="document", reason="invalid_input"}
+        values: 0+1x240
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu:8001", status="expired"}
+        values: 0x240
+      - series: ocrd_http_requests_total{job="ocrd-api", instance="api:8000", status="200"}
+        values: 0+100x240
+      - series: ocrd_http_requests_total{job="ocrd-api", instance="api:8000", status="404"}
+        values: 0+50x240
+      - series: ocrd_mcp_tool_call_duration_seconds_count{job="ocrd-mcp", instance="mcp:8090", tool="get_job", outcome="ok"}
+        values: 0+10x240
+      - series: ocrd_mcp_tool_call_duration_seconds_count{job="ocrd-mcp", instance="mcp:8090", tool="get_job", outcome="refused"}
+        values: 0+10x240
+      - series: ocrd_gc_failures_total{job="ocrd-worker", instance="cpu:8001", kind="job"}
+        values: 0x240
+      - series: ocrd_gc_last_success_timestamp_seconds{job="ocrd-worker", instance="cpu:8001"}
+        values: 0+60x240
+    promql_expr_test:
+      - expr: count(ALERTS) or vector(0)
+        eval_time: 4h
+        exp_samples:
+          - value: 0
+
+  - name: targets and dependencies that are down
+    interval: 1m
+    input_series:
+      - series: up{job="ocrd-worker", instance="gpu:8001"}
+        values: 0x20
+      - series: up{job="ocrd-web", instance="web:8080"}
+        values: 0x20
+      - series: up{job="ocrd-mcp", instance="mcp:8090"}
+        values: 0x20
+      - series: up{job="ocrd-gpu", instance="host:9400"}
+        values: 0x20
+      - series: ocrd_dependency_up{job="ocrd-worker", instance="gpu:8001", dependency="engine"}
+        values: 0x20
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: OcrdTargetDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: ocrd-worker, instance: "gpu:8001"}
+            exp_annotations:
+              summary: ocrd-worker at gpu:8001 cannot be scraped.
+          - exp_labels: {severity: critical, job: ocrd-web, instance: "web:8080"}
+            exp_annotations:
+              summary: ocrd-web at web:8080 cannot be scraped.
+          - exp_labels: {severity: critical, job: ocrd-mcp, instance: "mcp:8090"}
+            exp_annotations:
+              summary: ocrd-mcp at mcp:8090 cannot be scraped.
+      - eval_time: 10m
+        alertname: OcrdDependencyDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: ocrd-worker, instance: "gpu:8001", dependency: engine}
+            exp_annotations:
+              summary: ocrd-worker at gpu:8001 cannot use the engine.
+              description: Jobs that need it stay in the queue. A job that had started waits for the engine or LibreOffice, and fails once it has waited for an hour in total or has lost the engine three times. Without anything else it is tried three times within a few minutes. The log of the process says what is wrong.
+      - eval_time: 20m
+        alertname: OcrdNoEngineWorker
+        exp_alerts: []
+
+  - name: the first failure of its kind is noticed, and forgotten after 15 minutes
+    interval: 1m
+    input_series:
+      - series: ocrd_job_failures_total{job="ocrd-worker", instance="gpu:8001", stage="parse", fault="service", reason="engine_unavailable"}
+        values: _x30 1x60
+    alert_rule_test:
+      - eval_time: 35m
+        alertname: OcrdJobsFailing
+        exp_alerts:
+          - exp_labels: {severity: warning, stage: parse, reason: engine_unavailable}
+            exp_annotations:
+              summary: Jobs fail in the parse stage because of the service (engine_unavailable).
+      - eval_time: 60m
+        alertname: OcrdJobsFailing
+        exp_alerts: []
+
+  - name: an old failure is not repeated 15 minutes after a scrape that failed
+    interval: 1m
+    input_series:
+      - series: ocrd_job_failures_total{job="ocrd-worker", instance="gpu:8001", stage="parse", fault="service", reason="engine_unavailable"}
+        values: 1x60 stale 1x60
+    alert_rule_test:
+      - eval_time: 76m
+        alertname: OcrdJobsFailing
+        exp_alerts: []
+
+  - name: pages that are lost through the service, in jobs that still produce something
+    interval: 1m
+    input_series:
+      - series: ocrd_pages_processed_total{job="ocrd-worker", instance="gpu:8001", mime="application/pdf", language="unknown", outcome="failed"}
+        values: _x30 1x60 2x20 stale 2x60
+      - series: ocrd_pages_processed_total{job="ocrd-worker", instance="gpu:8001", mime="application/pdf", language="fra", outcome="ocr"}
+        values: 0+9x180
+      - series: ocrd_pages_processed_total{job="ocrd-worker", instance="gpu:8001", mime="application/pdf", language="unknown", outcome="blank"}
+        values: 0+1x180
+    alert_rule_test:
+      - eval_time: 35m
+        alertname: OcrdPagesFailing
+        exp_alerts: &pages
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: The OCR engine cannot read some pages.
+              description: Their jobs end without these pages, as partially_completed, or as failed if nothing else was read. The log of the GPU worker has the error of each page.
+      - eval_time: 60m
+        alertname: OcrdPagesFailing
+        exp_alerts: []
+      - eval_time: 95m
+        alertname: OcrdPagesFailing
+        exp_alerts: *pages
+      - eval_time: 127m
+        alertname: OcrdPagesFailing
+        exp_alerts: []
+
+  - name: an output that is lost through the service, but not one that its document cannot have
+    interval: 1m
+    input_series:
+      - series: ocrd_output_failures_total{job="ocrd-worker", instance="cpu:8001", output="pdf_reflowed", fault="service", reason="internal_error"}
+        values: _x30 1x60 2x20 stale 2x60
+      - series: ocrd_output_failures_total{job="ocrd-worker", instance="cpu:8001", output="pdf_searchable", fault="document", reason="export_failed"}
+        values: 0+1x180
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu:8001", status="partially_completed"}
+        values: 0+1x180
+    alert_rule_test:
+      - eval_time: 35m
+        alertname: OcrdOutputsFailing
+        exp_alerts: &lost
+          - exp_labels: {severity: warning, output: pdf_reflowed, reason: internal_error}
+            exp_annotations:
+              summary: Jobs end without their pdf_reflowed output because of the service (internal_error).
+      - eval_time: 60m
+        alertname: OcrdOutputsFailing
+        exp_alerts: []
+      - eval_time: 95m
+        alertname: OcrdOutputsFailing
+        exp_alerts: *lost
+      - eval_time: 127m
+        alertname: OcrdOutputsFailing
+        exp_alerts: []
+
+  - name: a later failure is noticed too
+    interval: 1m
+    input_series:
+      - series: ocrd_job_failures_total{job="ocrd-worker", instance="gpu:8001", stage="parse", fault="service", reason="engine_unavailable"}
+        values: 1x60 2x60
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: OcrdJobsFailing
+        exp_alerts:
+          - exp_labels: {severity: warning, stage: parse, reason: engine_unavailable}
+            exp_annotations:
+              summary: Jobs fail in the parse stage because of the service (engine_unavailable).
+
+  - name: expired jobs, and a stage that no worker runs
+    interval: 1m
+    input_series:
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu:8001", status="expired"}
+        values: 0x60 1x60
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api-1:8000", stage="parse"}
+        values: 2x120
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api-2:8000", stage="parse"}
+        values: 2x120
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api-1:8000", stage="ingest"}
+        values: 2x120
+      - series: ocrd_stage_duration_seconds_count{job="ocrd-worker", instance="cpu:8001", stage="ingest", outcome="completed"}
+        values: 0+1x120
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: OcrdJobsExpiring
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: Jobs expired before they were finished.
+              description: They waited or ran for longer than documents are kept. Check that CPU and GPU workers run, and add more if they cannot keep up.
+      - eval_time: 65m
+        alertname: OcrdQueueStuck
+        exp_alerts:
+          - exp_labels: {severity: critical, stage: parse}
+            exp_annotations:
+              summary: Jobs wait for the parse stage, but no worker completes any.
+
+  # 50 pages at 40 seconds each, after a quiet night. The document takes longer than the alert waits.
+  - name: a long document is read while other jobs wait, until the engine hangs
+    interval: 1m
+    input_series:
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api:8000", stage="parse"}
+        values: 0x60 2x180
+      - series: ocrd_stage_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", stage="parse", outcome="completed"}
+        values: 0x240
+      - series: ocrd_page_ocr_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", engine="paddleocr-vl", outcome="ok"}
+        values: 0x60 0+1.5x60 90x120
+      - series: ocrd_page_ocr_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", engine="paddleocr-vl", outcome="engine_unavailable"}
+        values: 0x120 0+1x120
+    alert_rule_test:
+      - eval_time: 95m
+        alertname: OcrdQueueStuck
+        exp_alerts: []
+      - eval_time: 120m
+        alertname: OcrdQueueStuck
+        exp_alerts: []
+      - eval_time: 190m
+        alertname: OcrdQueueStuck
+        exp_alerts:
+          - exp_labels: {severity: critical, stage: parse}
+            exp_annotations:
+              summary: Jobs wait for the parse stage, but no worker completes any.
+
+  - name: pages that are read do not hide that another stage is stuck
+    interval: 1m
+    input_series:
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api:8000", stage="export"}
+        values: 2x120
+      - series: ocrd_page_ocr_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", engine="paddleocr-vl", outcome="ok"}
+        values: 0+1x120
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: OcrdQueueStuck
+        exp_alerts:
+          - exp_labels: {severity: critical, stage: export}
+            exp_annotations:
+              summary: Jobs wait for the export stage, but no worker completes any.
+
+  - name: jobs that expired while no CPU worker ran, which one counts before it is first scraped
+    interval: 1m
+    input_series:
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu:8001", status="expired"}
+        values: _x30 3x120
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu:8001", status="completed"}
+        values: _x30 5x120
+    alert_rule_test:
+      - eval_time: 35m
+        alertname: OcrdJobsExpiring
+        exp_alerts: &expiring
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: Jobs expired before they were finished.
+              description: They waited or ran for longer than documents are kept. Check that CPU and GPU workers run, and add more if they cannot keep up.
+      - eval_time: 105m
+        alertname: OcrdJobsExpiring
+        exp_alerts: []
+
+  - name: a worker that comes back at the same address after more than an hour
+    interval: 1m
+    input_series:
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu:8001", status="expired"}
+        values: 0x30 stale _x62 3x120
+    alert_rule_test:
+      - eval_time: 110m
+        alertname: OcrdJobsExpiring
+        exp_alerts: *expiring
+
+  - name: a new worker, and a scrape that failed an hour ago, are not jobs that expired
+    interval: 1m
+    input_series:
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu-1:8001", status="expired"}
+        values: 3x90 stale 3x120
+      - series: ocrd_jobs_finished_total{job="ocrd-worker", instance="cpu-2:8001", status="expired"}
+        values: _x100 0x120
+    alert_rule_test:
+      - eval_time: 110m
+        alertname: OcrdJobsExpiring
+        exp_alerts: []
+      - eval_time: 151m
+        alertname: OcrdJobsExpiring
+        exp_alerts: []
+      - eval_time: 152m
+        alertname: OcrdJobsExpiring
+        exp_alerts: []
+
+  # The engine goes down after 30 minutes. The job that was running ends its attempt as waiting, and
+  # fails after an hour of waiting. Neither means that the queue moves.
+  - name: an outage of the engine, in which attempts end but the queue does not move
+    interval: 1m
+    input_series:
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api:8000", stage="parse"}
+        values: 2x180
+      - series: ocrd_stage_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", stage="parse", outcome="completed"}
+        values: 0+1x30 30x150
+      - series: ocrd_stage_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", stage="parse", outcome="waiting"}
+        values: 0x30 1x150
+      - series: ocrd_stage_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", stage="parse", outcome="failed"}
+        values: 0x90 1x90
+    alert_rule_test:
+      - eval_time: 80m
+        alertname: OcrdQueueStuck
+        exp_alerts: []
+      - eval_time: 95m
+        alertname: OcrdQueueStuck
+        exp_alerts: &stuck
+          - exp_labels: {severity: critical, stage: parse}
+            exp_annotations:
+              summary: Jobs wait for the parse stage, but no worker completes any.
+      - eval_time: 115m
+        alertname: OcrdQueueStuck
+        exp_alerts: *stuck
+
+  - name: an engine that keeps going down, so that jobs start and wait again
+    interval: 1m
+    input_series:
+      - series: ocrd_queue_depth{job="ocrd-api", instance="api:8000", stage="parse"}
+        values: 2x120
+      - series: ocrd_stage_duration_seconds_count{job="ocrd-worker", instance="gpu:8001", stage="parse", outcome="waiting"}
+        values: 0+1x120
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: OcrdQueueStuck
+        exp_alerts: *stuck
+
+  - name: the last GPU worker is stopped, and disappears from the targets with its DNS name
+    interval: 1m
+    input_series:
+      - series: ocrd_dependency_up{job="ocrd-worker", instance="gpu:8001", dependency="engine"}
+        values: 1x30 stale
+      - series: ocrd_dependency_up{job="ocrd-worker", instance="cpu:8001", dependency="storage"}
+        values: 1x120
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: OcrdNoEngineWorker
+        exp_alerts: []
+      - eval_time: 50m
+        alertname: OcrdNoEngineWorker
+        exp_alerts:
+          - exp_labels: {severity: critical, job: ocrd-worker, dependency: engine}
+            exp_annotations:
+              summary: No GPU worker is running.
+              description: Documents are accepted, but none is parsed. Their jobs wait until a GPU worker runs, or until they expire.
+
+  - name: errors and downloads that break off, which a busy web UI does not hide
+    interval: 1m
+    input_series:
+      - series: ocrd_http_requests_total{job="ocrd-web", instance="web:8080", status="200"}
+        values: 0+9000x60
+      - series: ocrd_http_requests_total{job="ocrd-api", instance="api:8000", status="200"}
+        values: 0+90x60
+      - series: ocrd_http_requests_total{job="ocrd-api", instance="api:8000", status="503"}
+        values: 0+5x60
+      - series: ocrd_http_requests_total{job="ocrd-api", instance="api:8000", status="aborted"}
+        values: 0+5x60
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: OcrdRequestsFailing
+        exp_alerts:
+          - exp_labels: {severity: warning, job: ocrd-api}
+            exp_annotations:
+              summary: ocrd-api fails to answer 10% of its requests.
+
+  # Their HTTP requests are answered with 200, so OcrdRequestsFailing does not see them.
+  - name: tool calls that fail because of the service
+    interval: 1m
+    input_series:
+      - series: ocrd_http_requests_total{job="ocrd-mcp", instance="mcp:8090", status="200"}
+        values: 0+100x60
+      - series: ocrd_mcp_tool_call_duration_seconds_count{job="ocrd-mcp", instance="mcp:8090", tool="get_job", outcome="ok"}
+        values: 0+50x60
+      - series: ocrd_mcp_tool_call_duration_seconds_count{job="ocrd-mcp", instance="mcp:8090", tool="get_job", outcome="refused"}
+        values: 0+30x60
+      - series: ocrd_mcp_tool_call_duration_seconds_count{job="ocrd-mcp", instance="mcp:8090", tool="get_job", outcome="api_failed"}
+        values: 0+15x60
+      - series: ocrd_mcp_tool_call_duration_seconds_count{job="ocrd-mcp", instance="mcp:8090", tool="delete_job", outcome="internal_error"}
+        values: 0+5x60
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: OcrdRequestsFailing
+        exp_alerts: []
+      - eval_time: 40m
+        alertname: OcrdToolCallsFailing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: 20% of the agents' tool calls fail because of the service.
+              description: The API failed or could not be reached (api_failed), or the MCP server did (internal_error). The logs of both say what is wrong.
+
+  - name: one of two CPU workers deletes nothing, then both stop
+    interval: 1m
+    input_series:
+      - series: ocrd_gc_last_success_timestamp_seconds{job="ocrd-worker", instance="cpu-1:8001"}
+        values: 0x600
+      - series: ocrd_gc_last_success_timestamp_seconds{job="ocrd-worker", instance="cpu-2:8001"}
+        values: 0+60x180 10800x420
+      - series: ocrd_gc_failures_total{job="ocrd-worker", instance="cpu-1:8001", kind="job"}
+        values: 0x60 1x540
+    alert_rule_test:
+      - eval_time: 3h
+        alertname: OcrdDeletionLate
+        exp_alerts: []
+      - eval_time: 6h
+        alertname: OcrdDeletionLate
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: Expired data was last deleted completely 3h 0m 0s ago.
+      - eval_time: 90m
+        alertname: OcrdDeletionFailing
+        exp_alerts:
+          - exp_labels: {severity: critical, kind: job}
+            exp_annotations:
+              summary: "Expired data (kind: job) could not be deleted."
+              description: It is tried again every hour. The logs of the CPU workers say what is wrong.
+
+  - name: no CPU worker runs
+    interval: 1m
+    input_series:
+      - series: up{job="ocrd-api", instance="api:8000"}
+        values: 1x60
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: OcrdDeletionNotRunning
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: OcrdDeletionNotRunning
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: No running CPU worker has deleted expired data yet.
+              description: Only CPU workers delete it, so at least one must always run.

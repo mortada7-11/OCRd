@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import show_problem, checkboxes %}
+{% block title %}Upload{% endblock %}
+{% block main %}
+<h1>Upload a document</h1>
+{{ show_problem(problem) }}
+<form method="post" action="/upload" enctype="multipart/form-data" class="stack" data-busy="Uploading…">
+  {% if submission.source_id %}
+  <p><bdi>{{ submission.filename }}</bdi> is uploaded. Submit it again below, or choose another file.</p>
+  <input type="hidden" name="source_id" value="{{ submission.source_id }}">
+  <input type="hidden" name="filename" value="{{ submission.filename }}">
+  {% endif %}
+  <label>File <input type="file" name="file" accept=".pdf,.tif,.tiff,.jpg,.jpeg,.png,.doc,.docx" data-max-bytes="{{ max_bytes }}"{{ "" if submission.source_id else " required" }}></label>
+  <p class="hint">PDF, TIFF, JPEG, PNG, DOC or DOCX, up to {{ max_bytes | size }}.</p>
+  <fieldset>
+    <legend>Outputs</legend>
+    {% for output in outputs %}
+    {{ checkboxes("outputs", [(output, output | label)], submission.outputs) }}
+    {% endfor %}
+    <label class="choice"><input type="checkbox" name="pdfa" value="true"{{ " checked" if submission.pdfa }}> Make the searchable PDF a PDF/A-2b file, for archiving</label>
+  </fieldset>
+  <fieldset>
+    <legend>Languages to expect (optional)</legend>
+    {{ checkboxes("language_hints", languages, submission.language_hints) }}
+  </fieldset>
+  <button>Upload and parse</button>
+</form>
+{% endblock %}

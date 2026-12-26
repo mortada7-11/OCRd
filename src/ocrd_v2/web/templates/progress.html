@@ -1,0 +1,12 @@
+<section{% if not job.finished_at %} data-follow="/jobs/{{ job.id }}/progress" aria-live="polite"{% endif %}>
+  <p>
+    <span class="status {{ job.status }}">{{ job.status | label }}</span>
+    {% if job.status == "running" %}{{ (job.waiting_for or job.stage) | label }}{% endif %}
+  </p>
+  {% if job.progress.pages_total is not none %}
+  <p>
+    <progress max="{{ job.progress.pages_total }}" value="{{ job.progress.pages_done }}"></progress>
+    {{ job.progress.pages_done }} of {{ job.progress.pages_total }} pages
+  </p>
+  {% endif %}
+</section>

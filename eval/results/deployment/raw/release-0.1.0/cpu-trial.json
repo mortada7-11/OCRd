@@ -1,0 +1,45 @@
+{
+  "started": "2026-12-25T21:53:05+00:00",
+  "scenarios": [
+    "dedupe",
+    "fifo",
+    "limits"
+  ],
+  "failed": [],
+  "time_wait_peak": 290,
+  "dedupe": [
+    {
+      "jobs": 9,
+      "hits": 8.0,
+      "files": {
+        "artifacts": 5,
+        "documents": 9
+      }
+    }
+  ],
+  "fifo": [
+    {
+      "workers": 1,
+      "overtaken_by_s": 0.0,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "workers": 4,
+      "overtaken_by_s": 0.024019956588745117,
+      "most_active": [
+        2,
+        4,
+        8
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "allowed_of_100_requests": 30
+    }
+  ]
+}

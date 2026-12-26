@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.1.0",
+  "document_id": "doc_4a4d61b17f8844ec",
+  "source": {
+    "sha256": "4a4d61b17f8844eca4879d0cf74144d738bbdcf75c1477267045bceb6416f140",
+    "mime": "image/png",
+    "name": "10-blank.png",
+    "size_bytes": 943134
+  },
+  "page_count": 1,
+  "languages": [],
+  "warnings": [],
+  "engine": {
+    "name": "ingest",
+    "model": "blank-page-detection",
+    "pipeline_version": "ingest-2",
+    "config": {}
+  },
+  "overlay_engine": null,
+  "pages": [
+    {
+      "index": 0,
+      "width": 1240,
+      "height": 1754,
+      "blocks": [],
+      "text_lines": [],
+      "languages": [],
+      "warnings": [
+        "Blank page"
+      ]
+    }
+  ]
+}

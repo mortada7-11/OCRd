@@ -1,0 +1,52 @@
+19:40:01 bundle
+The bundle in DIRECTORY is complete (7.4G). The SHA-256 of its SHA256SUMS:
+d0c533222a7dc4ce2a5d2997ba57cbcd14004786f985f3831eeac23e40374a67
+19:41:49 install
+Checking the files
+Loading cuda.tar
+Loaded image: ocrd-v2/gpu-worker-cuda:t40-bundle
+Loading ocrd.tar
+Loaded image: ocrd-v2/service:t40-bundle
+Loaded image: ocrd-v2/cpu-worker:t40-bundle
+Loaded image: ocrd-v2/gpu-worker:t40-bundle
+Loaded image: ocrd-v2/web:t40-bundle
+Loaded image: ocrd-v2/mcp:t40-bundle
+Loading third-party.tar
+Loaded image: ocrd-v2/postgres:17.12
+Loaded image: ocrd-v2/valkey:8.1.13
+Loaded image: ocrd-v2/rustfs:1.1.0
+Checking the models
+Installed. Start the stack with: docker compose up -d
+OCRD_IMAGE_TAG=t40-bundle
+COMPOSE_FILE=compose.yaml:compose.cuda.yaml:compose.isolated.yaml:override.yaml:compose.offline.yaml
+19:42:44 up
+ Container ocrd-t40-vllm-1 Healthy 
+ Container ocrd-t40-gpu-worker-1 Healthy 
+api ocrd-v2/service:t40-bundle Up About a minute (healthy)
+cpu-worker ocrd-v2/cpu-worker:t40-bundle Up About a minute (healthy)
+gpu-worker ocrd-v2/gpu-worker-cuda:t40-bundle Up About a minute (healthy)
+mcp ocrd-v2/mcp:t40-bundle Up About a minute (healthy)
+postgres ocrd-v2/postgres:17.12 Up 2 minutes (healthy)
+rustfs ocrd-v2/rustfs:1.1.0 Up 2 minutes (healthy)
+valkey ocrd-v2/valkey:8.1.13 Up 2 minutes (healthy)
+vllm ocrd-v2/vllm:0.19.0 Up 2 minutes (healthy)
+web ocrd-v2/web:t40-bundle Up About a minute (healthy)
+19:44:53 smoke
+api cannot reach the internet
+cpu-worker cannot reach the internet
+gpu-worker cannot reach the internet
+mcp cannot reach the internet
+postgres cannot reach the internet
+rustfs cannot reach the internet
+valkey cannot reach the internet
+vllm cannot reach the internet
+web cannot reach the internet
+ Container ocrd-t40-smoke-run-9ae6c71f9edd Creating 
+ Container ocrd-t40-smoke-run-9ae6c71f9edd Created 
+office-fr-ar.docx: read by pdfium in 2 s (txt 252 B, markdown 278 B, json 3285 B, pdf_searchable 50436 B, pdf_reflowed 9729 B)
+01-french-article.png: read by paddleocr-vl in 46 s (txt 464 B, markdown 464 B, json 5630 B, pdf_searchable 1711397 B, pdf_reflowed 9017 B)
+The smoke test passed.
+19:46:30 done
+ Network ocrd-t40_public Removed 
+19:46:34 lock released
+exit 0

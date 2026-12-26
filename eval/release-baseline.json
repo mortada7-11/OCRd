@@ -1,0 +1,109 @@
+{
+  "corpus_version": "1.0.0",
+  "layers": {
+    "primary": {
+      "engine_version": "paddleocr-vl v1.8-b419badba62ce4aa",
+      "scores": {
+        "cer": 0.060487038491751764,
+        "wer": 0.07390300230946882,
+        "arabic_logical_cer": 0.0,
+        "arabic_reversed_word_fraction": 0.0,
+        "arabic_presentation_form_chars": 0,
+        "blank_false_positive_pages": 0,
+        "blank_output_chars_total": 0,
+        "reading_order": 0.9894179894179894,
+        "reading_order_coverage": 1.0,
+        "table_cell_accuracy": 1.0,
+        "formula_similarity": 1.0,
+        "formula_exact_match_rate": 1.0,
+        "arabic_token_order_accuracy": 1.0
+      },
+      "by_language": {
+        "ara": {
+          "arabic_logical_cer": 0.0,
+          "cer": 0.0,
+          "formula_similarity": null,
+          "reading_order": 1.0,
+          "table_cell_accuracy": null,
+          "wer": 0.0
+        },
+        "eng": {
+          "arabic_logical_cer": 0.0,
+          "cer": 0.11315209404849376,
+          "formula_similarity": 1.0,
+          "reading_order": 0.9761904761904762,
+          "table_cell_accuracy": null,
+          "wer": 0.14285714285714285
+        },
+        "fra": {
+          "arabic_logical_cer": 0.0,
+          "cer": 0.1011826544021025,
+          "formula_similarity": null,
+          "reading_order": 0.980952380952381,
+          "table_cell_accuracy": 1.0,
+          "wer": 0.12167300380228137
+        },
+        "und": {
+          "arabic_logical_cer": null,
+          "cer": null,
+          "formula_similarity": null,
+          "reading_order": null,
+          "table_cell_accuracy": null,
+          "wer": null
+        }
+      }
+    },
+    "overlay": {
+      "engine_version": "paddleocr-vl v1.8-b419badba62ce4aa",
+      "scores": {
+        "cer": 0.08016717325227964,
+        "wer": 0.189010989010989,
+        "arabic_logical_cer": 0.1912656167402034,
+        "arabic_reversed_word_fraction": 0.0,
+        "arabic_presentation_form_chars": 0,
+        "blank_false_positive_pages": 0,
+        "blank_output_chars_total": 0,
+        "reading_order": 1.0,
+        "reading_order_coverage": 0.755,
+        "table_cell_accuracy": 0.0,
+        "formula_similarity": 0.0,
+        "formula_exact_match_rate": 0.0,
+        "arabic_token_order_accuracy": 0.9762452107279693
+      },
+      "by_language": {
+        "ara": {
+          "arabic_logical_cer": 0.1912656167402034,
+          "cer": 0.1361963190184049,
+          "formula_similarity": null,
+          "reading_order": 1.0,
+          "table_cell_accuracy": null,
+          "wer": 0.3561643835616438
+        },
+        "eng": {
+          "arabic_logical_cer": 0.03333333333333333,
+          "cer": 0.03526818515797208,
+          "formula_similarity": 0.0,
+          "reading_order": 1.0,
+          "table_cell_accuracy": null,
+          "wer": 0.09375
+        },
+        "fra": {
+          "arabic_logical_cer": 0.03333333333333333,
+          "cer": 0.036069651741293535,
+          "formula_similarity": null,
+          "reading_order": 1.0,
+          "table_cell_accuracy": 0.0,
+          "wer": 0.06666666666666667
+        },
+        "und": {
+          "arabic_logical_cer": null,
+          "cer": null,
+          "formula_similarity": null,
+          "reading_order": null,
+          "table_cell_accuracy": null,
+          "wer": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Runs the layout and overlay models of the GPU workers on the GPU, with the CUDA build of Paddle. Each
+# worker then needs GPU memory beside vLLM, which must get a smaller share: "The GPU" in
+# docs/deployment.md says how much. To keep one of the two on the CPU, set OCRD_LAYOUT_DEVICE or
+# OCRD_OVERLAY_DEVICE to cpu in .env.
+#
+# Each worker sees only the GPU of the vLLM server that it uses, under the name gpu:0.
+
+services:
+  gpu-worker: &gpu-worker-cuda
+    image: ocrd-v2/gpu-worker-cuda:${OCRD_IMAGE_TAG:-dev}
+    build: {target: gpu-worker-cuda}
+    environment:
+      OCRD_LAYOUT_DEVICE: ${OCRD_LAYOUT_DEVICE:-gpu:0}
+      OCRD_OVERLAY_DEVICE: ${OCRD_OVERLAY_DEVICE:-gpu:0}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${OCRD_VLLM_GPU:-0}"]
+              capabilities: [gpu]
+  gpu-worker-2:
+    <<: *gpu-worker-cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${OCRD_VLLM_2_GPU:-1}"]
+              capabilities: [gpu]

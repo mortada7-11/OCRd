@@ -1,0 +1,388 @@
+{
+  "engine": "ppocrv6_overlay",
+  "engine_version": "PaddleOCR 3.8.0 / PaddleX 3.8.0 / PaddlePaddle 3.3.1 (PP-OCRv6 medium + PP-OCRv5 Arabic rec)",
+  "pinned": {
+    "paddleocr": "3.8.0",
+    "paddlex": "3.8.0",
+    "paddlepaddle": "3.3.1",
+    "latin_det": "PP-OCRv6_medium_det",
+    "latin_det_weights_sha256": "85218d2e3d98f5a21c58b4220627be923a97aee5db3cc71f39536ab31ac53960",
+    "latin_rec": "PP-OCRv6_medium_rec",
+    "latin_rec_weights_sha256": "1b01c79a914587933f615569e75de54f2e638ebb5d3f3b3c1b38c24ede8c7319",
+    "arabic_det": "PP-OCRv6_medium_det",
+    "arabic_rec": "arabic_PP-OCRv5_mobile_rec",
+    "arabic_rec_weights_sha256": "4b4271fd1dd89a40b2056e1a42e58de7c0df2fdcf1a97ca9a8916d7ec45f9143",
+    "note": "PP-OCRv6 has no Arabic recognizer; PaddleOCR 3.8 routes Arabic to PP-OCRv5 Arabic rec. PP-OCRv5_server_det OOMs on the 7.3 GiB WSL host, so PP-OCRv6 medium det is shared for both scripts."
+  },
+  "config": {
+    "candidate": "overlay",
+    "device": "cpu",
+    "models": {
+      "latin_det": "PP-OCRv6_medium_det",
+      "latin_rec": "PP-OCRv6_medium_rec",
+      "arabic_det": "PP-OCRv6_medium_det",
+      "arabic_rec": "arabic_PP-OCRv5_mobile_rec"
+    },
+    "init_latin_s": 1.1375552819954464,
+    "init_arabic_s": 0.5843141100049252,
+    "overlay_build_s": 0.06021771299128886,
+    "worker_command": [
+      "/opt/ocrd/bin/python",
+      "/src/eval/workers/pp_overlay_worker.py",
+      "--corpus-dir",
+      "/src/eval/corpus",
+      "--out-json",
+      "/work/w/pp_overlay_lines.json",
+      "--device",
+      "cpu"
+    ],
+    "text_layer": "invisible line-level text layer via reportlab + pypdf; Latin detected/recognised by PP-OCRv6 medium, Arabic lines by arabic_PP-OCRv5_mobile_rec"
+  },
+  "outputs": {
+    "pdf": "/work/w/ppocrv6_overlay.pdf",
+    "worker_lines": "/work/w/pp_overlay_lines.json"
+  },
+  "use_overlay_text": true,
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "markdown": "La transition énergétique en France\r\nDepuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables.\r\nLes éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale.\r\nLes chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports\r\nurbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.",
+      "bbox_granularity": "line",
+      "bbox_count": 5,
+      "overlay": {
+        "show_ops": 5,
+        "show_ops_detail": {
+          "show_ops": 5,
+          "tj": 5,
+          "tj_array": 0,
+          "bt": 6,
+          "text_render_modes": 5,
+          "total_ops": 61
+        },
+        "gt_words": 61,
+        "show_ops_per_word": 0.08196721311475409,
+        "chars": 432,
+        "nonspace_chars": 368,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.155923843383789,
+        "median_char_height_pt": 5.41278076171875,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 5,
+        "segment_count": 5,
+        "latin_latency_s": 13.585862876003375,
+        "arabic_latency_s": 11.695431290994748
+      },
+      "latency_s": 25.281294166998123
+    },
+    {
+      "page_id": "02-english-article",
+      "markdown": "Urban Water Systems in the Twenty-First Century\r\nMany cities are redesigning their water networks to reduce leakage and improve resilience during\r\nprolonged droughts. Sensors installed along underground pipes now report pressure and flow data every\r\nfew minutes.\r\nEngineers combine these measurements with weather forecasts to schedule maintenance before failures\r\noccur. Public acceptance remains essential, because tariff changes require clear communication.",
+      "bbox_granularity": "line",
+      "bbox_count": 6,
+      "overlay": {
+        "show_ops": 6,
+        "show_ops_detail": {
+          "show_ops": 6,
+          "tj": 6,
+          "tj_array": 0,
+          "bt": 7,
+          "text_render_modes": 6,
+          "total_ops": 70
+        },
+        "gt_words": 60,
+        "show_ops_per_word": 0.1,
+        "chars": 460,
+        "nonspace_chars": 396,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.18255615234375,
+        "median_char_height_pt": 5.6383056640625,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 6,
+        "segment_count": 6,
+        "latin_latency_s": 14.05477023300773,
+        "arabic_latency_s": 13.088094949998776
+      },
+      "latency_s": 27.142865183006506
+    },
+    {
+      "page_id": "03-arabic-article",
+      "markdown": "الغ العربية في العصر الرقي\r\nتشهد اللغة العرة طوا وافي اتالقة حيث أصبحت الحتوى الأاس للعديد من\r\nالمنصات التعية والاة ويرص الباحون علي حفظ الص العربي بتيزوكود المنطقي\r\nدون تشكيل مسبق\r\nتسهم الأدوات البرجية الحدية في تحسين التعف الضوي عل الحروف إل أن جودة الاستخراج\r\nتعتمد على وضوح الصورة ودقة الماذج المستخدمة",
+      "bbox_granularity": "line",
+      "bbox_count": 6,
+      "overlay": {
+        "show_ops": 6,
+        "show_ops_detail": {
+          "show_ops": 6,
+          "tj": 6,
+          "tj_array": 0,
+          "bt": 7,
+          "text_render_modes": 6,
+          "total_ops": 70
+        },
+        "gt_words": 55,
+        "show_ops_per_word": 0.10909090909090909,
+        "chars": 306,
+        "nonspace_chars": 250,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 5.6019287109375,
+        "median_char_height_pt": 14.142425537109375,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 6,
+        "segment_count": 6,
+        "latin_latency_s": 11.466582655993989,
+        "arabic_latency_s": 10.656640419998439
+      },
+      "latency_s": 22.123223075992428
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "markdown": "Dossier multilingue\r\nLe présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique\r\nde la langue et l'ordre de lecture.\r\nيمب الحفاظ على النتص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات\r\nAccurate language identification helps the parser select the right post-processing rules for each region.\r\nUne dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.",
+      "bbox_granularity": "line",
+      "bbox_count": 6,
+      "overlay": {
+        "show_ops": 6,
+        "show_ops_detail": {
+          "show_ops": 6,
+          "tj": 6,
+          "tj_array": 0,
+          "bt": 7,
+          "text_render_modes": 6,
+          "total_ops": 70
+        },
+        "gt_words": 64,
+        "show_ops_per_word": 0.09375,
+        "chars": 437,
+        "nonspace_chars": 369,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.15576171875,
+        "median_char_height_pt": 5.41278076171875,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 6,
+        "segment_count": 6,
+        "latin_latency_s": 14.186928615003126,
+        "arabic_latency_s": 13.615912526001921
+      },
+      "latency_s": 27.802841141005047
+    },
+    {
+      "page_id": "05-two-column",
+      "markdown": "Rapport de synthèse / Summary Report\r\nLeft Column: Background\r\nThe first column introduces the main research\r\nquestion and reviews earlier studies on\r\ndocument layout analysis.\r\nAdaptive reading order must follow the column\r\nfrom top to bottom before moving to the right.\r\nColonne de droite : Résultats\r\nLa deuxième colonne présente les résultats\r\nprincipaux et compare les performances des\r\nmoteurs évalués.\r\nUne lecture correcte respecte chaque colonne\r\nséparément au lieu d'alterner les lignes.",
+      "bbox_granularity": "line",
+      "bbox_count": 13,
+      "overlay": {
+        "show_ops": 13,
+        "show_ops_detail": {
+          "show_ops": 13,
+          "tj": 13,
+          "tj_array": 0,
+          "bt": 14,
+          "text_render_modes": 13,
+          "total_ops": 133
+        },
+        "gt_words": 72,
+        "show_ops_per_word": 0.18055555555555555,
+        "chars": 497,
+        "nonspace_chars": 414,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.260700225830078,
+        "median_char_height_pt": 6.31488037109375,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 13,
+        "segment_count": 13,
+        "latin_latency_s": 12.565441141996416,
+        "arabic_latency_s": 11.668757107996498
+      },
+      "latency_s": 24.234198249992914
+    },
+    {
+      "page_id": "06-table",
+      "markdown": "Indicateurs de performance\r\nLe tableau ci-dessous présente les résultats trimestriels de trois régions.\r\nRégion Pages traitées\r\nNord 1250\r\nCentre 980\r\nSud 1420\r\nTotal 3650\r\nTaux de réussite\r\n98,4 %\r\n97,1 %\r\n96,8 %\r\n97,4 %\r\nCes mesures incluent le prétraitement des images et l'extraction des tableaux.",
+      "bbox_granularity": "line",
+      "bbox_count": 18,
+      "overlay": {
+        "show_ops": 18,
+        "show_ops_detail": {
+          "show_ops": 18,
+          "tj": 18,
+          "tj_array": 0,
+          "bt": 19,
+          "text_render_modes": 18,
+          "total_ops": 178
+        },
+        "gt_words": 46,
+        "show_ops_per_word": 0.391304347826087,
+        "chars": 301,
+        "nonspace_chars": 244,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.52337646484375,
+        "median_char_height_pt": 6.631378173828125,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 18,
+        "segment_count": 18,
+        "latin_latency_s": 13.587139658004162,
+        "arabic_latency_s": 12.058195158999297
+      },
+      "latency_s": 25.64533481700346
+    },
+    {
+      "page_id": "07-formulas",
+      "markdown": "Selected Physical Formulas\r\nThe following expressions summarize basic relationships used in the worked examples.\r\nE=mc²\r\nMass-energy equivalence relates rest mass to energy.\r\na²+b²=c²\r\n2a\r\n8\r\nEach formula should be transcribed as LaTeX.\r\n√π\r\n2\r\nx = =b± √b² - 4ac\r\nf(x) = ∫o e−t2 dt =",
+      "bbox_granularity": "line",
+      "bbox_count": 12,
+      "overlay": {
+        "show_ops": 12,
+        "show_ops_detail": {
+          "show_ops": 12,
+          "tj": 12,
+          "tj_array": 0,
+          "bt": 13,
+          "text_render_modes": 12,
+          "total_ops": 124
+        },
+        "gt_words": 28,
+        "show_ops_per_word": 0.42857142857142855,
+        "chars": 283,
+        "nonspace_chars": 227,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.5415191650390625,
+        "median_char_height_pt": 6.880126953125,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 12,
+        "segment_count": 12,
+        "latin_latency_s": 13.707772887006286,
+        "arabic_latency_s": 11.911347791989101
+      },
+      "latency_s": 25.619120678995387
+    },
+    {
+      "page_id": "08-skewed-french",
+      "markdown": "Compte rendu de la réunion annuelle\r\nLa réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des\r\ntravaux.\r\nLes participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+      "bbox_granularity": "line",
+      "bbox_count": 4,
+      "overlay": {
+        "show_ops": 4,
+        "show_ops_detail": {
+          "show_ops": 4,
+          "tj": 4,
+          "tj_array": 0,
+          "bt": 5,
+          "text_render_modes": 4,
+          "total_ops": 52
+        },
+        "gt_words": 42,
+        "show_ops_per_word": 0.09523809523809523,
+        "chars": 257,
+        "nonspace_chars": 213,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.1904296875,
+        "median_char_height_pt": 20.2979736328125,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 4,
+        "segment_count": 4,
+        "latin_latency_s": 12.064615675990353,
+        "arabic_latency_s": 11.046692603005795
+      },
+      "latency_s": 23.111308278996148
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "markdown": "تقرير عن جودة الحدمات\r\nناقش الق ا البا لأ و حسن سرة الالة ع الواد\r\nق التفاق ل إا خة دة ا دق الاتخاج ولاة النصوص العربية",
+      "bbox_granularity": "line",
+      "bbox_count": 3,
+      "overlay": {
+        "show_ops": 3,
+        "show_ops_detail": {
+          "show_ops": 3,
+          "tj": 3,
+          "tj_array": 0,
+          "bt": 4,
+          "text_render_modes": 3,
+          "total_ops": 43
+        },
+        "gt_words": 27,
+        "show_ops_per_word": 0.1111111111111111,
+        "chars": 119,
+        "nonspace_chars": 91,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 7.79705810546875,
+        "median_char_height_pt": 24.65826416015625,
+        "pdf_bbox_granularity": "line",
+        "engine_bbox_granularity": "line",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 3,
+        "segment_count": 3,
+        "latin_latency_s": 10.389085442002397,
+        "arabic_latency_s": 10.168357083995943
+      },
+      "latency_s": 20.55744252599834
+    },
+    {
+      "page_id": "10-blank",
+      "markdown": "",
+      "bbox_granularity": "none",
+      "bbox_count": 0,
+      "overlay": {
+        "show_ops": 0,
+        "show_ops_detail": {
+          "show_ops": 0,
+          "tj": 0,
+          "tj_array": 0,
+          "bt": 1,
+          "text_render_modes": 0,
+          "total_ops": 16
+        },
+        "gt_words": 0,
+        "show_ops_per_word": null,
+        "chars": 0,
+        "nonspace_chars": 0,
+        "char_box_coverage": 0.0,
+        "median_char_width_pt": 0.0,
+        "median_char_height_pt": 0.0,
+        "pdf_bbox_granularity": "none",
+        "engine_bbox_granularity": "none",
+        "engine_bbox_source": "PP-OCRv6 medium det + line polygons; Arabic lines via PP-OCRv5 mobile rec (return_word_box available but splits accented Latin words)",
+        "line_count": 0,
+        "segment_count": 0,
+        "latin_latency_s": 9.568114535999484,
+        "arabic_latency_s": 9.671292572995299
+      },
+      "latency_s": 19.239407108994783
+    }
+  ],
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "sequential pages (pipeline)",
+      "wall_s": 245.09854569999152,
+      "pages_per_sec": 0.04079991568877084,
+      "mean_latency_s": 24.509854569999153,
+      "p95_latency_s": null
+    }
+  ],
+  "vram": {
+    "peak_mib": null,
+    "device": "CPU (no GPU used)"
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "created_at": "2026-12-24T22:42:35+00:00"
+  },
+  "created_at": "2026-12-24T22:42:35+00:00"
+}

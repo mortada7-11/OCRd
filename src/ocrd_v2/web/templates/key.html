@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "macros.html" import show_problem, checkboxes, action %}
+{% block title %}{{ key.name if key else "New API key" }}{% endblock %}
+{% block main %}
+<h1>{% if key %}<bdi>{{ key.name }}</bdi>{% else %}New API key{% endif %}</h1>
+{{ show_problem(problem) }}
+{% if key %}
+<dl>
+  <dt>Prefix</dt><dd><code>{{ key.prefix }}</code></dd>
+  <dt>Created</dt><dd>{{ key.created_at | when }}</dd>
+  {% if key.rotated_at %}<dt>Rotated</dt><dd>{{ key.rotated_at | when }}</dd>{% endif %}
+  {% if key.revoked_at %}<dt>Revoked</dt><dd>{{ key.revoked_at | when }}</dd>{% endif %}
+  {% if key.revoked_at %}<dt>Scopes</dt><dd>{{ key.scopes | join(", ") }}</dd>{% endif %}
+</dl>
+{% if own %}<p class="hint">This web UI uses this key, so it cannot be rotated or revoked here. Its limits are shared by everyone who uses the web UI, which needs at least {{ min_own_rate }} requests per minute.</p>{% endif %}
+{% endif %}
+{% if not (key and key.revoked_at) %}
+<form method="post" action="{{ "/keys/" ~ key.id if key else "/keys" }}" class="stack">
+  <label>Name <input name="name" value="{{ form.name }}" maxlength="200" required></label>
+  <fieldset>
+    <legend>Scopes</legend>
+    {{ checkboxes("scopes", scopes, form.scopes) }}
+  </fieldset>
+  <fieldset>
+    <legend>Limits</legend>
+    <p class="hint">Leave a limit empty to use its default. The operator sets the defaults and the highest values.</p>
+    {% for name, label in limits %}
+    <label>{{ label }}
+      <input name="{{ name }}" value="{{ form.limits[name] }}"{% if bounds %} placeholder="{{ shown(name, bounds.defaults[name]) }}"{% endif %}{% if name not in sizes %} inputmode="numeric"{% endif %}>
+      <span class="hint">
+        {% if key %}Now {{ shown(name, key.limits[name]) }}.{% endif %}
+        {% if bounds %}Default {{ shown(name, bounds.defaults[name]) }}, at most {{ shown(name, bounds.maximums[name]) }}.{% endif %}
+      </span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <button>{{ "Save" if key else "Create key" }}</button>
+</form>
+{% if key and not own %}
+<h2>Rotate or revoke</h2>
+<p>Rotating gives the key a new token and stops the old one at once. Revoking stops the key for good. Its jobs are kept either way.</p>
+{{ action("/keys/" ~ key.id ~ "/rotate", "Rotate", "Rotate this key? Its current token stops working at once.") }}
+{{ action("/keys/" ~ key.id ~ "/revoke", "Revoke", "Revoke this key? This cannot be undone.") }}
+{% endif %}
+{% endif %}
+{% endblock %}

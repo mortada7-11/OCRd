@@ -1,0 +1,123 @@
+{
+  "engine": "cpu-overlay",
+  "engine_version": "paddleocr-vl v1.8-b419badba62ce4aa",
+  "config": {
+    "device": "cpu",
+    "device_layout": "cpu",
+    "vl_backend": "vllm-server",
+    "cpu_threads": "4",
+    "pages_that_changed_between_passes": [],
+    "seconds_by_pass": [
+      {
+        "01-french-article": 20.29359458899853,
+        "02-english-article": 16.7219674460066,
+        "03-arabic-article": 12.762498418996984,
+        "04-mixed-languages": 16.266871514999366,
+        "05-two-column": 14.432628583999758,
+        "06-table": 16.008385783003177,
+        "07-formulas": 15.272676427994156,
+        "08-skewed-french": 13.32865247999871,
+        "09-skewed-arabic": 11.142836097998952,
+        "10-blank": 0.2767811489975429
+      },
+      {
+        "01-french-article": 14.8014710369971,
+        "02-english-article": 15.714081254998746,
+        "03-arabic-article": 13.158692116994644,
+        "04-mixed-languages": 16.134956344001694,
+        "05-two-column": 14.639560942996468,
+        "06-table": 16.469388668003376,
+        "07-formulas": 15.807120352998027,
+        "08-skewed-french": 13.33815406299982,
+        "09-skewed-arabic": 11.280404691002332,
+        "10-blank": 0.2615357939939713
+      }
+    ]
+  },
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "adapter, 1 warm passes",
+      "wall_s": 131.60536526498618,
+      "pages_per_sec": 0.07598474408596559,
+      "mean_latency_s": 13.160536526498618
+    }
+  ],
+  "vram": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "total_mib": 32607,
+    "idle_or_baseline_mib": 21430,
+    "peak_mib": 21450,
+    "min_mib": 21430,
+    "samples": 978
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "created_at": "2026-12-25T20:43:25+00:00"
+  },
+  "created_at": "2026-12-25T20:43:25+00:00",
+  "use_overlay_text": true,
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "markdown": "La transition énergétique en France\nDepuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables.\nLes éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale.\nLes chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports\nurbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.",
+      "latency_s": 14.8014710369971,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "02-english-article",
+      "markdown": "Urban Water Systems in the Twenty-First Century\nMany cities are redesigning their water networks to reduce leakage and improve resilience during\nprolonged droughts. Sensors installed along underground pipes now report pressure and flow data every\nfew minutes.\nEngineers combine these measurements with weather forecasts to schedule maintenance before failures\noccur. Public acceptance remains essential, because tariff changes require clear communication.",
+      "latency_s": 15.714081254998746,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "03-arabic-article",
+      "markdown": "الغ العربية في العصر الرقي\nتشهد اللغة العرة طوا وافي اتالقة حيث أصبحت الحتوى الأاس للعديد من\nالمنصات التعية والاة ويرص الباحون علي حفظ الص العربي بتيزوكود المنطقي\nدون تشكيل مسبق\nتسهم الأدوات البرجية الحدية في تحسين التعف الضوي عل الحروف إل أن جودة الاستخراج\nتعتمد على وضوح الصورة ودقة الماذج المستخدمة",
+      "latency_s": 13.158692116994644,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "markdown": "Dossier multilingue\nLe présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique\nde la langue et l'ordre de lecture.\nيمب الحفاظ على النتص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات\nAccurate language identification helps the parser select the right post-processing rules for each region.\nUne dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.",
+      "latency_s": 16.134956344001694,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "05-two-column",
+      "markdown": "Rapport de synthèse / Summary Report\nLeft Column: Background\nThe first column introduces the main research\nquestion and reviews earlier studies on\ndocument layout analysis.\nAdaptive reading order must follow the column\nfrom top to bottom before moving to the right.\nColonne de droite : Résultats\nLa deuxième colonne présente les résultats\nprincipaux et compare les performances des\nmoteurs évalués.\nUne lecture correcte respecte chaque colonne\nséparément au lieu d'alterner les lignes.",
+      "latency_s": 14.639560942996468,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "06-table",
+      "markdown": "Indicateurs de performance\nLe tableau ci-dessous présente les résultats trimestriels de trois régions.\nRégion\nPages traitées\nNord\n1250\nCentre\n980\nSud\n1420\nTotal\n3650\nTaux de réussite\n98,4 %\n97,1 %\n96,8 %\n97,4 %\nCes mesures incluent le prétraitement des images et l'extraction des tableaux.",
+      "latency_s": 16.469388668003376,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "07-formulas",
+      "markdown": "Selected Physical Formulas\nThe following expressions summarize basic relationships used in the worked examples.\nE=mc²\nMass-energy equivalence relates rest mass to energy.\na²+b²=c²\n2a\n8\nEach formula should be transcribed as LaTeX.\n√π\n2\nx = =b± √b² - 4ac\nf(x) = ∫o e−t2 dt =",
+      "latency_s": 15.807120352998027,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "08-skewed-french",
+      "markdown": "Compte rendu de la réunion annuelle\nLa réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des\ntravaux.\nLes participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+      "latency_s": 13.33815406299982,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "markdown": "تقرير عن جودة الحدمات\nناقش الق ا البا لأ و حسن سرة الالة ع الواد\nق التفاق ل إا خة دة ا دق الاتخاج ولاة النصوص العربية",
+      "latency_s": 11.280404691002332,
+      "bbox_granularity": "line"
+    },
+    {
+      "page_id": "10-blank",
+      "markdown": "",
+      "latency_s": 0.2615357939939713,
+      "bbox_granularity": "line"
+    }
+  ]
+}

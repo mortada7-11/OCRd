@@ -1,0 +1,9 @@
+# Loads the dashboards of OCRd. Copy observability/grafana/dashboards/ to the path below.
+apiVersion: 1
+
+providers:
+  - name: ocrd-v2
+    folder: OCRd
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards/ocrd-v2

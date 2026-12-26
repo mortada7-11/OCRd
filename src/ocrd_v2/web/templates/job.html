@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "macros.html" import show_problem, action %}
+{% block title %}{{ job.filename or job.id }}{% endblock %}
+{% block head %}
+{% if not job.finished_at %}<noscript><meta http-equiv="refresh" content="5"></noscript>{% endif %}
+{% endblock %}
+{% block main %}
+<h1><bdi>{{ job.filename or job.id }}</bdi></h1>
+{{ show_problem(problem) }}
+{% include "progress.html" %}
+{% if job.error %}
+<div class="problem" role="alert"><p>{{ job.error.message }} <code>{{ job.error.code }}</code></p></div>
+{% endif %}
+{% if job.warnings or job.page_reports or job.failed_outputs %}
+<h2>Problems</h2>
+<ul>
+  {% for warning in job.warnings %}<li>{{ warning }}</li>{% endfor %}
+  {% for failed in job.failed_outputs %}
+  <li>{{ failed.output | label }}: {{ failed.error.message }} <code>{{ failed.error.code }}</code></li>
+  {% endfor %}
+  {% for report in job.page_reports %}
+  <li>Page {{ report.page }}: {% if report.error %}{{ report.error.message }} <code>{{ report.error.code }}</code>{% else %}{{ report.warnings | join("; ") }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if artifacts %}
+<h2>Files</h2>
+<table>
+  <thead><tr><th>File</th><th>Output</th><th>Size</th><th>Expires</th><th></th></tr></thead>
+  <tbody>
+  {% for artifact in artifacts %}
+  {% set url = "/jobs/" ~ job.id ~ "/artifacts/" ~ artifact.id %}
+  <tr>
+    <td>{{ artifact.filename }}</td>
+    <td>{{ artifact.kind | label }}</td>
+    <td>{{ artifact.size_bytes | size }}</td>
+    <td>{{ artifact.expires_at | when }}</td>
+    <td>
+      <a href="{{ url }}/content">Download</a>
+      {% if artifact.kind in ("txt", "markdown") %}<a href="{{ url }}/preview">Preview</a>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+<h2>Details</h2>
+<dl>
+  <dt>Job ID</dt><dd><code>{{ job.id }}</code></dd>
+  <dt>API key</dt><dd><a href="/keys/{{ job.key_id }}"><code>{{ job.key_id }}</code></a></dd>
+  <dt>Outputs</dt><dd>{% for output in job.outputs %}{{ output | label }}{{ ", " if not loop.last }}{% endfor %}{{ " (PDF/A-2b)" if job.pdfa }}</dd>
+  {% if job.language_hints %}<dt>Languages to expect</dt><dd>{{ job.language_hints | join(", ") }}</dd>{% endif %}
+  <dt>Created</dt><dd>{{ job.created_at | when }}</dd>
+  {% if job.finished_at %}<dt>Finished</dt><dd>{{ job.finished_at | when }}</dd>{% endif %}
+  <dt>Expires</dt><dd>{{ job.expires_at | when }}</dd>
+</dl>
+{% if job.finished_at %}
+<h2>Delete</h2>
+{% else %}
+<h2>Cancel or delete</h2>
+<p>Cancelling stops the job and drops its results. The job stays in the list.</p>
+{{ action("/jobs/" ~ job.id ~ "/cancel", "Cancel job", "Cancel this job? It will have no results.") }}
+{% endif %}
+<p>Deleting removes the job and its files at once. The uploaded document is deleted too, unless another job uses it.</p>
+{{ action("/jobs/" ~ job.id ~ "/delete", "Delete job", "Delete this job and its files? The uploaded document is deleted too, unless another job uses it. This cannot be undone.") }}
+{% endblock %}

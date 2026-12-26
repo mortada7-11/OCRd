@@ -1,0 +1,238 @@
+{
+  "engine": "paddleocr_vl",
+  "engine_version": "PaddleOCR 3.8.0 / PaddleX 3.8.0 / PaddlePaddle 3.3.1 / PaddleOCR-VL-1.8 + PP-DocLayoutV4 / vLLM 0.19.0",
+  "pinned": {
+    "paddleocr": "3.8.0",
+    "paddlex": "3.8.0",
+    "paddlepaddle": "3.3.1 (CPU layout client; GPU wheel optional)",
+    "vllm": "0.19.0 (PaddleOCR 3.8.0 official deployment pin)",
+    "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "model_revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+    "model_weights_sha256": "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61",
+    "pipeline_version": "v1.8",
+    "layout_model": "PP-DocLayoutV4",
+    "layout_model_source": "PaddlePaddle/PP-DocLayoutV4 via paddlex==3.8.0",
+    "layout_weights_sha256": "7d05848c1c8639b11c550b3579c46050079489d1dceb236e84c373ba29cbcc8b",
+    "serve_args": "--trust-remote-code --max-num-batched-tokens 16384 --no-enable-prefix-caching --mm-processor-cache-gb 0"
+  },
+  "config": {
+    "candidate": "primary",
+    "pipeline_version": "v1.8",
+    "layout_model": "PP-DocLayoutV4",
+    "vl_backend": "vllm-server",
+    "vl_rec_server_url": "http://vllm:8000/v1",
+    "use_layout_deform": true,
+    "device_layout": "cpu",
+    "init_s": 1.458202406996861,
+    "worker_command": [
+      "/opt/ocrd/bin/python",
+      "/src/eval/workers/paddleocr_vl_worker.py",
+      "--corpus-dir",
+      "/src/eval/corpus",
+      "--out-json",
+      "/work/w/paddleocr_vl_worker.json",
+      "--artifacts-dir",
+      "/work/w/artifacts",
+      "--server-url",
+      "http://vllm:8000/v1",
+      "--device",
+      "cpu",
+      "--pipeline-version",
+      "v1.8",
+      "--use-layout-deform"
+    ],
+    "bbox_granularity_note": "PP-DocLayoutV4 layout blocks; VLM Markdown output"
+  },
+  "outputs": {
+    "artifacts_dir": "/work/w/artifacts",
+    "worker_json": "/work/w/paddleocr_vl_worker.json"
+  },
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "markdown": "## La transition énergétique en France\n\nDepuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables.\n\nLes éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale.\n\nLes chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports urbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.",
+      "latency_s": 3.2073443309927825,
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "block_count": 3,
+      "block_labels": [
+        "paragraph_title",
+        "text",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/01-french-article.json"
+    },
+    {
+      "page_id": "02-english-article",
+      "markdown": "# Urban Water Systems in the Twenty-First Century\n\nMany cities are redesigning their water networks to reduce leakage and improve resilience during prolonged droughts. Sensors installed along underground pipes now report pressure and flow data every few minutes.\n\nEngineers combine these measurements with weather forecasts to schedule maintenance before failures occur. Public acceptance remains essential, because tariff changes require clear communication.",
+      "latency_s": 2.452502011001343,
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "block_count": 3,
+      "block_labels": [
+        "doc_title",
+        "text",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/02-english-article.json"
+    },
+    {
+      "page_id": "03-arabic-article",
+      "markdown": "اللغة العربية في العصر الرقمي\n\nتشهد اللغة العربية تطورا ملحوظا في استخداماتها الرقمية حيث أصبحت المحتوى الأساسي للعديد من المنصات التعليمية والإخبارية. ويحرص الباحثون على حفظ النص العربي بترميز يونيكود المنطقي دون تشكيل مسبق.\n\nتسهم الأدوات البرمجية الحديثة في تحسين التعرف الضوئي على الحروف إلا أن جودة الاستخراج تعتمد على وضوح الصورة ودقة النماذج المستخدمة.",
+      "latency_s": 2.4560524559929036,
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "block_count": 3,
+      "block_labels": [
+        "text",
+        "text",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/03-arabic-article.json"
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "markdown": "## Dossier multilingue\n\nLe présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique de la langue et l'ordre de lecture.\n\nيجب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات.\n\nAccurate language identification helps the parser select the right post-processing rules for each region.\n\nUne dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.",
+      "latency_s": 2.4944087490002858,
+      "bbox_granularity": "block",
+      "bbox_count": 5,
+      "block_count": 5,
+      "block_labels": [
+        "paragraph_title",
+        "text",
+        "text",
+        "text",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/04-mixed-languages.json"
+    },
+    {
+      "page_id": "05-two-column",
+      "markdown": "## Rapport de synthèse / Summary Report\n\n## Left Column: Background\n\nThe first column introduces the main research question and reviews earlier studies on document layout analysis.\n\n## Colonne de droite : Résultats\n\nLa deuxième colonne présente les résultats principaux et compare les performances des moteurs évalués.\n\nAdaptive reading order must follow the column from top to bottom before moving to the right.\n\nUne lecture correcte respecte chaque colonne séparément au lieu d'alterner les lignes.\n\n",
+      "latency_s": 2.4164073129941244,
+      "bbox_granularity": "block",
+      "bbox_count": 7,
+      "block_count": 7,
+      "block_labels": [
+        "paragraph_title",
+        "paragraph_title",
+        "text",
+        "paragraph_title",
+        "text",
+        "text",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/05-two-column.json"
+    },
+    {
+      "page_id": "06-table",
+      "markdown": "## Indicateurs de performance\n\nLe tableau ci-dessous présente les résultats trimestriels de trois régions.\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>Région</td><td style='text-align: center; word-wrap: break-word;'>Pages traitées</td><td style='text-align: center; word-wrap: break-word;'>Taux de réussite</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Nord</td><td style='text-align: center; word-wrap: break-word;'>1250</td><td style='text-align: center; word-wrap: break-word;'>98,4 %</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Centre</td><td style='text-align: center; word-wrap: break-word;'>980</td><td style='text-align: center; word-wrap: break-word;'>97,1 %</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Sud</td><td style='text-align: center; word-wrap: break-word;'>1420</td><td style='text-align: center; word-wrap: break-word;'>96,8 %</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Total</td><td style='text-align: center; word-wrap: break-word;'>3650</td><td style='text-align: center; word-wrap: break-word;'>97,4 %</td></tr></table>\n\nCes mesures incluent le prétraitement des images et l'extraction des tableaux.",
+      "latency_s": 2.4638121719908668,
+      "bbox_granularity": "block",
+      "bbox_count": 4,
+      "block_count": 4,
+      "block_labels": [
+        "paragraph_title",
+        "text",
+        "table",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/06-table.json"
+    },
+    {
+      "page_id": "07-formulas",
+      "markdown": "## Selected Physical Formulas\n\nThe following expressions summarize basic relationships used in the worked examples.\n\n $$ E=mc^{2} $$ \n\nMass-energy equivalence relates rest mass to energy.\n\n $$ a^{2}+b^{2}=c^{2} $$ \n\n $$ x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a} $$ \n\n $$ f(x)=\\int_{0}^{\\infty}e^{-t^{2}}dt=\\frac{\\sqrt{\\pi}}{2} $$ \n\nEach formula should be transcribed as LaTeX.",
+      "latency_s": 2.533365891998983,
+      "bbox_granularity": "block",
+      "bbox_count": 8,
+      "block_count": 8,
+      "block_labels": [
+        "paragraph_title",
+        "text",
+        "display_formula",
+        "text",
+        "display_formula",
+        "display_formula",
+        "display_formula",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/07-formulas.json"
+    },
+    {
+      "page_id": "08-skewed-french",
+      "markdown": "## Compte rendu de la réunion annuelle\n\nLa réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des travaux.\n\nLes participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+      "latency_s": 2.447952909002197,
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "block_count": 3,
+      "block_labels": [
+        "paragraph_title",
+        "text",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/08-skewed-french.json"
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "markdown": "تقرير عن جودة الخدمات\n\nناقش الفريق نتائج الاختبارات الأخيرة وسبل تحسين سرعة المعالجة على الخوادم.\n\nتم الاتفاق على إعداد خطة جديدة لضمان دقة الاستخراج وسلامة النصوص العربية.",
+      "latency_s": 2.609932256003958,
+      "bbox_granularity": "block",
+      "bbox_count": 3,
+      "block_count": 3,
+      "block_labels": [
+        "text",
+        "text",
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/09-skewed-arabic.json"
+    },
+    {
+      "page_id": "10-blank",
+      "markdown": "",
+      "latency_s": 2.4134813970013056,
+      "bbox_granularity": "block",
+      "bbox_count": 1,
+      "block_count": 1,
+      "block_labels": [
+        "text"
+      ],
+      "spotting_box_count": 0,
+      "artifacts_json": "/work/w/artifacts/10-blank.json"
+    }
+  ],
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "sequential page pipeline",
+      "wall_s": 29.77015864700661,
+      "pages_per_sec": 0.3359068427740979,
+      "mean_latency_s": 2.549525948597875,
+      "p95_latency_s": 3.2073443309927825
+    }
+  ],
+  "vram": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "total_mib": 32607,
+    "idle_or_baseline_mib": 5207,
+    "peak_mib": 5221,
+    "min_mib": 5207,
+    "samples": 124,
+    "server_idle_or_baseline_mib": 5207,
+    "note": "GPU memory sampled across the vLLM server and PaddleX layout client"
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "created_at": "2026-12-24T22:33:12+00:00"
+  },
+  "created_at": "2026-12-24T22:33:12+00:00"
+}

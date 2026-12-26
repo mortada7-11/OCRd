@@ -1,0 +1,24 @@
+# Lets the workers reach other hosts and this one, which they need for:
+#
+# - webhooks: the CPU workers deliver them. Set OCRD_WEBHOOK_ALLOWED_NETWORKS too.
+# - an S3 server that is not in this stack (OCRD_S3_ENDPOINT_URL): both kinds of workers.
+# - a vLLM server that is not in this stack (OCRD_VLLM_URL): the GPU workers.
+# - a database and a queue on another host: GPU workers that run on a host of their own.
+# - a telemetry collector (OTEL_EXPORTER_OTLP_ENDPOINT) that is not on this stack's `backend`
+#   network: both kinds. The API can reach one without this file.
+#
+# This gives the processes that read hostile documents a way out. LibreOffice still has none. Limit
+# the addresses with the host's firewall. If only one kind of worker needs a way out, do not edit
+# this file, which install.sh checks: copy it, remove the other services from the copy, and name
+# the copy in COMPOSE_FILE instead.
+
+services:
+  cpu-worker:
+    networks: [backend, egress]
+  gpu-worker:
+    networks: [backend, inference, egress]
+  gpu-worker-2:
+    networks: [backend, inference, egress]
+
+networks:
+  egress:

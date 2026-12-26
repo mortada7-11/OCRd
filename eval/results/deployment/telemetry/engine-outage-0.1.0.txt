@@ -1,0 +1,59 @@
+2026-12-25T20:24:06Z
+11435 MiB, 20753 MiB
+office-fr-ar.docx job_5056b2c876683938945e65307f6f579a trace 31024a89bfbb9e918df764b5d26cb374
+01-french-article.png job_b46a0ad7fe7f893f54af7214a8e24a98 trace a2893455caa67c38a3a5cd27b6adc1e9
+03-arabic-article.png job_a5b979be328fb4df5372000f0c890517 trace a235724a55cec91adbd01895cfb8d1d0
+broken.pdf job_e8d3a59ae0d15ded0cda8465c3fc85b3 trace bbc85c2392f4c05488480907922da3e7
+office-fr-ar.docx {'status': 'running', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+01-french-article.png {'status': 'queued', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+03-arabic-article.png {'status': 'queued', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+broken.pdf {'status': 'queued', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+20:24:07 --- submitted ten pages, job_2ba70a5f39eeb5a0d042cce4a73fa72a, trace 299c47fac55eac4b7e4427efbe3a4a9e
+20:24:07 vLLM not created
+20:24:07 job_5056b2c8 {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 2, 'pages_done': 0}}
+20:24:07 job_b46a0ad7 {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 1, 'pages_done': 0}}
+20:24:07 GPU worker /readyz 503 engine unavailable
+20:24:07 job_a5b979be {'status': 'running', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+20:24:07 job_e8d3a59a {'status': 'queued', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+20:24:07 job_2ba70a5f {'status': 'queued', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+20:24:08 job_a5b979be {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 1, 'pages_done': 0}}
+20:24:08 job_e8d3a59a {'status': 'failed', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+20:24:08 job_2ba70a5f {'status': 'running', 'stage': 'ingest', 'waiting_for': None, 'progress': {'pages_total': None, 'pages_done': 0}}
+20:24:11 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 0}}
+20:24:12 --- starting vLLM
+ Container ocrd-t23-vllm-1 Creating 
+ Container ocrd-t23-vllm-1 Created 
+ Container ocrd-t23-vllm-1 Starting 
+ Container ocrd-t23-vllm-1 Started 
+20:24:13 vLLM running starting
+20:26:19 GPU worker /readyz 200 engine available
+20:26:21 job_5056b2c8 {'status': 'completed', 'stage': 'export', 'waiting_for': None, 'progress': {'pages_total': 2, 'pages_done': 2}}
+20:26:23 vLLM running healthy
+20:27:07 job_b46a0ad7 {'status': 'running', 'stage': 'export', 'waiting_for': None, 'progress': {'pages_total': 1, 'pages_done': 1}}
+20:27:08 job_b46a0ad7 {'status': 'completed', 'stage': 'export', 'waiting_for': None, 'progress': {'pages_total': 1, 'pages_done': 1}}
+20:27:21 job_a5b979be {'status': 'completed', 'stage': 'export', 'waiting_for': None, 'progress': {'pages_total': 1, 'pages_done': 1}}
+20:27:35 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 1}}
+20:27:52 --- stopping vLLM
+ Container ocrd-t23-vllm-1 Stopping 
+20:27:52 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 2}}
+ Container ocrd-t23-vllm-1 Stopped 
+20:27:53 vLLM exited unhealthy
+20:27:54 --- submitted while vLLM is down: job_8aaf4a87beeffb9fbe73a26aa5bd8f9d
+20:27:58 GPU worker /readyz 503 engine unavailable
+20:28:01 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': 'engine', 'progress': {'pages_total': 10, 'pages_done': 2}}
+the late job: {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 1, 'pages_done': 0}}
+20:28:54 --- starting vLLM again
+ Container ocrd-t23-vllm-1 Starting 
+ Container ocrd-t23-vllm-1 Started 
+20:28:55 vLLM running starting
+20:29:47 GPU worker /readyz 200 engine available
+20:29:49 vLLM running healthy
+20:29:52 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 2}}
+20:30:38 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 3}}
+20:30:55 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 4}}
+20:31:09 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 5}}
+20:31:25 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 6}}
+20:31:41 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 7}}
+20:31:54 job_2ba70a5f {'status': 'running', 'stage': 'parse', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 8}}
+20:32:05 job_2ba70a5f {'status': 'running', 'stage': 'export', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 10}}
+20:32:08 job_2ba70a5f {'status': 'completed', 'stage': 'export', 'waiting_for': None, 'progress': {'pages_total': 10, 'pages_done': 10}}

@@ -1,0 +1,14 @@
+{
+  "pages": 10,
+  "problems": [],
+  "searchable_scores": {
+    "cer": 0.09574468085106383,
+    "wer": 0.2,
+    "reading_order": 1.0,
+    "arabic_logical_cer": 0.27715938888627195,
+    "arabic_reversed_word_fraction": 0.0,
+    "arabic_token_order_accuracy": 0.9772079772079773
+  },
+  "verapdf": true,
+  "reflowed_words_in_order": 1.0
+}

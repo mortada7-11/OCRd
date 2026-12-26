@@ -1,0 +1,13 @@
+# For trying the stack on a machine without a GPU: made-up text instead of OCR. Leave the vllm
+# profile out: COMPOSE_PROFILES=rustfs. Never use this for real documents.
+
+services:
+  gpu-worker:
+    image: ocrd-v2/cpu-worker:${OCRD_IMAGE_TAG:-dev}
+    build: !reset null
+    command: [worker, --role, gpu, --engine, fixture, --http-host, 0.0.0.0]
+    mem_limit: 2g
+    memswap_limit: 2g
+  smoke:
+    environment:
+      SMOKE_OCR_TEXT: Ceci est un document de test déterministe.

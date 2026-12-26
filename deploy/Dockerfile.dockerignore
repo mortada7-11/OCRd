@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!LICENSE
+!NOTICE.md
+!src
+!deploy/healthcheck.py
+!deploy/requirements
+**/__pycache__
+**/*.egg-info

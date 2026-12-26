@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "corpus_version": "1.0.0",
+  "dpi": 150,
+  "pdf": {
+    "file": "corpus.pdf",
+    "sha256": "675a63c53c076dcd845ce3a46af07d2051a19c3a716586c6f44b0e514f2481c2",
+    "bytes": 2435878
+  },
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "file": "pages/01-french-article.png",
+      "sha256": "70a05715a34d2ad370492a9b72e485ca1ec31804ea8fa6f3b5a05cfe90999581",
+      "bytes": 1013295,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "02-english-article",
+      "file": "pages/02-english-article.png",
+      "sha256": "aa23a8d02a409537f27f94a0f1c6995e179f2af145873bbe92baf6efec4a6529",
+      "bytes": 1017346,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "03-arabic-article",
+      "file": "pages/03-arabic-article.png",
+      "sha256": "d3908fe8bfe2615fa63ea3b31123b90fe9c2dedd3da9b8f2d13f01e4e0fd3a39",
+      "bytes": 1017159,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "file": "pages/04-mixed-languages.png",
+      "sha256": "9363cb7dafe8421f6f84aef8dfe070cd3261a87ec68871a33a2d44894cdc5898",
+      "bytes": 1014921,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "05-two-column",
+      "file": "pages/05-two-column.png",
+      "sha256": "5cc4ff5f08bbf6937dda11d8f4283cde25d27d1af4bdd55ce72f1e84849b0d08",
+      "bytes": 1021524,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "06-table",
+      "file": "pages/06-table.png",
+      "sha256": "c93fb2f9373566fd3c9d6b5e981293eb73e01cc0e5889c074432e3b6b7c93521",
+      "bytes": 1020793,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "07-formulas",
+      "file": "pages/07-formulas.png",
+      "sha256": "361ed7d930be2baf401ac49aa71f95437c8b5549397270b564abe9cae86be9bf",
+      "bytes": 1024265,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "08-skewed-french",
+      "file": "pages/08-skewed-french.png",
+      "sha256": "a0cd3b41fcb11a0407a89376dc5aeb05ffbdcdb7de078f10b95af78980be3f1a",
+      "bytes": 1135251,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "file": "pages/09-skewed-arabic.png",
+      "sha256": "9cb982e2af47ad5af266271522007139729da737e8d303bb49de4c469e148442",
+      "bytes": 1127140,
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "page_id": "10-blank",
+      "file": "pages/10-blank.png",
+      "sha256": "4a4d61b17f8844eca4879d0cf74144d738bbdcf75c1477267045bceb6416f140",
+      "bytes": 943134,
+      "width": 1240,
+      "height": 1754
+    }
+  ],
+  "ground_truth": {
+    "file": "ground_truth.json",
+    "sha256": "7d35a6fe6eec12405646ffdc7c194e98fcfa81c7e23cb4a493505d3149ed979d",
+    "pages": 10
+  }
+}

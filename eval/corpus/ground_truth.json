@@ -1,0 +1,906 @@
+{
+  "schema_version": 1,
+  "corpus_version": "1.0.0",
+  "description": "OCRd-V2 Phase 0 printed French/Arabic/English golden corpus",
+  "dpi": 150,
+  "page_width": 1240,
+  "page_height": 1754,
+  "pdf": {
+    "file": "corpus.pdf",
+    "sha256": "675a63c53c076dcd845ce3a46af07d2051a19c3a716586c6f44b0e514f2481c2",
+    "bytes": 2435878
+  },
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "file": "pages/01-french-article.png",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "french"
+      ],
+      "blank": false,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "La transition énergétique en France Depuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables. Les éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale. Les chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports urbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.",
+      "overlay_text": "La transition énergétique en France Depuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables. Les éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale. Les chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports urbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            130,
+            1122,
+            224
+          ],
+          "text": "La transition énergétique en France",
+          "anchor": "transition energetique en france",
+          "language": "fra"
+        },
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            307,
+            1122,
+            508
+          ],
+          "text": "Depuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables. Les éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale.",
+          "anchor": "les eoliennes et les panneaux solaires",
+          "language": "fra"
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "reading_order": 2,
+          "bbox": [
+            118,
+            555,
+            1122,
+            732
+          ],
+          "text": "Les chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports urbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.",
+          "anchor": "les chercheurs observent egalement",
+          "language": "fra"
+        }
+      ],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 3.0,
+        "blur_radius": 0.35,
+        "skew_degrees": 0.0
+      },
+      "sha256": "70a05715a34d2ad370492a9b72e485ca1ec31804ea8fa6f3b5a05cfe90999581"
+    },
+    {
+      "page_id": "02-english-article",
+      "file": "pages/02-english-article.png",
+      "languages": [
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "english"
+      ],
+      "blank": false,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "Urban Water Systems in the Twenty-First Century Many cities are redesigning their water networks to reduce leakage and improve resilience during prolonged droughts. Sensors installed along underground pipes now report pressure and flow data every few minutes. Engineers combine these measurements with weather forecasts to schedule maintenance before failures occur. Public acceptance remains essential, because tariff changes require clear communication.",
+      "overlay_text": "Urban Water Systems in the Twenty-First Century Many cities are redesigning their water networks to reduce leakage and improve resilience during prolonged droughts. Sensors installed along underground pipes now report pressure and flow data every few minutes. Engineers combine these measurements with weather forecasts to schedule maintenance before failures occur. Public acceptance remains essential, because tariff changes require clear communication.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            130,
+            1122,
+            236
+          ],
+          "text": "Urban Water Systems in the Twenty-First Century",
+          "anchor": "urban water systems",
+          "language": "eng"
+        },
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            319,
+            1122,
+            520
+          ],
+          "text": "Many cities are redesigning their water networks to reduce leakage and improve resilience during prolonged droughts. Sensors installed along underground pipes now report pressure and flow data every few minutes.",
+          "anchor": "many cities are redesigning",
+          "language": "eng"
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "reading_order": 2,
+          "bbox": [
+            118,
+            567,
+            1122,
+            744
+          ],
+          "text": "Engineers combine these measurements with weather forecasts to schedule maintenance before failures occur. Public acceptance remains essential, because tariff changes require clear communication.",
+          "anchor": "engineers combine these measurements",
+          "language": "eng"
+        }
+      ],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 3.0,
+        "blur_radius": 0.35,
+        "skew_degrees": 0.0
+      },
+      "sha256": "aa23a8d02a409537f27f94a0f1c6995e179f2af145873bbe92baf6efec4a6529"
+    },
+    {
+      "page_id": "03-arabic-article",
+      "file": "pages/03-arabic-article.png",
+      "languages": [
+        "ara"
+      ],
+      "tags": [
+        "printed",
+        "single_column",
+        "arabic",
+        "rtl"
+      ],
+      "blank": false,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "اللغة العربية في العصر الرقمي تشهد اللغة العربية تطورا ملحوظا في استخداماتها الرقمية حيث أصبحت المحتوى الأساسي للعديد من المنصات التعليمية والإخبارية. ويحرص الباحثون على حفظ النص العربي بترميز يونيكود المنطقي دون تشكيل مسبق. تسهم الأدوات البرمجية الحديثة في تحسين التعرف الضوئي على الحروف إلا أن جودة الاستخراج تعتمد على وضوح الصورة ودقة النماذج المستخدمة.",
+      "overlay_text": "اللغة العربية في العصر الرقمي تشهد اللغة العربية تطورا ملحوظا في استخداماتها الرقمية حيث أصبحت المحتوى الأساسي للعديد من المنصات التعليمية والإخبارية. ويحرص الباحثون على حفظ النص العربي بترميز يونيكود المنطقي دون تشكيل مسبق. تسهم الأدوات البرمجية الحديثة في تحسين التعرف الضوئي على الحروف إلا أن جودة الاستخراج تعتمد على وضوح الصورة ودقة النماذج المستخدمة.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            142,
+            1122,
+            248
+          ],
+          "text": "اللغة العربية في العصر الرقمي",
+          "anchor": "اللغة العربية في العصر الرقمي",
+          "language": "ara"
+        },
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            354,
+            1122,
+            591
+          ],
+          "text": "تشهد اللغة العربية تطورا ملحوظا في استخداماتها الرقمية حيث أصبحت المحتوى الأساسي للعديد من المنصات التعليمية والإخبارية. ويحرص الباحثون على حفظ النص العربي بترميز يونيكود المنطقي دون تشكيل مسبق.",
+          "anchor": "تشهد اللغة العربية تطورا",
+          "language": "ara"
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "reading_order": 2,
+          "bbox": [
+            118,
+            661,
+            1122,
+            898
+          ],
+          "text": "تسهم الأدوات البرمجية الحديثة في تحسين التعرف الضوئي على الحروف إلا أن جودة الاستخراج تعتمد على وضوح الصورة ودقة النماذج المستخدمة.",
+          "anchor": "تسهم الأدوات البرمجية الحديثة",
+          "language": "ara"
+        }
+      ],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 3.0,
+        "blur_radius": 0.35,
+        "skew_degrees": 0.0
+      },
+      "sha256": "d3908fe8bfe2615fa63ea3b31123b90fe9c2dedd3da9b8f2d13f01e4e0fd3a39"
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "file": "pages/04-mixed-languages.png",
+      "languages": [
+        "fra",
+        "ara",
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "mixed_language",
+        "french",
+        "arabic",
+        "english",
+        "rtl"
+      ],
+      "blank": false,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "Dossier multilingue Le présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique de la langue et l'ordre de lecture. يجب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات. Accurate language identification helps the parser select the right post-processing rules for each region. Une dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.",
+      "overlay_text": "Dossier multilingue Le présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique de la langue et l'ordre de lecture. يجب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات. Accurate language identification helps the parser select the right post-processing rules for each region. Une dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            130,
+            1122,
+            219
+          ],
+          "text": "Dossier multilingue",
+          "anchor": "dossier multilingue",
+          "language": "fra"
+        },
+        {
+          "id": "fr1",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            295,
+            1122,
+            461
+          ],
+          "text": "Le présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique de la langue et l'ordre de lecture.",
+          "anchor": "le present document rassemble",
+          "language": "fra"
+        },
+        {
+          "id": "ar1",
+          "type": "paragraph",
+          "reading_order": 2,
+          "bbox": [
+            118,
+            520,
+            1122,
+            685
+          ],
+          "text": "يجب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات.",
+          "anchor": "يجب الحفاظ على النص العربي",
+          "language": "ara"
+        },
+        {
+          "id": "en1",
+          "type": "paragraph",
+          "reading_order": 3,
+          "bbox": [
+            118,
+            744,
+            1122,
+            909
+          ],
+          "text": "Accurate language identification helps the parser select the right post-processing rules for each region.",
+          "anchor": "accurate language identification",
+          "language": "eng"
+        },
+        {
+          "id": "fr2",
+          "type": "paragraph",
+          "reading_order": 4,
+          "bbox": [
+            118,
+            969,
+            1122,
+            1134
+          ],
+          "text": "Une dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.",
+          "anchor": "une derniere phrase en francais",
+          "language": "fra"
+        }
+      ],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 3.0,
+        "blur_radius": 0.35,
+        "skew_degrees": 0.0
+      },
+      "sha256": "9363cb7dafe8421f6f84aef8dfe070cd3261a87ec68871a33a2d44894cdc5898"
+    },
+    {
+      "page_id": "05-two-column",
+      "file": "pages/05-two-column.png",
+      "languages": [
+        "eng",
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "multi_column",
+        "english",
+        "french"
+      ],
+      "blank": false,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "Rapport de synthèse / Summary Report Left Column: Background The first column introduces the main research question and reviews earlier studies on document layout analysis. Adaptive reading order must follow the column from top to bottom before moving to the right. Colonne de droite : Résultats La deuxième colonne présente les résultats principaux et compare les performances des moteurs évalués. Une lecture correcte respecte chaque colonne séparément au lieu d'alterner les lignes.",
+      "overlay_text": "Rapport de synthèse / Summary Report Left Column: Background The first column introduces the main research question and reviews earlier studies on document layout analysis. Adaptive reading order must follow the column from top to bottom before moving to the right. Colonne de droite : Résultats La deuxième colonne présente les résultats principaux et compare les performances des moteurs évalués. Une lecture correcte respecte chaque colonne séparément au lieu d'alterner les lignes.",
+      "blocks": [
+        {
+          "id": "title",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            118,
+            1122,
+            213
+          ],
+          "text": "Rapport de synthèse / Summary Report",
+          "anchor": "rapport de synthese",
+          "language": "fra"
+        },
+        {
+          "id": "l1",
+          "type": "subheading",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            283,
+            579,
+            348
+          ],
+          "text": "Left Column: Background",
+          "anchor": "background",
+          "language": "eng"
+        },
+        {
+          "id": "l2",
+          "type": "paragraph",
+          "reading_order": 2,
+          "bbox": [
+            118,
+            378,
+            579,
+            555
+          ],
+          "text": "The first column introduces the main research question and reviews earlier studies on document layout analysis.",
+          "anchor": "the first column introduces",
+          "language": "eng"
+        },
+        {
+          "id": "l3",
+          "type": "paragraph",
+          "reading_order": 3,
+          "bbox": [
+            118,
+            591,
+            579,
+            768
+          ],
+          "text": "Adaptive reading order must follow the column from top to bottom before moving to the right.",
+          "anchor": "adaptive reading order must",
+          "language": "eng"
+        },
+        {
+          "id": "r1",
+          "type": "subheading",
+          "reading_order": 4,
+          "bbox": [
+            661,
+            283,
+            1122,
+            348
+          ],
+          "text": "Colonne de droite : Résultats",
+          "anchor": "colonne de droite",
+          "language": "fra"
+        },
+        {
+          "id": "r2",
+          "type": "paragraph",
+          "reading_order": 5,
+          "bbox": [
+            661,
+            378,
+            1122,
+            555
+          ],
+          "text": "La deuxième colonne présente les résultats principaux et compare les performances des moteurs évalués.",
+          "anchor": "la deuxieme colonne presente",
+          "language": "fra"
+        },
+        {
+          "id": "r3",
+          "type": "paragraph",
+          "reading_order": 6,
+          "bbox": [
+            661,
+            591,
+            1122,
+            768
+          ],
+          "text": "Une lecture correcte respecte chaque colonne séparément au lieu d'alterner les lignes.",
+          "anchor": "une lecture correcte respecte",
+          "language": "fra"
+        }
+      ],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 3.0,
+        "blur_radius": 0.35,
+        "skew_degrees": 0.0
+      },
+      "sha256": "5cc4ff5f08bbf6937dda11d8f4283cde25d27d1af4bdd55ce72f1e84849b0d08"
+    },
+    {
+      "page_id": "06-table",
+      "file": "pages/06-table.png",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "printed",
+        "table",
+        "french"
+      ],
+      "blank": false,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "Indicateurs de performance Le tableau ci-dessous présente les résultats trimestriels de trois régions. Ces mesures incluent le prétraitement des images et l'extraction des tableaux.",
+      "overlay_text": "Indicateurs de performance Le tableau ci-dessous présente les résultats trimestriels de trois régions. Région Pages traitées Taux de réussite Nord 1250 98,4 % Centre 980 97,1 % Sud 1420 96,8 % Total 3650 97,4 % Ces mesures incluent le prétraitement des images et l'extraction des tableaux.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            130,
+            1122,
+            219
+          ],
+          "text": "Indicateurs de performance",
+          "anchor": "indicateurs de performance",
+          "language": "fra"
+        },
+        {
+          "id": "intro",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            283,
+            1122,
+            402
+          ],
+          "text": "Le tableau ci-dessous présente les résultats trimestriels de trois régions.",
+          "anchor": "le tableau ci-dessous presente",
+          "language": "fra"
+        },
+        {
+          "id": "table1",
+          "type": "table",
+          "reading_order": 2,
+          "bbox": [
+            148,
+            461,
+            1093,
+            886
+          ],
+          "text": "",
+          "anchor": "région pages traitées taux de réussite",
+          "language": "fra"
+        },
+        {
+          "id": "after",
+          "type": "paragraph",
+          "reading_order": 3,
+          "bbox": [
+            118,
+            969,
+            1122,
+            1110
+          ],
+          "text": "Ces mesures incluent le prétraitement des images et l'extraction des tableaux.",
+          "anchor": "ces mesures incluent le pretraitement",
+          "language": "fra"
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": [
+            [
+              "Région",
+              "Pages traitées",
+              "Taux de réussite"
+            ],
+            [
+              "Nord",
+              "1250",
+              "98,4 %"
+            ],
+            [
+              "Centre",
+              "980",
+              "97,1 %"
+            ],
+            [
+              "Sud",
+              "1420",
+              "96,8 %"
+            ],
+            [
+              "Total",
+              "3650",
+              "97,4 %"
+            ]
+          ]
+        }
+      ],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 3.0,
+        "blur_radius": 0.35,
+        "skew_degrees": 0.0
+      },
+      "sha256": "c93fb2f9373566fd3c9d6b5e981293eb73e01cc0e5889c074432e3b6b7c93521"
+    },
+    {
+      "page_id": "07-formulas",
+      "file": "pages/07-formulas.png",
+      "languages": [
+        "eng"
+      ],
+      "tags": [
+        "printed",
+        "formula",
+        "english"
+      ],
+      "blank": false,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "Selected Physical Formulas The following expressions summarize basic relationships used in the worked examples. Mass-energy equivalence relates rest mass to energy. Each formula should be transcribed as LaTeX.",
+      "overlay_text": "Selected Physical Formulas The following expressions summarize basic relationships used in the worked examples. Mass-energy equivalence relates rest mass to energy. Each formula should be transcribed as LaTeX.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            130,
+            1122,
+            219
+          ],
+          "text": "Selected Physical Formulas",
+          "anchor": "selected physical formulas",
+          "language": "eng"
+        },
+        {
+          "id": "intro",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            272,
+            1122,
+            390
+          ],
+          "text": "The following expressions summarize basic relationships used in the worked examples.",
+          "anchor": "the following expressions summarize",
+          "language": "eng"
+        },
+        {
+          "id": "f1",
+          "type": "formula",
+          "reading_order": 2,
+          "bbox": [
+            165,
+            425,
+            391,
+            508
+          ],
+          "text": "",
+          "anchor": "",
+          "language": "eng"
+        },
+        {
+          "id": "context1",
+          "type": "paragraph",
+          "reading_order": 3,
+          "bbox": [
+            118,
+            537,
+            1122,
+            632
+          ],
+          "text": "Mass-energy equivalence relates rest mass to energy.",
+          "anchor": "mass-energy equivalence relates",
+          "language": "eng"
+        },
+        {
+          "id": "f2",
+          "type": "formula",
+          "reading_order": 4,
+          "bbox": [
+            165,
+            685,
+            493,
+            768
+          ],
+          "text": "",
+          "anchor": "",
+          "language": "eng"
+        },
+        {
+          "id": "f3",
+          "type": "formula",
+          "reading_order": 5,
+          "bbox": [
+            165,
+            839,
+            708,
+            980
+          ],
+          "text": "",
+          "anchor": "",
+          "language": "eng"
+        },
+        {
+          "id": "f4",
+          "type": "formula",
+          "reading_order": 6,
+          "bbox": [
+            165,
+            1063,
+            790,
+            1193
+          ],
+          "text": "",
+          "anchor": "",
+          "language": "eng"
+        },
+        {
+          "id": "closing",
+          "type": "paragraph",
+          "reading_order": 7,
+          "bbox": [
+            118,
+            1264,
+            1122,
+            1358
+          ],
+          "text": "Each formula should be transcribed as LaTeX.",
+          "anchor": "each formula should be transcribed",
+          "language": "eng"
+        }
+      ],
+      "tables": [],
+      "formulas": [
+        {
+          "id": "f1",
+          "latex": "E = mc^2"
+        },
+        {
+          "id": "f2",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "id": "f3",
+          "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"
+        },
+        {
+          "id": "f4",
+          "latex": "f(x) = \\int_0^\\infty e^{-t^2} dt = \\frac{\\sqrt{\\pi}}{2}"
+        }
+      ],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 3.0,
+        "blur_radius": 0.35,
+        "skew_degrees": 0.0
+      },
+      "sha256": "361ed7d930be2baf401ac49aa71f95437c8b5549397270b564abe9cae86be9bf"
+    },
+    {
+      "page_id": "08-skewed-french",
+      "file": "pages/08-skewed-french.png",
+      "languages": [
+        "fra"
+      ],
+      "tags": [
+        "skewed",
+        "scan",
+        "french"
+      ],
+      "blank": false,
+      "skew_degrees": 3.5,
+      "width": 1240,
+      "height": 1754,
+      "text": "Compte rendu de la réunion annuelle La réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des travaux. Les participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+      "overlay_text": "Compte rendu de la réunion annuelle La réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des travaux. Les participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            142,
+            1122,
+            248
+          ],
+          "text": "Compte rendu de la réunion annuelle",
+          "anchor": "compte rendu de la reunion annuelle",
+          "language": "fra"
+        },
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            343,
+            1122,
+            531
+          ],
+          "text": "La réunion annuelle s'est tenue dans la salle principale afin de discuter du budget et du calendrier des travaux.",
+          "anchor": "la reunion annuelle s'est tenue",
+          "language": "fra"
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "reading_order": 2,
+          "bbox": [
+            118,
+            591,
+            1122,
+            780
+          ],
+          "text": "Les participants ont approuvé la création d'un groupe de travail chargé de suivre les progrès du projet.",
+          "anchor": "les participants ont approuve",
+          "language": "fra"
+        }
+      ],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 5.0,
+        "blur_radius": 0.5,
+        "skew_degrees": 3.5
+      },
+      "sha256": "a0cd3b41fcb11a0407a89376dc5aeb05ffbdcdb7de078f10b95af78980be3f1a"
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "file": "pages/09-skewed-arabic.png",
+      "languages": [
+        "ara"
+      ],
+      "tags": [
+        "skewed",
+        "scan",
+        "arabic",
+        "rtl"
+      ],
+      "blank": false,
+      "skew_degrees": -3.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "تقرير عن جودة الخدمات ناقش الفريق نتائج الاختبارات الأخيرة وسبل تحسين سرعة المعالجة على الخوادم. تم الاتفاق على إعداد خطة جديدة لضمان دقة الاستخراج وسلامة النصوص العربية.",
+      "overlay_text": "تقرير عن جودة الخدمات ناقش الفريق نتائج الاختبارات الأخيرة وسبل تحسين سرعة المعالجة على الخوادم. تم الاتفاق على إعداد خطة جديدة لضمان دقة الاستخراج وسلامة النصوص العربية.",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading",
+          "reading_order": 0,
+          "bbox": [
+            118,
+            142,
+            1122,
+            248
+          ],
+          "text": "تقرير عن جودة الخدمات",
+          "anchor": "تقرير عن جودة الخدمات",
+          "language": "ara"
+        },
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "reading_order": 1,
+          "bbox": [
+            118,
+            366,
+            1122,
+            555
+          ],
+          "text": "ناقش الفريق نتائج الاختبارات الأخيرة وسبل تحسين سرعة المعالجة على الخوادم.",
+          "anchor": "ناقش الفريق نتائج الاختبارات",
+          "language": "ara"
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "reading_order": 2,
+          "bbox": [
+            118,
+            614,
+            1122,
+            803
+          ],
+          "text": "تم الاتفاق على إعداد خطة جديدة لضمان دقة الاستخراج وسلامة النصوص العربية.",
+          "anchor": "تم الاتفاق على إعداد خطة",
+          "language": "ara"
+        }
+      ],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 5.0,
+        "blur_radius": 0.5,
+        "skew_degrees": -3.0
+      },
+      "sha256": "9cb982e2af47ad5af266271522007139729da737e8d303bb49de4c469e148442"
+    },
+    {
+      "page_id": "10-blank",
+      "file": "pages/10-blank.png",
+      "languages": [
+        "und"
+      ],
+      "tags": [
+        "blank",
+        "scan"
+      ],
+      "blank": true,
+      "skew_degrees": 0.0,
+      "width": 1240,
+      "height": 1754,
+      "text": "",
+      "overlay_text": "",
+      "blocks": [],
+      "tables": [],
+      "formulas": [],
+      "scan": {
+        "dpi": 150,
+        "noise_sigma": 2.5,
+        "blur_radius": 0.2,
+        "skew_degrees": 0.0
+      },
+      "sha256": "4a4d61b17f8844eca4879d0cf74144d738bbdcf75c1477267045bceb6416f140"
+    }
+  ]
+}

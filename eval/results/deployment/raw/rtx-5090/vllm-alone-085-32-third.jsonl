@@ -1,0 +1,2 @@
+PaddleOCR-VL-1.8-0.9B@7ce6ff8e4aac449e61f6086641912161b09216ae+gpu=0.85+seqs=32+batch=16384
+{"at_once": 32, "done": 1331, "errors": 0, "per_s": 44.0, "pages_per_s": 11.28, "tokens_per_s": 1088, "p50": 0.62, "p95": 1.55, "first_error": []}

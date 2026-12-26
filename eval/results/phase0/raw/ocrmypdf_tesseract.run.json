@@ -1,0 +1,324 @@
+{
+  "engine": "ocrmypdf_tesseract",
+  "engine_version": "OCRmyPDF 15.2.0+dfsg1 / Tesseract tesseract 5.3.4",
+  "pinned": {
+    "ocrmypdf": "15.2.0+dfsg1",
+    "tesseract": "tesseract 5.3.4",
+    "languages": "fra+ara+eng",
+    "installed_tesseract_langs": [
+      "ara",
+      "eng",
+      "fra",
+      "osd"
+    ]
+  },
+  "config": {
+    "candidate": "overlay",
+    "source_pdf": "/work/OCRd-V2/eval/corpus/corpus.pdf",
+    "languages": "fra+ara+eng",
+    "optimize": 0,
+    "output_type": "pdf",
+    "jobs_levels": [
+      1,
+      4
+    ],
+    "primary_pdf": "/work/OCRd-V2/eval/results/phase0/work/ocrmypdf_tesseract/ocrmypdf_j1.pdf",
+    "primary_jobs": 1,
+    "command": "ocrmypdf --force-ocr --output-type {output_type} --optimize {optimize} -j {jobs} -l {languages} corpus.pdf out.pdf",
+    "text_layer": "Tesseract invisible word-level text layer via OCRmyPDF"
+  },
+  "outputs": {
+    "pdf": "/work/OCRd-V2/eval/results/phase0/work/ocrmypdf_tesseract/ocrmypdf_j1.pdf"
+  },
+  "use_overlay_text": true,
+  "pages": [
+    {
+      "page_id": "01-french-article",
+      "markdown": "La transition énergétique en France \r\nDepuis 2020, la France accélère le remplacement des énergies fossiles par des sources renouvelables. \r\nLes éoliennes et les panneaux solaires produisent désormais une part croissante de l'électricité nationale. \r\nLes chercheurs observent également une baisse des émissions de dioxyde de carbone dans les transports \r\nurbains. Toutefois, le rythme des progrès varie selon les régions et les saisons.",
+      "bbox_granularity": "word",
+      "bbox_count": 61,
+      "overlay": {
+        "show_ops": 61,
+        "show_ops_detail": {
+          "show_ops": 61,
+          "tj": 0,
+          "tj_array": 61,
+          "bt": 3,
+          "text_render_modes": 3,
+          "total_ops": 206
+        },
+        "gt_words": 61,
+        "show_ops_per_word": 1.0,
+        "chars": 436,
+        "nonspace_chars": 368,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.1800079345703125,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "02-english-article",
+      "markdown": "Urban Water Systems in the Twenty-First Century \r\nMany cities are redesigning their water networks to reduce leakage and improve resilience during \r\nprolonged droughts. Sensors installed along underground pipes now report pressure and flow data every \r\nfew minutes. \r\nEngineers combine these measurements with weather forecasts to schedule maintenance before failures \r\noccur. Public acceptance remains essential, because tariff changes require clear communication.",
+      "bbox_granularity": "word",
+      "bbox_count": 60,
+      "overlay": {
+        "show_ops": 60,
+        "show_ops_detail": {
+          "show_ops": 60,
+          "tj": 0,
+          "tj_array": 60,
+          "bt": 3,
+          "text_render_modes": 3,
+          "total_ops": 203
+        },
+        "gt_words": 60,
+        "show_ops_per_word": 1.0,
+        "chars": 465,
+        "nonspace_chars": 396,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.379974365234375,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "03-arabic-article",
+      "markdown": "اللغة العربية في العصر ‏AN\r\nتشهد اللغة العربية تطورا ملحوظا في استخداماتها الرقية أصبحت حيث الحتوى ‏glللعديد من \r\nالمنصات التعليمية والإخبارية. ويحرص الباحثون على حفظ النص العربي بترميز يونيكود المنطقى \r\n ‏92O JAمسبق ‏٠\r\nتسهم الأدوات ‏Leiالحديثة في تحسين التعرف ‏Spallعلى الحروف إلا أن جودة الاستخراج \r\nتعتمد على وضوح الصورة ودقة الفاذج المستخدمة.",
+      "bbox_granularity": "word",
+      "bbox_count": 56,
+      "overlay": {
+        "show_ops": 56,
+        "show_ops_detail": {
+          "show_ops": 56,
+          "tj": 0,
+          "tj_array": 56,
+          "bt": 3,
+          "text_render_modes": 3,
+          "total_ops": 193
+        },
+        "gt_words": 55,
+        "show_ops_per_word": 1.018181818181818,
+        "chars": 347,
+        "nonspace_chars": 287,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.480003356933594,
+        "median_char_height_pt": 20.29998779296875,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "04-mixed-languages",
+      "markdown": "Dossier multilingue \r\nLe présent document rassemble trois langues sur une même page afin d'évaluer la détection automatique \r\nde la langue et l'ordre de lecture. \r\nيحب الحفاظ على النص العربي بترتيب منطقي وإظهار الترجمة الصحيحة للكلمات. \r\nAccurate language identification helps the parser select the right post-processing rules for each region. \r\nUne dernière phrase en français vérifie que la lecture reprend correctement après le bloc arabe.",
+      "bbox_granularity": "word",
+      "bbox_count": 64,
+      "overlay": {
+        "show_ops": 64,
+        "show_ops_detail": {
+          "show_ops": 64,
+          "tj": 0,
+          "tj_array": 64,
+          "bt": 5,
+          "text_render_modes": 5,
+          "total_ops": 223
+        },
+        "gt_words": 64,
+        "show_ops_per_word": 1.0,
+        "chars": 442,
+        "nonspace_chars": 369,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.176025390625,
+        "median_char_height_pt": 11.165008544921875,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "05-two-column",
+      "markdown": "Rapport de synthèse / Summary Report \r\nLeft Column: Background \r\nThe first column introduces the main research \r\nquestion and reviews earlier studies on \r\ndocument layout analysis. \r\nAdaptive reading order must follow the column \r\nfrom top to bottom before moving to the right. \r\nColonne de droite : Résultats \r\nLa deuxième colonne présente les résultats \r\nprincipaux et compare les performances des \r\nmoteurs évalués. \r\nUne lecture correcte respecte chaque colonne \r\nséparément au lieu d'alterner les lignes.",
+      "bbox_granularity": "word",
+      "bbox_count": 72,
+      "overlay": {
+        "show_ops": 72,
+        "show_ops_detail": {
+          "show_ops": 72,
+          "tj": 0,
+          "tj_array": 72,
+          "bt": 7,
+          "text_render_modes": 7,
+          "total_ops": 255
+        },
+        "gt_words": 72,
+        "show_ops_per_word": 1.0,
+        "chars": 509,
+        "nonspace_chars": 414,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.320037841796875,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "06-table",
+      "markdown": "Indicateurs de performance \r\nLe tableau ci-dessous présente les résultats trimestriels de trois régions. \r\nRégion Pages traitées Taux de réussite \r\nNord 1250 98,4 % \r\nCentre 980 97,1 % \r\nSud 1420 96,8 % \r\nTotal 3650 97,4% \r\nCes mesures incluent le prétraitement des images et l'extraction des tableaux.",
+      "bbox_granularity": "word",
+      "bbox_count": 45,
+      "overlay": {
+        "show_ops": 45,
+        "show_ops_detail": {
+          "show_ops": 45,
+          "tj": 0,
+          "tj_array": 45,
+          "bt": 4,
+          "text_render_modes": 4,
+          "total_ops": 165
+        },
+        "gt_words": 46,
+        "show_ops_per_word": 0.9782608695652174,
+        "chars": 302,
+        "nonspace_chars": 244,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.3200225830078125,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "07-formulas",
+      "markdown": "Selected Physical Formulas \r\nThe following expressions summarize basic relationships used in the worked examples. \r\nE = mc? \r\nMass-energy equivalence relates rest mass to energy. \r\n2 2-2 8532 85526 \r\nx= —b + Vb?—4ac \r\n2a \r\nFu fix) = |e. den \r\nEach formula should be transcribed as LaTeX.",
+      "bbox_granularity": "char",
+      "bbox_count": 45,
+      "overlay": {
+        "show_ops": 45,
+        "show_ops_detail": {
+          "show_ops": 45,
+          "tj": 0,
+          "tj_array": 45,
+          "bt": 8,
+          "text_render_modes": 8,
+          "total_ops": 181
+        },
+        "gt_words": 28,
+        "show_ops_per_word": 1.6071428571428572,
+        "chars": 287,
+        "nonspace_chars": 227,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.511993408203125,
+        "median_char_height_pt": 11.16497802734375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "08-skewed-french",
+      "markdown": "Compte rendu de la réunion annuelle \r\nJe afin de discuter du budget et du calendrier des \r\nLa réunion annuelle s'est tenue dans la salle principal \r\ntravaux. \r\ngroupe de travail chargé de suivre les progrés du projet. \r\nLes participants ont approuvé la création d'un",
+      "bbox_granularity": "word",
+      "bbox_count": 43,
+      "overlay": {
+        "show_ops": 43,
+        "show_ops_detail": {
+          "show_ops": 43,
+          "tj": 0,
+          "tj_array": 43,
+          "bt": 6,
+          "text_render_modes": 6,
+          "total_ops": 164
+        },
+        "gt_words": 42,
+        "show_ops_per_word": 1.0238095238095237,
+        "chars": 266,
+        "nonspace_chars": 214,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 4.731544494628906,
+        "median_char_height_pt": 11.386871337890625,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "09-skewed-arabic",
+      "markdown": "على ‏pollتحسين سرعة المعالجة الأخيرة وسبل ‏Ekالاختبارات ناقش الفريق \r\n ‏,USLالنصوص العربية.لضمان دقة الاستخراج إعداد خطة جديدة تم الاتفاق على ",
+      "bbox_granularity": "word",
+      "bbox_count": 23,
+      "overlay": {
+        "show_ops": 23,
+        "show_ops_detail": {
+          "show_ops": 23,
+          "tj": 0,
+          "tj_array": 23,
+          "bt": 2,
+          "text_render_modes": 2,
+          "total_ops": 88
+        },
+        "gt_words": 27,
+        "show_ops_per_word": 0.8518518518518519,
+        "chars": 142,
+        "nonspace_chars": 120,
+        "char_box_coverage": 1.0,
+        "median_char_width_pt": 5.696929931640625,
+        "median_char_height_pt": 18.55999755859375,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    },
+    {
+      "page_id": "10-blank",
+      "markdown": "",
+      "bbox_granularity": "none",
+      "bbox_count": 0,
+      "overlay": {
+        "show_ops": 0,
+        "show_ops_detail": {
+          "show_ops": 0,
+          "tj": 0,
+          "tj_array": 0,
+          "bt": 0,
+          "text_render_modes": 0,
+          "total_ops": 11
+        },
+        "gt_words": 0,
+        "show_ops_per_word": null,
+        "chars": 0,
+        "nonspace_chars": 0,
+        "char_box_coverage": 0.0,
+        "median_char_width_pt": 0.0,
+        "median_char_height_pt": 0.0,
+        "engine_bbox_granularity": "word",
+        "engine_bbox_source": "Tesseract word boxes (PDF text layer)"
+      }
+    }
+  ],
+  "throughput": [
+    {
+      "concurrency": 1,
+      "label": "ocrmypdf -j workers",
+      "wall_s": 13.73994050400006,
+      "pages_per_sec": 0.7278051893375183,
+      "mean_latency_s": 1.373994050400006,
+      "p95_latency_s": null
+    },
+    {
+      "concurrency": 4,
+      "label": "ocrmypdf -j workers",
+      "wall_s": 5.192977477000113,
+      "pages_per_sec": 1.925677522055577,
+      "mean_latency_s": 0.5192977477000114,
+      "p95_latency_s": null
+    }
+  ],
+  "vram": {
+    "peak_mib": null,
+    "device": "CPU (Tesseract, no GPU used)"
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "created_at": "2026-12-20T17:58:47+00:00"
+  },
+  "created_at": "2026-12-20T17:58:47+00:00"
+}

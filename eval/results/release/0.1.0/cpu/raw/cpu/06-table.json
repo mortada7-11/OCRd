@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.1.0",
+  "document_id": "doc_c93fb2f9373566fd",
+  "source": {
+    "sha256": "c93fb2f9373566fd3c9d6b5e981293eb73e01cc0e5889c074432e3b6b7c93521",
+    "mime": "image/png",
+    "name": "06-table.png",
+    "size_bytes": 1020793
+  },
+  "page_count": 1,
+  "languages": [
+    "fra",
+    "eng"
+  ],
+  "warnings": [],
+  "engine": {
+    "name": "paddleocr-vl",
+    "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "pipeline_version": "v1.8",
+    "config": {
+      "paddleocr": "3.8.0",
+      "paddlex": "3.8.0",
+      "paddlepaddle": "3.3.1",
+      "model_revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+      "vllm": "0.19.0",
+      "vllm_config": {
+        "gpu_memory_utilization": 0.3,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 16384,
+        "max_model_len": 16384
+      },
+      "layout_model": "PP-DocLayoutV4",
+      "layout_weights_sha256": "7d05848c1c8639b11c550b3579c46050079489d1dceb236e84c373ba29cbcc8b",
+      "layout_device": "cpu",
+      "use_layout_deform": true,
+      "enable_mkldnn": false,
+      "cpu_threads": 4,
+      "vl_rec_max_concurrency": 8,
+      "py3langid": "0.4.0",
+      "language_hints": []
+    }
+  },
+  "overlay_engine": {
+    "name": "pp-ocrv6-overlay",
+    "model": "PP-OCRv6_medium_det + PP-OCRv6_medium_rec + arabic_PP-OCRv5_mobile_rec",
+    "pipeline_version": "paddleocr-3.8.0",
+    "config": {
+      "paddleocr": "3.8.0",
+      "paddlex": "3.8.0",
+      "paddlepaddle": "3.3.1",
+      "weights_sha256": {
+        "PP-OCRv6_medium_det": "85218d2e3d98f5a21c58b4220627be923a97aee5db3cc71f39536ab31ac53960",
+        "PP-OCRv6_medium_rec": "1b01c79a914587933f615569e75de54f2e638ebb5d3f3b3c1b38c24ede8c7319",
+        "arabic_PP-OCRv5_mobile_rec": "4b4271fd1dd89a40b2056e1a42e58de7c0df2fdcf1a97ca9a8916d7ec45f9143"
+      },
+      "device": "cpu",
+      "enable_mkldnn": false,
+      "cpu_threads": 4,
+      "granularity": "line"
+    }
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 1240,
+      "height": 1754,
+      "blocks": [
+        {
+          "id": "p0-b0",
+          "type": "heading",
+          "bbox": [
+            113.0,
+            132.0,
+            667.0,
+            177.0
+          ],
+          "reading_order": 0,
+          "text": "Indicateurs de performance",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "fra",
+          "warnings": []
+        },
+        {
+          "id": "p0-b1",
+          "type": "paragraph",
+          "bbox": [
+            112.0,
+            286.0,
+            803.0,
+            318.0
+          ],
+          "reading_order": 1,
+          "text": "Le tableau ci-dessous présente les résultats trimestriels de trois régions.",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "fra",
+          "warnings": []
+        },
+        {
+          "id": "p0-b2",
+          "type": "table",
+          "bbox": [
+            145.0,
+            457.0,
+            1093.0,
+            743.0
+          ],
+          "reading_order": 2,
+          "text": "Région\tPages traitées\tTaux de réussite\nNord\t1250\t98,4 %\nCentre\t980\t97,1 %\nSud\t1420\t96,8 %\nTotal\t3650\t97,4 %",
+          "markdown": null,
+          "html": "<table><tr><td>Région</td><td>Pages traitées</td><td>Taux de réussite</td></tr><tr><td>Nord</td><td>1250</td><td>98,4 %</td></tr><tr><td>Centre</td><td>980</td><td>97,1 %</td></tr><tr><td>Sud</td><td>1420</td><td>96,8 %</td></tr><tr><td>Total</td><td>3650</td><td>97,4 %</td></tr></table>",
+          "latex": null,
+          "confidence": null,
+          "language": "fra",
+          "warnings": []
+        },
+        {
+          "id": "p0-b3",
+          "type": "paragraph",
+          "bbox": [
+            112.0,
+            971.0,
+            859.0,
+            1003.0
+          ],
+          "reading_order": 3,
+          "text": "Ces mesures incluent le prétraitement des images et l'extraction des tableaux.",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "fra",
+          "warnings": []
+        }
+      ],
+      "text_lines": [
+        {
+          "bbox": [
+            115.0,
+            132.0,
+            666.0,
+            175.0
+          ],
+          "reading_order": 0,
+          "text": "Indicateurs de performance",
+          "language": "fra",
+          "confidence": 0.9884104132652283,
+          "block_id": "p0-b0"
+        },
+        {
+          "bbox": [
+            116.0,
+            289.0,
+            801.0,
+            313.0
+          ],
+          "reading_order": 1,
+          "text": "Le tableau ci-dessous présente les résultats trimestriels de trois régions.",
+          "language": "fra",
+          "confidence": 0.9999457001686096,
+          "block_id": "p0-b1"
+        },
+        {
+          "bbox": [
+            158.0,
+            473.0,
+            245.0,
+            506.0
+          ],
+          "reading_order": 2,
+          "text": "Région",
+          "language": "fra",
+          "confidence": 0.9999740719795227,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            364.0,
+            476.0,
+            524.0,
+            504.0
+          ],
+          "reading_order": 3,
+          "text": "Pages traitées",
+          "language": "fra",
+          "confidence": 0.983223557472229,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            158.0,
+            529.0,
+            219.0,
+            559.0
+          ],
+          "reading_order": 4,
+          "text": "Nord",
+          "language": "eng",
+          "confidence": 0.9999978542327881,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            360.0,
+            527.0,
+            423.0,
+            560.0
+          ],
+          "reading_order": 5,
+          "text": "1250",
+          "language": "fra",
+          "confidence": 0.9999980926513672,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            157.0,
+            584.0,
+            236.0,
+            616.0
+          ],
+          "reading_order": 6,
+          "text": "Centre",
+          "language": "fra",
+          "confidence": 0.9999958872795105,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            361.0,
+            585.0,
+            411.0,
+            616.0
+          ],
+          "reading_order": 7,
+          "text": "980",
+          "language": "fra",
+          "confidence": 0.9999927878379822,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            158.0,
+            641.0,
+            210.0,
+            673.0
+          ],
+          "reading_order": 8,
+          "text": "Sud",
+          "language": "eng",
+          "confidence": 0.9999895095825195,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            361.0,
+            641.0,
+            421.0,
+            671.0
+          ],
+          "reading_order": 9,
+          "text": "1420",
+          "language": "fra",
+          "confidence": 0.9999985098838806,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            157.0,
+            696.0,
+            219.0,
+            730.0
+          ],
+          "reading_order": 10,
+          "text": "Total",
+          "language": "eng",
+          "confidence": 0.999995231628418,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            362.0,
+            698.0,
+            422.0,
+            728.0
+          ],
+          "reading_order": 11,
+          "text": "3650",
+          "language": "fra",
+          "confidence": 0.9999984502792358,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            711.0,
+            477.0,
+            893.0,
+            501.0
+          ],
+          "reading_order": 12,
+          "text": "Taux de réussite",
+          "language": "fra",
+          "confidence": 0.9999548196792603,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            708.0,
+            529.0,
+            791.0,
+            561.0
+          ],
+          "reading_order": 13,
+          "text": "98,4 %",
+          "language": "fra",
+          "confidence": 0.9991769194602966,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            709.0,
+            585.0,
+            791.0,
+            617.0
+          ],
+          "reading_order": 14,
+          "text": "97,1 %",
+          "language": "fra",
+          "confidence": 0.9975945949554443,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            709.0,
+            641.0,
+            791.0,
+            673.0
+          ],
+          "reading_order": 15,
+          "text": "96,8 %",
+          "language": "fra",
+          "confidence": 0.9974550604820251,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            708.0,
+            697.0,
+            791.0,
+            730.0
+          ],
+          "reading_order": 16,
+          "text": "97,4 %",
+          "language": "fra",
+          "confidence": 0.9981909394264221,
+          "block_id": "p0-b2"
+        },
+        {
+          "bbox": [
+            117.0,
+            974.0,
+            855.0,
+            998.0
+          ],
+          "reading_order": 17,
+          "text": "Ces mesures incluent le prétraitement des images et l'extraction des tableaux.",
+          "language": "fra",
+          "confidence": 0.9954315423965454,
+          "block_id": "p0-b3"
+        }
+      ],
+      "languages": [
+        "fra",
+        "eng"
+      ],
+      "warnings": []
+    }
+  ]
+}

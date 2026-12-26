@@ -1,0 +1,350 @@
+[
+ {
+  "run": "gpu-gpu",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "corpus, 1240 x 1754 (first pass beside other load)",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 15918,
+  "card_peak_mib": 18521,
+  "worker_mib": 2603,
+  "seconds_by_pass": [
+   [
+    50.6,
+    1.37,
+    1.17,
+    1.24,
+    1.23,
+    1.25,
+    1.26,
+    1.09,
+    1.09,
+    0.28
+   ],
+   [
+    1.09,
+    1.11,
+    1.09,
+    1.15,
+    1.15,
+    1.2,
+    1.2,
+    1.03,
+    1.02,
+    0.25
+   ],
+   [
+    1.12,
+    1.09,
+    1.1,
+    1.17,
+    1.17,
+    1.22,
+    1.26,
+    1.07,
+    1.09,
+    0.27
+   ]
+  ]
+ },
+ {
+  "run": "gpu-gpu-clean",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "corpus, 1240 x 1754",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 16334,
+  "card_peak_mib": 18855,
+  "worker_mib": 2521,
+  "seconds_by_pass": [
+   [
+    23.95,
+    1.09,
+    1.1,
+    1.11,
+    1.17,
+    1.2,
+    1.22,
+    1.08,
+    1.05,
+    0.28
+   ],
+   [
+    1.16,
+    1.1,
+    1.12,
+    1.15,
+    1.19,
+    1.24,
+    1.19,
+    1.08,
+    1.05,
+    0.28
+   ],
+   [
+    1.2,
+    1.12,
+    1.16,
+    1.21,
+    1.17,
+    1.18,
+    1.15,
+    1.04,
+    1.01,
+    0.26
+   ],
+   [
+    1.11,
+    1.09,
+    1.1,
+    1.14,
+    1.13,
+    1.17,
+    1.28,
+    1.1,
+    1.06,
+    0.28
+   ]
+  ]
+ },
+ {
+  "run": "big-a4",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "four pages enlarged to 2480 x 3508",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 16006,
+  "card_peak_mib": 21947,
+  "worker_mib": 5941,
+  "seconds_by_pass": [
+   [
+    25.05,
+    2.35,
+    2.34,
+    2.37
+   ],
+   [
+    2.29,
+    2.32,
+    2.3,
+    2.33
+   ]
+  ]
+ },
+ {
+  "run": "big-a3",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "the same, two side by side, 4960 x 3508",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 16242,
+  "card_peak_mib": 23315,
+  "worker_mib": 7073,
+  "seconds_by_pass": [
+   [
+    26.33,
+    3.14,
+    3.12,
+    2.99
+   ],
+   [
+    2.85,
+    2.92,
+    3.24,
+    3.13
+   ]
+  ]
+ },
+ {
+  "run": "square",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "one page, 4000 x 4000",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 16338,
+  "card_peak_mib": 25757,
+  "worker_mib": 9419,
+  "seconds_by_pass": [
+   [
+    26.3
+   ],
+   [
+    2.84
+   ]
+  ]
+ },
+ {
+  "run": "overlay-only-a3",
+  "layout": "cpu",
+  "overlay": "gpu:0",
+  "pages": "4960 x 3508",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 16334,
+  "card_peak_mib": 22891,
+  "worker_mib": 6557,
+  "seconds_by_pass": [
+   [
+    25.88,
+    4.34,
+    4.47,
+    4.19
+   ],
+   [
+    4.18,
+    4.01,
+    4.27,
+    4.12
+   ]
+  ]
+ },
+ {
+  "run": "a4-layout-gpu",
+  "layout": "gpu:0",
+  "overlay": "cpu",
+  "pages": "2480 x 3508",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 16338,
+  "card_peak_mib": 17359,
+  "worker_mib": 1021,
+  "seconds_by_pass": [
+   [
+    60.1,
+    36.91,
+    39.68,
+    41.5
+   ]
+  ]
+ },
+ {
+  "run": "adapter-gpu-cpu",
+  "layout": "gpu:0",
+  "overlay": "cpu",
+  "pages": "corpus, 1240 x 1754",
+  "FLAGS_gpu_memory_limit_mb": null,
+  "card_before_mib": 16338,
+  "card_peak_mib": 17359,
+  "worker_mib": 1021,
+  "seconds_by_pass": [
+   [
+    34.48,
+    13.01,
+    10.04,
+    13.09,
+    11.91,
+    13.66,
+    12.8,
+    10.49,
+    8.73,
+    0.27
+   ]
+  ]
+ },
+ {
+  "run": "cap-1800",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "corpus, 1240 x 1754",
+  "FLAGS_gpu_memory_limit_mb": 1800,
+  "card_before_mib": 16336,
+  "card_peak_mib": 18631,
+  "worker_mib": 2295,
+  "seconds_by_pass": [
+   [
+    24.15,
+    1.13,
+    1.09,
+    1.19,
+    1.28,
+    1.22,
+    1.17,
+    1.04,
+    1.03,
+    0.26
+   ],
+   [
+    1.14,
+    1.12,
+    1.15,
+    1.15,
+    1.17,
+    1.18,
+    1.18,
+    1.05,
+    1.05,
+    0.29
+   ]
+  ]
+ },
+ {
+  "run": "a4-cap-5000",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "2480 x 3508",
+  "FLAGS_gpu_memory_limit_mb": 5000,
+  "card_before_mib": 16338,
+  "card_peak_mib": 21937,
+  "worker_mib": 5599,
+  "seconds_by_pass": [
+   [
+    25.31,
+    2.27,
+    2.37,
+    2.31
+   ],
+   [
+    2.2,
+    2.24,
+    2.26,
+    2.34
+   ]
+  ]
+ },
+ {
+  "run": "a4-cap-4000",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "2480 x 3508",
+  "FLAGS_gpu_memory_limit_mb": 4000,
+  "card_before_mib": 16338,
+  "card_peak_mib": 20863,
+  "worker_mib": 4525,
+  "seconds_by_pass": [
+   [
+    25.46,
+    2.3,
+    2.25,
+    2.29
+   ],
+   [
+    2.18,
+    2.22,
+    2.25,
+    2.34
+   ]
+  ]
+ },
+ {
+  "run": "cap-1200",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "corpus, 1240 x 1754",
+  "FLAGS_gpu_memory_limit_mb": 1200,
+  "result": "failed on the first page: PP-OCR overlay failed"
+ },
+ {
+  "run": "cap-800",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "corpus, 1240 x 1754",
+  "FLAGS_gpu_memory_limit_mb": 800,
+  "result": "failed on the first page: PP-OCR overlay failed"
+ },
+ {
+  "run": "a4-cap-3000",
+  "layout": "gpu:0",
+  "overlay": "gpu:0",
+  "pages": "2480 x 3508",
+  "FLAGS_gpu_memory_limit_mb": 3000,
+  "result": "failed on the first page: PP-OCR overlay failed"
+ }
+]

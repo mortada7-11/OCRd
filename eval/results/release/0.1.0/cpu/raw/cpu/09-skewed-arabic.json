@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.1.0",
+  "document_id": "doc_9cb982e2af47ad5a",
+  "source": {
+    "sha256": "9cb982e2af47ad5af266271522007139729da737e8d303bb49de4c469e148442",
+    "mime": "image/png",
+    "name": "09-skewed-arabic.png",
+    "size_bytes": 1127140
+  },
+  "page_count": 1,
+  "languages": [
+    "ara"
+  ],
+  "warnings": [],
+  "engine": {
+    "name": "paddleocr-vl",
+    "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "pipeline_version": "v1.8",
+    "config": {
+      "paddleocr": "3.8.0",
+      "paddlex": "3.8.0",
+      "paddlepaddle": "3.3.1",
+      "model_revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+      "vllm": "0.19.0",
+      "vllm_config": {
+        "gpu_memory_utilization": 0.3,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 16384,
+        "max_model_len": 16384
+      },
+      "layout_model": "PP-DocLayoutV4",
+      "layout_weights_sha256": "7d05848c1c8639b11c550b3579c46050079489d1dceb236e84c373ba29cbcc8b",
+      "layout_device": "cpu",
+      "use_layout_deform": true,
+      "enable_mkldnn": false,
+      "cpu_threads": 4,
+      "vl_rec_max_concurrency": 8,
+      "py3langid": "0.4.0",
+      "language_hints": []
+    }
+  },
+  "overlay_engine": {
+    "name": "pp-ocrv6-overlay",
+    "model": "PP-OCRv6_medium_det + PP-OCRv6_medium_rec + arabic_PP-OCRv5_mobile_rec",
+    "pipeline_version": "paddleocr-3.8.0",
+    "config": {
+      "paddleocr": "3.8.0",
+      "paddlex": "3.8.0",
+      "paddlepaddle": "3.3.1",
+      "weights_sha256": {
+        "PP-OCRv6_medium_det": "85218d2e3d98f5a21c58b4220627be923a97aee5db3cc71f39536ab31ac53960",
+        "PP-OCRv6_medium_rec": "1b01c79a914587933f615569e75de54f2e638ebb5d3f3b3c1b38c24ede8c7319",
+        "arabic_PP-OCRv5_mobile_rec": "4b4271fd1dd89a40b2056e1a42e58de7c0df2fdcf1a97ca9a8916d7ec45f9143"
+      },
+      "device": "cpu",
+      "enable_mkldnn": false,
+      "cpu_threads": 4,
+      "granularity": "line"
+    }
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 1240,
+      "height": 1754,
+      "blocks": [
+        {
+          "id": "p0-b0",
+          "type": "paragraph",
+          "bbox": [
+            812.0,
+            147.0,
+            1167.0,
+            223.0
+          ],
+          "reading_order": 0,
+          "text": "تقرير عن جودة الخدمات",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "ara",
+          "warnings": []
+        },
+        {
+          "id": "p0-b1",
+          "type": "paragraph",
+          "bbox": [
+            342.0,
+            353.0,
+            1153.0,
+            447.0
+          ],
+          "reading_order": 1,
+          "text": "ناقش الفريق نتائج الاختبارات الأخيرة وسبل تحسين سرعة المعالجة على الخوادم.",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "ara",
+          "warnings": []
+        },
+        {
+          "id": "p0-b2",
+          "type": "paragraph",
+          "bbox": [
+            282.0,
+            598.0,
+            1141.0,
+            696.0
+          ],
+          "reading_order": 2,
+          "text": "تم الاتفاق على إعداد خطة جديدة لضمان دقة الاستخراج وسلامة النصوص العربية.",
+          "markdown": null,
+          "html": null,
+          "latex": null,
+          "confidence": null,
+          "language": "ara",
+          "warnings": []
+        }
+      ],
+      "text_lines": [
+        {
+          "bbox": [
+            817.0,
+            142.0,
+            1163.0,
+            224.0
+          ],
+          "reading_order": 0,
+          "text": "تقرير عن جودة الحدمات",
+          "language": "ara",
+          "confidence": 0.9032447338104248,
+          "block_id": null
+        },
+        {
+          "bbox": [
+            346.0,
+            353.0,
+            1150.0,
+            442.0
+          ],
+          "reading_order": 1,
+          "text": "ناقش الق ا البا لأ و حسن سرة الالة ع الواد",
+          "language": "ara",
+          "confidence": 0.6462851762771606,
+          "block_id": "p0-b1"
+        },
+        {
+          "bbox": [
+            284.0,
+            598.0,
+            1137.0,
+            690.0
+          ],
+          "reading_order": 2,
+          "text": "ق التفاق ل إا خة دة ا دق الاتخاج ولاة النصوص العربية",
+          "language": "ara",
+          "confidence": 0.638432502746582,
+          "block_id": "p0-b2"
+        }
+      ],
+      "languages": [
+        "ara"
+      ],
+      "warnings": []
+    }
+  ]
+}

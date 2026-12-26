@@ -1,0 +1,22 @@
+# Uses the third-party images under the local names that bundle.sh gives them and install.sh loads,
+# and never asks a registry for anything. Docker can lose an image's digest when it is saved and
+# loaded, so the digests of compose.yaml cannot be used on a host without internet access.
+#
+# install.sh turns this on through COMPOSE_FILE in .env.
+
+services:
+  postgres: {image: "ocrd-v2/postgres:17.12", pull_policy: never}
+  valkey: {image: "ocrd-v2/valkey:8.1.13", pull_policy: never}
+  rustfs: {image: "ocrd-v2/rustfs:1.1.0", pull_policy: never}
+  vllm: {image: "ocrd-v2/vllm:0.19.0", pull_policy: never}
+  vllm-2: {image: "ocrd-v2/vllm:0.19.0", pull_policy: never}
+  migrate: {pull_policy: never}
+  bucket: {pull_policy: never}
+  web-key: {pull_policy: never}
+  api: {pull_policy: never}
+  cpu-worker: {pull_policy: never}
+  gpu-worker: {pull_policy: never}
+  gpu-worker-2: {pull_policy: never}
+  web: {pull_policy: never}
+  mcp: {pull_policy: never}
+  smoke: {pull_policy: never}

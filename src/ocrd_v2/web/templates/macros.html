@@ -1,0 +1,29 @@
+{% macro describe(message, details=(), request_id=none) %}
+{% if message %}
+<div class="problem" role="alert">
+  <p>{{ message }}</p>
+  {% if details %}
+  <ul>{% for detail in details %}<li>{{ detail }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if request_id %}
+  <p class="hint">Request ID for the operator: <code>{{ request_id }}</code></p>
+  {% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro show_problem(problem, own_request_id=none) %}
+{% if problem %}
+{{ describe(problem.message, problem.details | default(()), problem.request_id | default(none) or own_request_id) }}
+{% endif %}
+{% endmacro %}
+
+{% macro checkboxes(name, options, checked) %}
+{% for value, text in options %}
+<label class="choice"><input type="checkbox" name="{{ name }}" value="{{ value }}"{{ " checked" if value in checked }}> {{ text }}</label>
+{% endfor %}
+{% endmacro %}
+
+{% macro action(url, text, confirm) %}
+<form method="post" action="{{ url }}" data-confirm="{{ confirm }}"><button class="danger">{{ text }}</button></form>
+{% endmacro %}

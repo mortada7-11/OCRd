@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "macros.html" import show_problem %}
+{% block title %}Error{% endblock %}
+{% block main %}
+<h1>That did not work</h1>
+{{ show_problem(problem, request_id) }}
+<p><a href="/">Back to the start page</a></p>
+{% endblock %}

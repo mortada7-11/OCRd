@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block main %}
+<h1>Jobs</h1>
+{% if jobs %}
+<table>
+  <thead><tr><th>Document</th><th>Status</th><th>Pages</th><th>API key</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for job in jobs %}
+  <tr>
+    <td><a href="/jobs/{{ job.id }}"><bdi>{{ job.filename or job.id }}</bdi></a></td>
+    <td><span class="status {{ job.status }}">{{ job.status | label }}</span></td>
+    <td>{{ job.progress.pages_done }}{% if job.progress.pages_total is not none %} of {{ job.progress.pages_total }}{% endif %}</td>
+    <td><a href="/keys/{{ job.key_id }}"><bdi>{{ key_names.get(job.key_id, job.key_id) }}</bdi></a></td>
+    <td>{{ job.created_at | when }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>There are no jobs here. <a href="/upload">Upload a document</a> to start one.</p>
+{% endif %}
+{% if next_cursor %}<p><a href="/jobs?cursor={{ next_cursor | urlencode }}">Older jobs</a></p>{% endif %}
+{% endblock %}
