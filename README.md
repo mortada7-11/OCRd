@@ -20,6 +20,25 @@ This project's own code is under the [MIT licence](LICENSE); the third-party sof
 | The OCR engine without Docker | [Run the primary OCR engine](#run-the-primary-ocr-engine) |
 | Evaluation, PDF checks, load tests | [Release checks](#release-checks) |
 | Development and test suites | [Development environment](eval/agents/dev-environment.md), [ARCHITECTURE.md](ARCHITECTURE.md) |
+| What does not work yet, and what comes next | [Known problems](#known-problems-with-arabic-documents), [planned](#planned) |
+
+## Known problems with Arabic documents
+
+Version 0.1.0 has these faults. Fixing them comes next. Until then, check the results of such documents against the original.
+
+- **Tables from scans can come out mirrored.** The text of the cells is right, but the first column is stored last. This affects JSON, TXT, Markdown and the reflowed PDF.
+- **Columns of scans can be read in the wrong order**, the left one before the right one. Text of two columns can also end up in one block, and in one test page the end of a paragraph was missing.
+- **Lam-alef can be swapped in PDFs that already contain text:** `الاستخدام` is then stored as `االستخدام`. This affects every output, and a search does not find the word. It depends on how the PDF was made.
+- **Text that begins with a Latin word is set from left to right** in the reflowed PDF and in the previews of the web UI, also when the rest of it is Arabic. The stored text is right.
+
+In the searchable PDF of a scan, columns and tables are not affected: its text lies where it is on the page.
+
+## Planned
+
+After those fixes, in this order:
+
+1. **A choice of OCR engines.** PaddleOCR-VL stays the default. You will be able to use a model behind an OpenAI-compatible endpoint in your own network, Tesseract for machines without a GPU, or an engine installed as a Python package.
+2. **User accounts and a redesigned web UI.** Each person signs in with an account of their own and sees only their own jobs. The new interface comes in English, French and Arabic, with a layout from right to left for Arabic.
 
 ## Local parsing (PDF, TIFF, JPEG, PNG, DOC, DOCX)
 
